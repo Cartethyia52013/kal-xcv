@@ -486,13 +486,23 @@
 
   /* ===== 独立页面（产品 / 产品推荐） ===== */
   .page-view{
-    position:fixed;left:0;right:0;top:66px;bottom:0;z-index:40;display:none;overflow-y:auto;
+    position:fixed;left:0;right:0;top:var(--navH,66px);bottom:0;z-index:45;display:none;overflow-y:auto;
+    -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
     background:linear-gradient(180deg,rgba(5,11,23,.97),rgba(4,9,19,.995));
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   }
   body.products-mode,body.recs-mode,body.story-mode{overflow:hidden;}
   body.products-mode #productsView,body.recs-mode #recsView,body.story-mode #storyView{display:block;}
-  .products-inner{max-width:1140px;margin:0 auto;padding:72px 28px 110px;}
+  .products-inner{max-width:1140px;margin:0 auto;padding:38px 28px 110px;}
+  .page-back{
+    display:inline-flex;align-items:center;gap:8px;margin-bottom:26px;
+    font-size:12px;letter-spacing:.16em;color:#9fd8ff;text-decoration:none;
+    border:1px solid rgba(121,230,255,.28);border-radius:999px;padding:9px 18px;
+    background:rgba(10,20,38,.66);transition:border-color .25s,background .25s,transform .25s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .page-back:hover{border-color:rgba(121,230,255,.7);background:rgba(16,30,54,.8);transform:translateY(-1px);}
+  .page-back:active{transform:scale(.97);}
   .empty-slot{
     margin-top:42px;border:1px dashed rgba(140,180,255,.26);border-radius:24px;
     min-height:44vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -689,6 +699,14 @@
     }
     .nav-links::-webkit-scrollbar{display:none;}
     .nav-links a{white-space:nowrap;flex:0 0 auto;}
+    /* 产品 / 产品推荐在手机上排到最前，不用横向滑到尽头才能点到 */
+    .nav-links a[href="#products"],.nav-links a[href="#recommend"]{order:-2;}
+    .nav-links a[href="#products"]{color:#bfe8ff;}
+    .nav-links a[href="#recommend"]{color:#bfe8ff;}
+    header.nav::after{
+      content:"";position:absolute;right:0;top:0;bottom:0;width:34px;pointer-events:none;
+      background:linear-gradient(90deg,rgba(4,9,19,0),rgba(4,9,19,.92));
+    }
     section{padding:78px 0;}
     .hero{min-height:88vh;padding:100px 0 80px;}
     .hero-bg{background-position:center;}
@@ -3118,6 +3136,7 @@
 <!-- ===== 故事（完全独立的一页，内容待写） ===== -->
 <div class="page-view" id="storyView" aria-label="故事">
   <div class="products-inner">
+    <a class="page-back" href="#top">← 返回星球主页</a>
     <div>
       <div class="sec-index">STORY</div>
       <h2 class="sec-title">故事</h2>
@@ -3141,6 +3160,7 @@
 <!-- ===== 产品页（完全独立的一页） ===== -->
 <div class="page-view" id="productsView" aria-label="产品">
   <div class="products-inner">
+    <a class="page-back" href="#top">← 返回星球主页</a>
     <div>
       <div class="sec-index">PRODUCTS</div>
       <h2 class="sec-title">产品</h2>
@@ -3169,6 +3189,7 @@
 <!-- ===== 产品推荐（完全独立的一页，内容待填） ===== -->
 <div class="page-view" id="recsView" aria-label="产品推荐">
   <div class="products-inner">
+    <a class="page-back" href="#top">← 返回星球主页</a>
     <div>
       <div class="sec-index">RECOMMENDED</div>
       <h2 class="sec-title">产品推荐</h2>
@@ -3238,7 +3259,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span><b>kalxcv</b> · 星球档案 · 第 2.95 版 · 公开纪念版</span>
+    <span><b>kalxcv</b> · 星球档案 · 第 2.95.1 版 · 公开纪念版</span>
     <span>全部内容为虚构设定 · 由 <b>璀璨喵</b> 创作</span>
   </div>
 </footer>
@@ -3258,31 +3279,44 @@
   /* 兜底：任何原因没能触发观察，1.2 秒后直接显示，绝不留白 */
   setTimeout(function () { reveals.forEach(function (el) { el.classList.add('in'); }); }, 1200);
 
-  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a')).filter(function (a) {
-    var t = document.querySelector(a.getAttribute('href'));
-    return t && t.tagName === 'SECTION';
-  });
-  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
-  var tops = [];
-  function measure() { tops = sections.map(function (s) { return s ? s.offsetTop : 0; }); }
-  function syncNav() {
-    if (document.body.classList.contains('products-mode') || document.body.classList.contains('recs-mode') || document.body.classList.contains('story-mode')) return;
-    var pos = window.scrollY + window.innerHeight * 0.3;
-    var idx = -1;
-    for (var i = 0; i < tops.length; i++) { if (tops[i] <= pos) idx = i; }
-    for (var k = 0; k < links.length; k++) { links[k].classList.toggle('active', k === idx); }
-  }
-  measure();
-  window.addEventListener('load', measure);
-  setTimeout(measure, 1200);
-  window.addEventListener('resize', function () { measure(); syncNav(); });
-  var navTick = false;
-  window.addEventListener('scroll', function () {
-    if (navTick) return;
-    navTick = true;
-    requestAnimationFrame(function () { navTick = false; syncNav(); });
-  }, { passive: true });
-  syncNav();
+  /* ===== 导航高亮（独立作用域 + 容错，任何异常都不许中断后面的页面切换逻辑） ===== */
+  window.syncNav = function () {};
+  (function () {
+    try {
+      var links = [], sections = [], tops = [];
+      Array.prototype.forEach.call(document.querySelectorAll('.nav-links a'), function (a) {
+        var href = a.getAttribute('href') || '';
+        /* 只认 "#xxx" 形式；"#" 或空值会让 querySelector 抛 SyntaxError，必须跳过 */
+        if (href.length < 2 || href.charAt(0) !== '#') return;
+        var t = null;
+        try { t = document.querySelector(href); } catch (err) { t = null; }
+        if (!t || t.tagName !== 'SECTION') return;
+        links.push(a); sections.push(t);
+      });
+      if (!links.length) return;
+      function measure() { tops = sections.map(function (s) { return s.offsetTop; }); }
+      function syncNav() {
+        var cls = document.body.classList;
+        if (cls.contains('products-mode') || cls.contains('recs-mode') || cls.contains('story-mode')) return;
+        var pos = window.scrollY + window.innerHeight * 0.3;
+        var idx = -1;
+        for (var i = 0; i < tops.length; i++) { if (tops[i] <= pos) idx = i; }
+        for (var k = 0; k < links.length; k++) { links[k].classList.toggle('active', k === idx); }
+      }
+      measure();
+      window.addEventListener('load', measure);
+      setTimeout(measure, 1200);
+      window.addEventListener('resize', function () { measure(); syncNav(); });
+      var navTick = false;
+      window.addEventListener('scroll', function () {
+        if (navTick) return;
+        navTick = true;
+        requestAnimationFrame(function () { navTick = false; syncNav(); });
+      }, { passive: true });
+      window.syncNav = syncNav;
+      syncNav();
+    } catch (e) { /* 导航高亮失败也不能影响页面切换 */ }
+  })();
 
   /* ===== 首屏星球：鼠标视差 + 滚动视差 ===== */
   (function () {
@@ -3556,7 +3590,7 @@
     });
   })();
 
-  /* ===== 独立页面（产品 / 产品推荐）切换 ===== */
+  /* ===== 独立页面（产品 / 产品推荐 / 故事）切换 ===== */
   (function () {
     var views = [
       { hash: '#products', id: 'productsView', cls: 'products-mode' },
@@ -3568,19 +3602,71 @@
       return v;
     }).filter(function (v) { return v.el; });
     if (!views.length) return;
-    function sync() {
-      var h = location.hash, hit = false;
+
+    /* 头部高度会随生日波浪条变化，页面区顶边跟着量出来的真实高度走 */
+    function fitTop() {
+      var nav = document.querySelector('header.nav');
+      var h = nav ? nav.offsetHeight : 66;
+      document.documentElement.style.setProperty('--navH', (h || 66) + 'px');
+    }
+    fitTop();
+    window.addEventListener('resize', fitTop);
+    window.addEventListener('orientationchange', function () { setTimeout(fitTop, 120); });
+
+    function findView(h) {
+      for (var i = 0; i < views.length; i++) { if (views[i].hash === h) return views[i]; }
+      return null;
+    }
+    /* 直接切状态，不依赖 hashchange —— 同一 hash 重复点击、内嵌浏览器不派发 hashchange 时也能进 */
+    function apply(h) {
+      var hit = false;
       views.forEach(function (v) {
         var on = h === v.hash;
         if (on) hit = true;
         document.body.classList.toggle(v.cls, on);
         if (v.link) v.link.classList.toggle('active', on);
-        if (on) v.el.scrollTop = 0;
+        if (on) { try { v.el.scrollTop = 0; } catch (e) {} }
       });
-      if (hit) return;
-      if (typeof syncNav === 'function') syncNav();
+      if (!hit) {
+        document.documentElement.style.overflow = '';
+        if (typeof window.syncNav === 'function') window.syncNav();
+      }
+      return hit;
     }
+    function sync() { apply(location.hash); }
+
+    /* 点击直接接管：点一次一定进得去 */
+    document.addEventListener('click', function (e) {
+      var t = e.target, a = null;
+      while (t && t !== document) {
+        if (t.tagName === 'A') { a = t; break; }
+        t = t.parentNode;
+      }
+      if (!a || !a.getAttribute) return;
+      var h = a.getAttribute('href');
+      if (!h || h.charAt(0) !== '#') return;
+      var v = findView(h);
+      if (v) {
+        e.preventDefault();
+        fitTop();
+        apply(h);
+        if (location.hash !== h) {
+          /* 写入历史，浏览器的返回键才能退回来 */
+          try { history.pushState(null, '', h); } catch (err) { location.hash = h; }
+        }
+        return;
+      }
+      /* 其它锚点（含返回主页的 #top）：先退出独立页，再交给浏览器正常滚动 */
+      apply('');
+    });
+
     window.addEventListener('hashchange', sync);
+    window.addEventListener('popstate', function () { sync(); setTimeout(sync, 0); });
+    /* 从后台返回 / bfcache 恢复时按当前 hash 重新对齐，避免停在半开状态 */
+    window.addEventListener('pageshow', function () { fitTop(); sync(); setTimeout(sync, 0); });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) { fitTop(); sync(); }
+    });
     sync();
   })();
 
