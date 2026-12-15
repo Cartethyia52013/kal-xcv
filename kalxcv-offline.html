@@ -699,10 +699,8 @@
     }
     .nav-links::-webkit-scrollbar{display:none;}
     .nav-links a{white-space:nowrap;flex:0 0 auto;}
-    /* 产品 / 产品推荐在手机上排到最前，不用横向滑到尽头才能点到 */
-    .nav-links a[href="#products"],.nav-links a[href="#recommend"]{order:-2;}
-    .nav-links a[href="#products"]{color:#bfe8ff;}
-    .nav-links a[href="#recommend"]{color:#bfe8ff;}
+    /* 产品 / 产品推荐固定在最后两项，靠横向滑动到达（右缘有渐隐提示） */
+    .nav-links a[href="#products"],.nav-links a[href="#recommend"]{color:#bfe8ff;}
     header.nav::after{
       content:"";position:absolute;right:0;top:0;bottom:0;width:34px;pointer-events:none;
       background:linear-gradient(90deg,rgba(4,9,19,0),rgba(4,9,19,.92));
@@ -921,16 +919,16 @@
       <span class="brand-sub">星球档案</span>
     </a>
     <nav class="nav-links">
-      <a href="#" class="nav-notice" id="navNotice">公告</a>
       <a href="#archive">星球档案</a>
+      <a href="#" class="nav-notice" id="navNotice">公告</a>
       <a href="#story">故事</a>
       <a href="#sky">天际</a>
       <a href="#cities">七大城区</a>
       <a href="#fairies">妖精档案</a>
       <a href="#creatures">动物档案</a>
       <a href="#about">创作者</a>
-      <a href="#products">产品</a>
       <a href="#recommend">产品推荐</a>
+      <a href="#products">产品</a>
     </nav>
   </div>
 </header>
@@ -3259,7 +3257,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span><b>kalxcv</b> · 星球档案 · 第 2.95.1 版 · 公开纪念版</span>
+    <span><b>kalxcv</b> · 星球档案 · 第 2.95.2 版 · 公开纪念版</span>
     <span>全部内容为虚构设定 · 由 <b>璀璨喵</b> 创作</span>
   </div>
 </footer>
