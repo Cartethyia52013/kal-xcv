@@ -24,7 +24,8 @@ def fetch():
                     o = json.loads(m.get('message', ''))
                     if o and o.get('id') and o.get('n'):
                         out.append({'id': str(o['id'])[:40], 'n': str(o['n'])[:12],
-                                    's': str(o.get('s', ''))[:40], 't': int(o.get('t') or 0)})
+                                    's': str(o.get('s', ''))[:40], 'c': str(o.get('c', ''))[:24],
+                                    't': int(o.get('t') or 0)})
                 except Exception:
                     pass
             return out

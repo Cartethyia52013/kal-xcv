@@ -502,6 +502,8 @@
   .mx-btn:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(90,180,240,.4);}
   .mx-btn:active{transform:scale(.98);}
   .mx-btn[disabled]{opacity:.6;cursor:default;}
+  .mx-mine{margin-top:12px;font-size:12.5px;line-height:1.85;color:#9db6d6;
+    border-left:2px solid rgba(255,214,150,.5);padding:2px 0 2px 12px;}
   .mx-list{margin-top:26px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
   .mx-item{border:1px solid rgba(140,180,255,.14);border-radius:16px;padding:13px 17px;background:rgba(10,20,38,.52);}
   .mx-item b{color:#dff0ff;font-weight:500;font-size:13.5px;letter-spacing:.04em;}
@@ -5260,7 +5262,7 @@
     <a class="page-back" href="#top">← 返回星球主页</a>
     <div class="sec-index">MEMORY RIVER</div>
     <h2 class="sec-title">记忆星河</h2>
-    <p class="sec-desc" style="margin-top:12px;">每个来过的人，都会在这条河里留下一颗星，永久保存。星多了，就连成一片银河——可以拖动旋转、放大缩小，点任意一颗星，看看那是谁留下的。不记 IP、不装统计脚本。</p>
+    <p class="sec-desc" style="margin-top:12px;">每位来客只能在这条河里留下一颗星，永久保存。星多了，就连成一片银河——可以拖动旋转、放大缩小，点任意一颗星，看看那是谁、从哪座城市来的。只记一颗星和它大致所在的地区，不保存 IP 原文、不装统计脚本。</p>
     <div class="mx-stage" id="mxStage">
       <canvas id="mxCanvas"></canvas>
       <div class="mx-hud">拖动旋转 · 滚轮 / 双指缩放 · 点一颗星看见是谁</div>
@@ -5273,6 +5275,7 @@
       <input class="mx-input" id="mxWord" maxlength="40" placeholder="留一句话（可不填，40 字内）" aria-label="留言" />
       <button class="mx-btn" id="mxGo" type="button">点亮我的星</button>
     </div>
+    <div class="mx-mine" id="mxMineTip" style="display:none"></div>
     <div class="mx-list" id="mxList"></div>
   </div>
 </div>
@@ -5305,7 +5308,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span><b>kalxcv</b> · 星球档案 · 第 3.21 版</span>
+    <span><b>kalxcv</b> · 星球档案 · 第 3.22 版</span>
     <span>全部内容为虚构设定 · 由 <b>璀璨喵</b> 创作</span>
   </div>
 </footer>
@@ -6158,6 +6161,7 @@ var S = {
     'https://raw.githubusercontent.com/Cartethyia52013/kal-xcv/main/stars.json'
   ];
   var LS_ID = 'kx_vid', LS_STARS = 'kx_stars', LS_NICK = 'kx_nick', LS_OUT = 'kx_outbox';
+  var LS_MINE = 'kx_mine', LS_GEO = 'kx_geo';
   var MAX_DOTS = 12000;
 
   var cv = document.getElementById('mxCanvas');
@@ -6187,6 +6191,55 @@ var S = {
   }
   function clean(v, max) { return (v || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max); }
 
+  /* ---------- 访客大致地区（只取城市级，不存 IP） ---------- */
+  function placeOf(j) {
+    if (!j) return '';
+    var arr = [j.country || j.country_name || '', j.region || j.region_name || '', j.city || ''];
+    var seen = {}, out = [];
+    for (var i = 0; i < arr.length; i++) {
+      var v = String(arr[i] || '').trim();
+      if (!v || seen[v]) continue;
+      seen[v] = 1; out.push(v);
+    }
+    return out.slice(0, 3).join('·').slice(0, 24);
+  }
+  var geoCache = null;
+  try { geoCache = localStorage.getItem(LS_GEO) || null; } catch (e) {}
+  var CC = {CN:'中国',HK:'中国香港',TW:'中国台湾',MO:'中国澳门',US:'美国',JP:'日本',SG:'新加坡',GB:'英国',
+            KR:'韩国',CA:'加拿大',AU:'澳大利亚',DE:'德国',FR:'法国',RU:'俄罗斯',MY:'马来西亚',TH:'泰国',
+            VN:'越南',PH:'菲律宾',ID:'印度尼西亚',IN:'印度',NZ:'新西兰',NL:'荷兰',IT:'意大利',ES:'西班牙',
+            BR:'巴西',AE:'阿联酋'};
+  function geoSource(url) {
+    return fetch(url, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j) return '';
+        if (j.detail) {
+          var d = j.detail;
+          return placeOf({ country: d.country, region: d.state, city: d.city });
+        }
+        if (j.success === false) return '';
+        var cc = String(j.country || j.country_code || '');
+        return placeOf({ country: CC[cc] || cc || j.country_name, region: j.region, city: j.city });
+      });
+  }
+  function geo() {
+    if (geoCache) return Promise.resolve(geoCache);
+    var urls = ['https://api.vore.top/api/IPdata', 'https://ipinfo.io/json', 'https://ipwho.is/'];
+    var i = 0;
+    function next() {
+      if (i >= urls.length) return Promise.resolve('');
+      return geoSource(urls[i++]).then(function (p) { return p || next(); }).catch(next);
+    }
+    return next().then(function (p) {
+      if (p) { geoCache = p; try { localStorage.setItem(LS_GEO, p); } catch (e) {} }
+      return p || '';
+    });
+  }
+  function withTimeout(pr, ms) {
+    return Promise.race([pr, new Promise(function (res) { setTimeout(function () { res(''); }, ms); })]);
+  }
+
   /* ---------- 写入公共通道（失败进离网队列） ---------- */
   function publish(rec) {
     return fetch(API, {
@@ -6203,14 +6256,18 @@ var S = {
     });
   }
 
-  function record(name, word) {
+  function record(name, word, place) {
     var rec = {
       v: 1, id: vid + '-' + Date.now().toString(36),
-      n: clean(name, 12) || '匿名旅人', s: clean(word, 40), t: Date.now()
+      n: clean(name, 12) || '匿名旅人', s: clean(word, 40),
+      c: clean(place || '', 24), t: Date.now()
     };
     rec.mine = true;
     local.push(rec); lsSet(LS_STARS, local.slice(-3000));
-    try { localStorage.setItem(LS_NICK, rec.n); } catch (e) {}
+    try {
+      localStorage.setItem(LS_NICK, rec.n);
+      localStorage.setItem(LS_MINE, rec.id);
+    } catch (e) {}
     publish(rec).then(function (ok) { if (!ok) { outbox.push(rec); lsSet(LS_OUT, outbox); } });
     return rec;
   }
@@ -6221,7 +6278,8 @@ var S = {
 
   function norm(x) {
     if (!x || !x.id || !x.n) return null;
-    return { id: String(x.id).slice(0, 40), n: String(x.n).slice(0, 12), s: String(x.s || '').slice(0, 40), t: +x.t || 0 };
+    return { id: String(x.id).slice(0, 40), n: String(x.n).slice(0, 12), s: String(x.s || '').slice(0, 40),
+             c: String(x.c || '').slice(0, 24), t: +x.t || 0 };
   }
 
   function rebuild() {
@@ -6240,7 +6298,11 @@ var S = {
 
   function renderInfo() {
     var mine = stars.filter(function (r) { return r.mine; }).length;
-    var msg = '银河里共有 <b>' + stars.length + '</b> 颗星 · 其中 <b>' + mine + '</b> 颗是你留下的';
+    var cities = {};
+    stars.forEach(function (r) { if (r.c) cities[r.c] = 1; });
+    var nCity = Object.keys(cities).length;
+    var msg = '银河里共有 <b>' + stars.length + '</b> 颗星' + (nCity ? ' · 来自 <b>' + nCity + '</b> 个地方' : '')
+      + (mine ? ' · 其中 <b>' + mine + '</b> 颗是你留下的' : '');
     if (outbox.length) msg += '<br><span style="color:#c8a26a">有 ' + outbox.length + ' 颗星还没送上云端，下次打开会自动补上。</span>';
     else if (riverOffline) msg += '<br><span style="color:#c8a26a">公共通道暂时连不上，你的星先存在这台设备上。</span>';
     meta.innerHTML = msg;
@@ -6260,7 +6322,8 @@ var S = {
     show.forEach(function (r) {
       var it = document.createElement('div'); it.className = 'mx-item';
       var b = document.createElement('b'); b.textContent = r.n;
-      var em = document.createElement('em'); em.textContent = fmt(r.t) + (r.mine ? ' · 你' : '');
+      var em = document.createElement('em');
+      em.textContent = fmt(r.t) + (r.c ? ' · ' + r.c : '') + (r.mine ? ' · 你' : '');
       it.appendChild(b); it.appendChild(em);
       if (r.s) { var sp = document.createElement('span'); sp.textContent = r.s; it.appendChild(sp); }
       list.appendChild(it);
@@ -6489,7 +6552,8 @@ var S = {
     sel = p;
     info.innerHTML = '';
     var b = document.createElement('b'); b.textContent = p.r.n + (p.r.mine ? '（你）' : '');
-    var em = document.createElement('em'); em.textContent = fmt(p.r.t);
+    var em = document.createElement('em');
+    em.textContent = fmt(p.r.t) + (p.r.c ? ' · 来自 ' + p.r.c : '');
     info.appendChild(b);
     if (p.r.s) { var sp = document.createElement('span'); sp.textContent = p.r.s; info.appendChild(sp); }
     info.appendChild(em);
@@ -6538,25 +6602,53 @@ var S = {
   /* 每次访问自动留一颗星 */
   var nick = '';
   try { nick = localStorage.getItem(LS_NICK) || ''; } catch (e) {}
-  var lastDay = '';
-  try { lastDay = localStorage.getItem('kx_day') || ''; } catch (e) {}
-  var today = new Date().toISOString().slice(0, 10);
-  if (lastDay !== today) {
-    try { localStorage.setItem('kx_day', today); } catch (e) {}
-    record(nick, '');
-    rebuild();
+  var myId = '';
+  try { myId = localStorage.getItem(LS_MINE) || ''; } catch (e) {}
+  if (!myId) {
+    withTimeout(geo(), 4000).then(function (place) {
+      record('', '', place);
+      try { myId = localStorage.getItem(LS_MINE) || ''; } catch (e) {}
+      rebuild(); syncMine();
+    });
+  } else {
+    syncMine();
+  }
+
+  function myStar() {
+    for (var i = 0; i < stars.length; i++) if (stars[i].id === myId) return stars[i];
+    return null;
+  }
+  function syncMine() {
+    var btn = document.getElementById('mxGo');
+    var tip = document.getElementById('mxMineTip');
+    var nEl = document.getElementById('mxName'), wEl = document.getElementById('mxWord');
+    var done = !!myId;
+    if (btn) {
+      btn.textContent = done ? '我的星已在星河' : '点亮我的星';
+      btn.disabled = done;
+      btn.style.opacity = done ? '.55' : '';
+    }
+    if (nEl) { nEl.disabled = done; nEl.style.opacity = done ? '.5' : ''; }
+    if (wEl) { wEl.disabled = done; wEl.style.opacity = done ? '.5' : ''; }
+    if (tip) {
+      tip.style.display = done ? 'block' : 'none';
+      tip.innerHTML = '每位来客只能留下一颗星——你的那颗已经在星河里了，<b style="color:#ffe4b0">金色</b>的那颗就是它。';
+    }
   }
 
   var btn = document.getElementById('mxGo');
   if (btn) btn.addEventListener('click', function () {
+    if (myId) return;
     var nEl = document.getElementById('mxName'), wEl = document.getElementById('mxWord');
-    var rec = record(nEl ? nEl.value : '', wEl ? wEl.value : '');
-    if (wEl) wEl.value = '';
-    btn.disabled = true; btn.textContent = '已点亮';
-    rebuild();
-    var p = pts[pts.length - 1];
-    if (p) { sel = p; }
-    setTimeout(function () { btn.disabled = false; btn.textContent = '再点亮一颗'; }, 1200);
+    btn.disabled = true; btn.textContent = '点亮中…';
+    withTimeout(geo(), 4000).then(function (place) {
+      record(nEl ? nEl.value : '', wEl ? wEl.value : '', place);
+      try { myId = localStorage.getItem(LS_MINE) || ''; } catch (e) {}
+      if (wEl) wEl.value = '';
+      rebuild(); syncMine();
+      var m = myStar();
+      if (m) { for (var i = 0; i < pts.length; i++) if (pts[i].r.id === m.id) { sel = pts[i]; break; } }
+    });
   });
 
   /* 进出独立页时停/启动画 */
