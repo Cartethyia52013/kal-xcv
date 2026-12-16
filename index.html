@@ -21,19 +21,20 @@
   .creature-media.plate .plate-ring{position:absolute;width:132px;height:132px;border-radius:50%;
     border:1px solid rgba(140,180,255,.28);box-shadow:inset 0 0 34px rgba(121,230,255,.16);}
   .creature-media.plate .glyph{position:relative;z-index:1;font-family:var(--sans);font-weight:300;font-size:52px;
-    color:#dbeaff;letter-spacing:.04em;white-space:nowrap;line-height:1;
+    color:#dbeaff;letter-spacing:.06em;white-space:nowrap;line-height:1;
     text-shadow:0 0 28px rgba(121,230,255,.55);transition:transform .9s ease;}
   .creature:hover .creature-media.plate .glyph{transform:scale(1.07);}
+  .creature-media.plate .plate-note{position:absolute;left:0;right:0;bottom:72px;text-align:center;
+    font-size:10.5px;letter-spacing:.26em;color:rgba(160,195,235,.55);}
   @media (max-width:760px){
-    .creature-media.plate .glyph{font-size:34px;white-space:nowrap;}
+    .creature-media.plate .glyph{font-size:34px;}
     .creature-media.plate .plate-ring{width:92px;height:92px;}
     .creature-media.plate .plate-note{display:none;}
-    .modal-img.plate .glyph{font-size:52px;white-space:nowrap;}
+    .modal-img.plate .glyph{font-size:52px;}
   }
-  .creature-media.plate .plate-note{position:absolute;left:0;right:0;bottom:72px;text-align:center;font-size:10.5px;letter-spacing:.26em;color:rgba(160,195,235,.55);}
   .modal-img.plate{display:flex;align-items:center;justify-content:center;
     background:radial-gradient(circle at 50% 44%, rgba(58,120,205,.30), rgba(7,14,28,.97) 64%);}
-  .modal-img.plate .glyph{font-family:var(--sans);font-weight:300;font-size:76px;color:#e4f0ff;text-shadow:0 0 32px rgba(121,230,255,.6);}
+  .modal-img.plate .glyph{font-family:var(--sans);font-weight:300;white-space:nowrap;font-size:76px;color:#e4f0ff;text-shadow:0 0 32px rgba(121,230,255,.6);}
 
   :root{
     --bg:#040913;
@@ -1298,7 +1299,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 01</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NcenbbYPOoOnNZxXAPZcP8rInrh" alt="蓝白小猫：蓝白双色短毛猫，尾尖带着一小簇蓝光" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>蓝白小猫</h3><span class="latin">Felis caeruleus</span></div>
         </div>
         <div class="creature-body">
@@ -1316,7 +1316,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 02</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XoJ3b4Fb1oillCxu46ocWwgDnQd" alt="晶体尾巴的小狗：米白色幼犬，尾巴由蓝色透明晶体构成" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶体尾巴的小狗</h3><span class="latin">Canis crystallicaudus</span></div>
         </div>
         <div class="creature-body">
@@ -1334,7 +1333,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 03</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QK8dbYlgzoVnExx45PfchCRxnTX" alt="鸡：白羽带淡蓝光泽的鸡站在苔藓地上" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>鸡</h3><span class="latin">Gallus kalxcv</span></div>
         </div>
         <div class="creature-body">
@@ -1352,7 +1350,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 04</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Tz8sbOIyvo80v2xWXuwcTco3nvg" alt="能量蝶：翅膀由青蓝色流动能量光构成的蝴蝶" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>能量蝶</h3><span class="latin">Papilio energiae</span></div>
         </div>
         <div class="creature-body">
@@ -1370,7 +1367,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 05</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QRl2bWNbeo9bqGxFY8ccUo13nfe" alt="绿晶蛇：绿色半透明晶体鳞片的蛇盘在暗河边石头上" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>绿晶蛇</h3><span class="latin">Serpens viridicrystallus</span></div>
         </div>
         <div class="creature-body">
@@ -1388,7 +1384,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 06</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OtBrbiYfGo4bqyxhQ2QcTp2HnWb" alt="白晶鸟：白色晶体状羽毛的鸟在星空中展翅" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>白晶鸟</h3><span class="latin">Avis alba crystallina</span></div>
         </div>
         <div class="creature-body">
@@ -1406,7 +1401,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 07</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L5AAb0MDZoPOeuxwRuycHwt4ngc" alt="星纱水母：半透明伞盖、蓝紫渐变的浮空生物" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>星纱水母</h3><span class="latin">Velum stellare</span></div>
         </div>
         <div class="creature-body">
@@ -1424,7 +1418,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 08</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YHUybhrILoW9TJxgzlOcV45tnlN" alt="晶体心的小鱼：半透明小鱼，胸腔里有一颗发光的晶体心脏" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶体心的小鱼</h3><span class="latin">Piscis cordis crystalli</span></div>
         </div>
         <div class="creature-body">
@@ -1442,7 +1435,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 09</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TWLUb21TioEkjDxJNUqc2lrhnbu" alt="水蜻蜓：翅膀如水晶薄片、停在浅水上的蜻蜓" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>水蜻蜓</h3><span class="latin">Anax crystallinus</span></div>
         </div>
         <div class="creature-body">
@@ -1460,7 +1452,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 010</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MTuHbhFOzopa3Ax2VpycN1L2n9f" alt="牛：白与灰蓝相间、牛角带淡蓝纹路的牛站在草原上" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>牛</h3><span class="latin">Bos kalxcv</span></div>
         </div>
         <div class="creature-body">
@@ -1478,7 +1469,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 011</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IVaxbEOZoo25wXxmAoQcw40Hnde" alt="棉羊：羊毛蓬松如棉花的白色绵羊" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>棉羊</h3><span class="latin">Ovis gossypium</span></div>
         </div>
         <div class="creature-body">
@@ -1496,7 +1486,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 012</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FcqRbMIcaoEfStx0Bnhcjq3knvd" alt="暗狼：月光下黑色毛发的狼，眼睛泛蓝光" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>暗狼</h3><span class="latin">Lupus tenebris</span></div>
         </div>
         <div class="creature-body">
@@ -1514,7 +1503,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 013</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ukyrb1a1AoY2o7xyPiRcEHiLn1b" alt="萤晶虫：透明晶体甲壳、腹端发出青蓝光的小甲虫" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>萤晶虫</h3><span class="latin">Lampyris crystallina</span></div>
         </div>
         <div class="creature-body">
@@ -1532,7 +1520,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 014</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DXb1bzd4VoZr6mxU4cscRBHznIe" alt="龙虾：深蓝甲壳带银白纹路的龙虾立在礁石上" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>龙虾</h3><span class="latin">Homarus kalxcv</span></div>
         </div>
         <div class="creature-body">
@@ -1550,7 +1537,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 015</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Jas9bsY7AoKTLcxknKgcNsRqnPe" alt="棉狐狸：白色长毛、尾巴蓬松的白狐站在林边" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>棉狐狸</h3><span class="latin">Vulpes gossypium</span></div>
         </div>
         <div class="creature-body">
@@ -1568,7 +1554,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 16</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FtGubqRUIorNmJxgZw3cPsn4nEf" alt="白河浮鲸：珍珠白色巨兽游过云海，背部生长发光苔原与晶簇" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>白河浮鲸</h3><span class="latin">Balaena nivea</span></div>
         </div>
         <div class="creature-body">
@@ -1586,7 +1571,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 17</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YBS3bnMiOoeiKUxWTBCcIVM7nph" alt="晶鳞鹿：鹿角是整块长出来的青蓝晶体，背脊覆着半透明的晶鳞" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶鳞鹿</h3><span class="latin">Cervus crystallinus</span></div>
         </div>
         <div class="creature-body">
@@ -1604,7 +1588,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 18</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LfyrbevQAoSSBoxGNbScVXVWnQb" alt="紫晶蜥：全身覆着紫罗兰色的晶体鳞，眼瞳是亮青色的竖瞳。它" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>紫晶蜥</h3><span class="latin">Lacerta amethystina</span></div>
         </div>
         <div class="creature-body">
@@ -1622,7 +1605,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 19</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TRw4bfmmeouFxSxyj2jcGeZPnH8" alt="琥珀蜂：腹部是琥珀色的透明晶体，翅膀薄如玻璃。飞过时拖出" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>琥珀蜂</h3><span class="latin">Apis succinea</span></div>
         </div>
         <div class="creature-body">
@@ -1640,7 +1622,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 20</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z7qNbUKDvoYRfmxPtiWcGdEsnVb" alt="晶壳蜗牛：壳是一层层堆起来的螺旋晶体，壳里有光在慢慢流动。" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶壳蜗牛</h3><span class="latin">Cochlea vitrea</span></div>
         </div>
         <div class="creature-body">
@@ -1658,7 +1639,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 21</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A1A0bSR4soncUyx2zeNcg7gVnSf" alt="晶刺猬：背上每一根刺都是一枚细小的晶体，受惊时会整片立起" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶刺猬</h3><span class="latin">Erinaceus spinosus</span></div>
         </div>
         <div class="creature-body">
@@ -1676,7 +1656,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 22</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QWxybPLxKop6DLxRtNicYRSXn82" alt="碎晶蟹：甲壳像摔碎又长回去的晶体，缝隙里透出蓝光。它把碎" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>碎晶蟹</h3><span class="latin">Cancer fractus</span></div>
         </div>
         <div class="creature-body">
@@ -1694,7 +1673,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 23</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PxRubSm45oTnh0x9M3CcE9BZnPc" alt="青晶蛙：皮肤半透明，能看见里面淡青色的骨骼。叫声像两片玻" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>青晶蛙</h3><span class="latin">Rana vitrea</span></div>
         </div>
         <div class="creature-body">
@@ -1712,7 +1690,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 24</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RQr5bNdogo2Ikexcl1PcJo4FnMf" alt="晶露螳螂：前足内侧凝着一层露水般的晶膜，挥落时会在空中留下" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶露螳螂</h3><span class="latin">Mantis roralis</span></div>
         </div>
         <div class="creature-body">
@@ -1730,7 +1707,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 25</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PNchbSp75ocfO6xzf1Scbl1OnPc" alt="银晶貂：毛色银白，尾尖和耳缘长着细小的晶体。它喜欢偷亮的" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>银晶貂</h3><span class="latin">Martes argentea</span></div>
         </div>
         <div class="creature-body">
@@ -1748,7 +1724,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 26</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XdpHblRvDo7z0axJeiVcwd78nkb" alt="晶纹陆龟：背甲上天然长出一圈圈晶纹，越老的龟纹路越密。有人" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶纹陆龟</h3><span class="latin">Testudo crystallina</span></div>
         </div>
         <div class="creature-body">
@@ -1766,7 +1741,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 27</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LofHbifeyo7lWGxFibJcskzrnGh" alt="晶角羊：双角由淡金色晶体盘成螺旋，一年长一层。牧人剪它的" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶角羊</h3><span class="latin">Ovis cornucrystallina</span></div>
         </div>
         <div class="creature-body">
@@ -1784,7 +1758,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 28</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UIqkbOHrGo3BfWxVclHcjDSCnfl" alt="晶背甲虫：背甲是一整块黑色晶体，边缘泛蓝。它推的东西不是粪" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶背甲虫</h3><span class="latin">Scarabaeus vitreus</span></div>
         </div>
         <div class="creature-body">
@@ -1802,7 +1775,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 29</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UxZQb7UFNozLE9xRl7dcTQNbntg" alt="晶须海豹：胡须是一根根细晶，能在全黑的水下感知洋流。它睡觉" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶须海豹</h3><span class="latin">Phoca crystallifera</span></div>
         </div>
         <div class="creature-body">
@@ -1820,7 +1792,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 30</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GB6SbNSIVohOHZxC3aZcZbJVnYd" alt="晶壳寄居蟹：它不住贝壳，住一块中空的晶体。换壳时会在浅滩上排" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶壳寄居蟹</h3><span class="latin">Pagurus vitreus</span></div>
         </div>
         <div class="creature-body">
@@ -1838,7 +1809,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 31</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GSW8bWTLpoeO5Uxe7M7cr4QanYb" alt="白晶羚：通体雪白，额心嵌着一小枚晶体，跑动时像一颗移动的" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>白晶羚</h3><span class="latin">Gazella alba</span></div>
         </div>
         <div class="creature-body">
@@ -1856,7 +1826,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 32</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SEGRb00VKoYDgBxsvL1ch4XenZb" alt="晶羽猫头鹰：飞羽末端凝着细晶，落枝时不发一声。它的眼睛能在两" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶羽猫头鹰</h3><span class="latin">Strix vitrea</span></div>
         </div>
         <div class="creature-body">
@@ -1874,7 +1843,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 33</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IqMQb19p5owimvxkJa4cEK3Cnih" alt="蓝晶鲟：背脊一排菱形晶板，寿命长到人们用它的年龄来纪年。" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>蓝晶鲟</h3><span class="latin">Acipenser caeruleus</span></div>
         </div>
         <div class="creature-body">
@@ -1892,7 +1860,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 34</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DEMQb8JzvoQdx7xQpEIcyuSenLI" alt="晶体蜈蚣：每一节体节都是一小片晶体，走得越快步节越亮。它不" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶体蜈蚣</h3><span class="latin">Scolopendra crystallina</span></div>
         </div>
         <div class="creature-body">
@@ -1910,7 +1877,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 35</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LbOLbKnGXoqmycxL3aqcvYWBn0e" alt="晶绒兔：耳朵内侧是薄薄的晶膜，能收拢远处的声音。它跳起来" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶绒兔</h3><span class="latin">Lepus crystallinus</span></div>
         </div>
         <div class="creature-body">
@@ -1928,7 +1894,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 36</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O5cxbrV9Lo1U5ex3PmTc6ugQnWc" alt="晶甲鼠：背上一小块硬晶甲，是这颗星球最小的晶体生物。它把" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶甲鼠</h3><span class="latin">Mus crystallinus</span></div>
         </div>
         <div class="creature-body">
@@ -1946,7 +1911,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 37</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/J2SYbPU9Torh4gx8Wukci03Inhf" alt="晶鳞蟒：鳞片像一片片薄晶叠成，游动时整条身体泛起波浪状的" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶鳞蟒</h3><span class="latin">Python crystallinus</span></div>
         </div>
         <div class="creature-body">
@@ -1964,7 +1928,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 38</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KWnFbX2qpozM2axv38Pc0VUSnxe" alt="晶蹄驼：四蹄是整块晶体，走沙地不留痕。驼峰里存的不是水，" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶蹄驼</h3><span class="latin">Camelus crystallinus</span></div>
         </div>
         <div class="creature-body">
@@ -1982,7 +1945,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 39</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DmrHbc7E6o6yRlxPHEdctw7PnBe" alt="晶棘蜥：全身布满棘状晶体，走路极慢，靠一身硬壳活着。它喝" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶棘蜥</h3><span class="latin">Moloch vitreus</span></div>
         </div>
         <div class="creature-body">
@@ -2000,7 +1962,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 40</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Y8Z8b5zwDoTAPcxIDP9cFqmwnij" alt="冰晶狐：毛尖凝着霜一样的晶粒，呼吸带出白雾。它在雪线附近" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>冰晶狐</h3><span class="latin">Vulpes glacialis</span></div>
         </div>
         <div class="creature-body">
@@ -2018,7 +1979,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 41</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QHnqbqPEFo3CWBxLMbTcsvMMngc" alt="晶爪鹰：爪尖是五枚短晶，抓住猎物时不会滑脱。它一生只认一" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶爪鹰</h3><span class="latin">Aquila crystallina</span></div>
         </div>
         <div class="creature-body">
@@ -2036,7 +1996,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 42</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S9RobiRdfocz7ixfs0XcrEMEnag" alt="晶巢蚁：把晶粒咬碎、混进唾液筑巢，巢壁会透光。整座蚁丘在" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶巢蚁</h3><span class="latin">Formica crystallina</span></div>
         </div>
         <div class="creature-body">
@@ -2054,7 +2013,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 43</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BfQRbEGGIo2GV3x3KA1c5pU6nKe" alt="晶尾孔雀：尾羽展开时，每一根羽端都是一小片晶体，像把一整片" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶尾孔雀</h3><span class="latin">Pavo crystallinus</span></div>
         </div>
         <div class="creature-body">
@@ -2072,7 +2030,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 44</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JcpQb0hR1oU6J9xMNI7csGvwnfh" alt="晶球藻团：数万枚单细胞聚成一枚透明的球，在水中缓慢旋转。它" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶球藻团</h3><span class="latin">Volvox vitreus</span></div>
         </div>
         <div class="creature-body">
@@ -2090,7 +2047,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 45</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BRh5bPtrVoqkvvxlgo9c1peJnUb" alt="晶脊鲸：背脊长着一列晶棘，浮上水面换气时会带起一道水光。" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶脊鲸</h3><span class="latin">Balaena crystallina</span></div>
         </div>
         <div class="creature-body">
@@ -2108,7 +2064,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 46</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Nt7xbSeRHou91mxU1hQcWt92ncd" alt="苔背熊：背上长着一层真的苔藓，冬眠醒来时苔藓还在长。老熊" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>苔背熊</h3><span class="latin">Ursus muscosus</span></div>
         </div>
         <div class="creature-body">
@@ -2126,7 +2081,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 47</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H1TibvsQposaGbxSyb3c6xDnnpg" alt="雾角鹿：角上总缠着一小团雾，走到哪里都跟着一层水汽。它一" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>雾角鹿</h3><span class="latin">Cervus nebulae</span></div>
         </div>
         <div class="creature-body">
@@ -2144,7 +2098,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 48</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H2qBbdKagof9cGxpwCLc04zhnjd" alt="藤尾猴：尾巴细长如藤，能缠住整根枝干。它们用尾巴互相拉成" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>藤尾猴</h3><span class="latin">Cercopithecus viteus</span></div>
         </div>
         <div class="creature-body">
@@ -2162,7 +2115,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 49</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MUZJbbaerop1JUxFljwcdC5RnDb" alt="树冠松鼠：在林星城的钢架与树冠之间来去，尾巴上粘着晶尘。它" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>树冠松鼠</h3><span class="latin">Sciurus culminis</span></div>
         </div>
         <div class="creature-body">
@@ -2180,7 +2132,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 50</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RLv8bAbYMo0ZkxxapNcc0MqtnPe" alt="影斑豹：斑纹会随光线变深变浅，站在阴影里几乎完全消失。它" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>影斑豹</h3><span class="latin">Panthera umbra</span></div>
         </div>
         <div class="creature-body">
@@ -2198,7 +2149,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 51</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A8nvboVMGoVuNnxZTu1cMxImncd" alt="绒耳猞猁：耳尖长着一撮绒，能感知空气里极小的震动。它走路时" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>绒耳猞猁</h3><span class="latin">Lynx lanatus</span></div>
         </div>
         <div class="creature-body">
@@ -2216,7 +2166,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 52</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RhD5bGogDo8UiNx1qNPcLndenfd" alt="苔藓野猪：背脊的鬃毛里混着苔藓，拱过的地会长出更好的草。林" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>苔藓野猪</h3><span class="latin">Sus muscosus</span></div>
         </div>
         <div class="creature-body">
@@ -2234,7 +2183,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 53</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JmGxbeVqKorvGVxBkE9cXbpJn9g" alt="长尾野猫：尾巴比身体还长，用来在细枝上平衡。它们对人没有兴" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>长尾野猫</h3><span class="latin">Felis longicauda</span></div>
         </div>
         <div class="creature-body">
@@ -2252,7 +2200,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 54</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RIU4bQuIRoIsBrxgBJnc5avunph" alt="灰林狼：从不成群超过五只，叫起来是两短一长。传说它们记得" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>灰林狼</h3><span class="latin">Canis silvestris</span></div>
         </div>
         <div class="creature-body">
@@ -2270,7 +2217,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 55</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Garqb1ZBPo3knQx3ZmdcKWi8ntg" alt="林间小狐：耳朵大得不成比例，用来听地下的虫。它会在人的门口" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>林间小狐</h3><span class="latin">Vulpes silvatica</span></div>
         </div>
         <div class="creature-body">
@@ -2288,7 +2234,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 56</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PxmKbiLxxolNuBxqbzKcC6O1nWg" alt="树洞浣熊：住在树洞里，把捡来的东西按颜色分堆。有人见过它把" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>树洞浣熊</h3><span class="latin">Procyon cavus</span></div>
         </div>
         <div class="creature-body">
@@ -2306,7 +2251,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 57</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DzT3bQhQ7oIH7MxjiL3cpNtrnag" alt="巨角山羊：角宽过一米，一生只长一次，撞过一次就再也不撞。它" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>巨角山羊</h3><span class="latin">Capra grandicornis</span></div>
         </div>
         <div class="creature-body">
@@ -2324,7 +2268,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 58</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GDokb2ghkocNrpxD9decsQ27nFf" alt="泥沼河马：皮肤上覆着一层会发光的泥，白天沉在沼里只露眼睛。" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>泥沼河马</h3><span class="latin">Hippopotamus palustris</span></div>
         </div>
         <div class="creature-body">
@@ -2342,7 +2285,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 59</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ak0PbjMfMoDJyPxbNjAcmwIWn9b" alt="圆耳田鼠：耳朵圆得像两枚硬币，听得见地下水流。它们在田里挖" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>圆耳田鼠</h3><span class="latin">Microtus rotundus</span></div>
         </div>
         <div class="creature-body">
@@ -2360,7 +2302,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 60</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/THSnbtkcCoB5tQxXY4scWqtgnee" alt="蕨影野马：鬃毛像一丛倒垂的蕨叶，跑起来沙沙响。野马群只在长" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>蕨影野马</h3><span class="latin">Equus filicis</span></div>
         </div>
         <div class="creature-body">
@@ -2378,7 +2319,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 61</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/II1ebv1vYo4Ou1xIuNMcPQq7nso" alt="林麝：体型小，胆子也小，闻到人的味道会僵住半分钟。它身" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>林麝</h3><span class="latin">Moschus silvae</span></div>
         </div>
         <div class="creature-body">
@@ -2396,7 +2336,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 62</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B7ONbtOUAoNO7kxHvSRc0Agnnky" alt="松针貂：毛粗硬如松针，雨打上去会顺着滑落。它能在树间跳跃" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>松针貂</h3><span class="latin">Martes pini</span></div>
         </div>
         <div class="creature-body">
@@ -2414,7 +2353,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 63</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LrYMbZ7hvoLUrPxbQe1cYFBhn8e" alt="藤蔓蜥：尾巴分叉成几根细藤，能缠住枝条把自己吊起来。它挂" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>藤蔓蜥</h3><span class="latin">Lacerta vitis</span></div>
         </div>
         <div class="creature-body">
@@ -2432,7 +2370,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 64</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TvpNbzq3QobjutxTQ1tchb53n8c" alt="露水蛙：只有指甲盖大，皮肤像凝住的露。清晨成百上千只一起" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>露水蛙</h3><span class="latin">Rana roralis</span></div>
         </div>
         <div class="creature-body">
@@ -2450,7 +2387,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 65</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XUbwbzLA8o3hyCxInACcryYQnBe" alt="树皮甲虫：背甲纹路与树皮完全一致，它一生只在一棵树上。树死" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>树皮甲虫</h3><span class="latin">Coleoptera corticis</span></div>
         </div>
         <div class="creature-body">
@@ -2468,7 +2404,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 66</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZyEJbvoEYo5uPAxzUhJcsFY4nv4" alt="蜜袋鼯：滑翔膜边缘泛着淡金，夜里从高处滑下像一小片落叶。" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>蜜袋鼯</h3><span class="latin">Petaurus mellis</span></div>
         </div>
         <div class="creature-body">
@@ -2486,7 +2421,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 67</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V8vVb7RKdoV2fAxC7Q7cok8XnUe" alt="长毛羚：毛长到遮住眼睛，靠耳朵和气味认路。它们排成一线穿" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>长毛羚</h3><span class="latin">Antilope longa</span></div>
         </div>
         <div class="creature-body">
@@ -2504,7 +2438,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 68</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UKTPbjgmIoRu1yxWT7RcqaQInUd" alt="石纹獾：毛色与灰岩一致，挖洞极快。它的洞里常有别的动物借" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>石纹獾</h3><span class="latin">Meles lapideus</span></div>
         </div>
         <div class="creature-body">
@@ -2522,7 +2455,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 69</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KH9Qbs0vuokm32xUWgscOlpDnYc" alt="沼泽獭：在泥水里打滚是它的爱好，皮毛永远半湿。它会把抓到" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>沼泽獭</h3><span class="latin">Lutra palustris</span></div>
         </div>
         <div class="creature-body">
@@ -2540,7 +2472,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 70</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VJaUb12v9oMqj7xy8tic1E06nue" alt="白耳狐：耳内雪白，夜里能反出一点微光。它与人最亲近，会在" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>白耳狐</h3><span class="latin">Vulpes aurialba</span></div>
         </div>
         <div class="creature-body">
@@ -2558,7 +2489,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 71</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vao7beKR5o45m0xGc0scTxuGn4d" alt="潮汐鳐：身体薄如一片叶，随潮水贴着沙底滑行。它背上有一层" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>潮汐鳐</h3><span class="latin">Raja aestus</span></div>
         </div>
         <div class="creature-body">
@@ -2576,7 +2506,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 72</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BfTtbePSwoW8nWxFyHscqi25nod" alt="光鳞鱼群：单条只有指长，成群时会把整片水域照成一片蓝。鱼群" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>光鳞鱼群</h3><span class="latin">Piscis lucens</span></div>
         </div>
         <div class="creature-body">
@@ -2594,7 +2523,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 73</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZKembnaMMotJzHxj4s8cpPfcnvg" alt="深海灯笼鱼：额前垂一枚小灯，灯里养着会发光的菌。它一生没上过" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>深海灯笼鱼</h3><span class="latin">Lucernula abyssi</span></div>
         </div>
         <div class="creature-body">
@@ -2612,7 +2540,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 74</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GXUFbPpwrosP6FxVRfQcuQQDnJc" alt="珊瑚螳螂虾：螯肢上的色彩比珊瑚还多，一击能把贝壳打穿。它守着" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>珊瑚螳螂虾</h3><span class="latin">Squilla coralli</span></div>
         </div>
         <div class="creature-body">
@@ -2630,7 +2557,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 75</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PpEabgO7OodnIfxqiWRcnAlYnLe" alt="蓝环章鱼：受惊时全身亮起蓝环，是这颗星球最清楚的警告。它聪" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>蓝环章鱼</h3><span class="latin">Octopus cyaneus</span></div>
         </div>
         <div class="creature-body">
@@ -2648,7 +2574,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 76</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LUM0bhlCNoB4lkxF4Uqcm0yzn7d" alt="巨型水母：伞盖宽过十米，触手垂到几十米深。它漂过时，整片海" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>巨型水母</h3><span class="latin">Medusa grandis</span></div>
         </div>
         <div class="creature-body">
@@ -2666,7 +2591,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 77</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PJ1AbTiU9oo69vx15L0cFyzfnYZ" alt="海马簇：它们总是一簇一簇地挂在海草上，尾巴互相缠着。浪大" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>海马簇</h3><span class="latin">Hippocampus gregarius</span></div>
         </div>
         <div class="creature-body">
@@ -2684,7 +2608,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 78</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MMSfbZ8dvoODMaxYMTJcpjtVnAd" alt="沙底比目鱼：平躺在沙里，两只眼睛都长在同一侧。它挪动的时候，" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>沙底比目鱼</h3><span class="latin">Pleuronectes harenae</span></div>
         </div>
         <div class="creature-body">
@@ -2702,7 +2625,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 79</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XQ8Ob4VKPoqv73xalUTcu0NTnme" alt="潮池小蟹：只有拇指大，住在潮池里。退潮时它把水堵在池中，涨" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>潮池小蟹</h3><span class="latin">Cancer piscinae</span></div>
         </div>
         <div class="creature-body">
@@ -2720,7 +2642,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 80</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GNgAbUBBMoTbLAxsQ6fceiscn8c" alt="河湾鳗：身体柔软到能钻进任何缝，逆流时贴着石面不走水。它" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>河湾鳗</h3><span class="latin">Anguilla sinuosa</span></div>
         </div>
         <div class="creature-body">
@@ -2738,7 +2659,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 81</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FsKfbyqo9ofkf1xKYJzcLgqKnhf" alt="淡水豚：吻部细长，眼睛几乎不用，全靠回声认路。它常跟着船" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>淡水豚</h3><span class="latin">Delphinus fluvialis</span></div>
         </div>
         <div class="creature-body">
@@ -2756,7 +2676,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 82</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FQr8bqZxpor6A0xq3YCcWev4nV2" alt="海藻海兔：身上长着一丛丛像海藻的突起，游动时像一片被剪下的" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>海藻海兔</h3><span class="latin">Aplysia algarum</span></div>
         </div>
         <div class="creature-body">
@@ -2774,7 +2693,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 83</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CRBGbTGCwodgsfxK6oXckw1Cnhd" alt="冰海磷虾群：寒海里最密的一层生物，多到能把海面染成一片淡红。" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>冰海磷虾群</h3><span class="latin">Euphausia glacialis</span></div>
         </div>
         <div class="creature-body">
@@ -2792,7 +2710,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 84</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GIQkbhWOLor4z3xOxVbcNAmInVf" alt="贝壳寄居虫：一生住在同一枚贝壳里，把壳背在背上爬。壳比它老得" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>贝壳寄居虫</h3><span class="latin">Vermiculus conchae</span></div>
         </div>
         <div class="creature-body">
@@ -2810,7 +2727,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 85</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Cx5wbpezIozBWyxdItsc5wdinrg" alt="深海六鳃鲨：最古老的鲨之一，六道鳃裂，动作极慢。它上浮一次要" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>深海六鳃鲨</h3><span class="latin">Hexanchus abyssi</span></div>
         </div>
         <div class="creature-body">
@@ -2828,7 +2744,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 86</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TcpwbRe3do9iIJx4Q3cct2yknLc" alt="涌泉蝾螈：只活在泉眼周围三米内，水一断它就死。皮肤会随水温" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>涌泉蝾螈</h3><span class="latin">Salamandra fontis</span></div>
         </div>
         <div class="creature-body">
@@ -2846,7 +2761,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 87</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LZakbnUVComlf4xpaDwcZ1WCnRe" alt="水獭群：五六只一起，睡觉时手拉着手，怕被水冲散。它们把最" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>水獭群</h3><span class="latin">Lutra gregalis</span></div>
         </div>
         <div class="creature-body">
@@ -2864,7 +2778,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 88</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XSJjbAnvGouD5PxAifBcLonMn9c" alt="波纹水蛇：游动时身体扭成规则的波纹，几乎不激起水花。它能在" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>波纹水蛇</h3><span class="latin">Natrix undata</span></div>
         </div>
         <div class="creature-body">
@@ -2882,7 +2795,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 89</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ApxSbrMCeoznyoxgDHRcg6sXnPe" alt="长翼海鸥：翼展近两米，能借着海风一整天不落地。它们跟着渔船" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>长翼海鸥</h3><span class="latin">Larus longipennis</span></div>
         </div>
         <div class="creature-body">
@@ -2900,7 +2812,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 90</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XZ4WbygYRoTwEhxvEZvceKurnve" alt="高空信天翁：一生大部分时间在空中，落地只为繁殖。它认得海上的" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>高空信天翁</h3><span class="latin">Diomedea alta</span></div>
         </div>
         <div class="creature-body">
@@ -2918,7 +2829,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 91</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ARtsbEthMowq73xiiKIcujoBnlg" alt="雾隼：俯冲时几乎不发出声音，羽毛边缘柔软如绒。它常停在" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>雾隼</h3><span class="latin">Falco nebulae</span></div>
         </div>
         <div class="creature-body">
@@ -2936,7 +2846,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 92</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NEF4bapDEofDY9xGawgcDgSKn2c" alt="双尾燕：尾羽分两条长剪，飞起来像两个黑色的箭头。它们把巢" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>双尾燕</h3><span class="latin">Hirundo bicauda</span></div>
         </div>
         <div class="creature-body">
@@ -2954,7 +2863,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 93</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VcPlbYvxSodkmLxPW6Yczqdentf" alt="夜行蝠群：黄昏出洞，成一条黑色的河，能持续飞一小时。它们不" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>夜行蝠群</h3><span class="latin">Vespertilio gregarius</span></div>
         </div>
         <div class="creature-body">
@@ -2972,7 +2880,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 94</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WR3Zb9VIXopdYdxOmhVcEUHQnSb" alt="蓝羽翠鸟：羽色是一种几乎没有杂质的蓝，落在水边像一枚钉子。" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>蓝羽翠鸟</h3><span class="latin">Alcedo caerulea</span></div>
         </div>
         <div class="creature-body">
@@ -2990,7 +2897,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 95</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G5iWb87EaofP8gxuenFcm3zKn7q" alt="云纹鹤：翅上有云一样的白纹，飞得极高，几乎贴着云层。它们" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>云纹鹤</h3><span class="latin">Grus nubila</span></div>
         </div>
         <div class="creature-body">
@@ -3008,7 +2914,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 96</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Bb0tbVMlDoMltgx36HFcslauntd" alt="羽冠鹭：头顶一撮羽冠会随情绪竖起。它站在浅水里一动不动，" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>羽冠鹭</h3><span class="latin">Ardea cristata</span></div>
         </div>
         <div class="creature-body">
@@ -3026,7 +2931,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 97</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/N6OjbPU3uoO9QFxjF62cTRFvntb" alt="星点夜莺：羽上密布极小光点，夜里像一小片会唱歌的天。它的歌" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>星点夜莺</h3><span class="latin">Luscinia stellata</span></div>
         </div>
         <div class="creature-body">
@@ -3044,7 +2948,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 98</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X9jEbVkbwolgaGxEpETc9E66njh" alt="岩壁秃鹫：翼展三米，盘旋时几乎不动翅膀。它们只吃已经死去的" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>岩壁秃鹫</h3><span class="latin">Vultur rupestris</span></div>
         </div>
         <div class="creature-body">
@@ -3062,7 +2965,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 99</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DoZQbSsDiopGivxWJRGcGj3mntg" alt="光尾雨燕：尾羽末端带一小段光，成群飞过夜空像一场缓慢的流星" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>光尾雨燕</h3><span class="latin">Apus lucicauda</span></div>
         </div>
         <div class="creature-body">
@@ -3080,7 +2982,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 100</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BWEebWGv3o2joXxNnOnctFVRnfe" alt="鸣角鸮：头顶两撮耳羽像小小的角，叫起来是低低的两声。夜里" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>鸣角鸮</h3><span class="latin">Otus cantans</span></div>
         </div>
         <div class="creature-body">
@@ -3098,7 +2999,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 101</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G4webngCZorcWWxFQdDcKEEwn7e" alt="萤光甲虫群：成百上千只同时亮起又同时灭，像有人在林子里按开关" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>萤光甲虫群</h3><span class="latin">Lampyris gregalis</span></div>
         </div>
         <div class="creature-body">
@@ -3116,7 +3016,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 102</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VZNqbpAgfo4CDlxbfJzcB201n3g" alt="光丝蜘蛛：吐出的丝在暗处发微光，织成的网像一小片星图。它靠" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>光丝蜘蛛</h3><span class="latin">Aranea lucifila</span></div>
         </div>
         <div class="creature-body">
@@ -3134,7 +3033,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 103</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GRf0bDjaFo3tzVxGcrUc0E6KnMb" alt="星尘蛾：翅上覆着一层会掉的微光粉，一夜能掉一半。掉下来的" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>星尘蛾</h3><span class="latin">Tinea stellata</span></div>
         </div>
         <div class="creature-body">
@@ -3152,7 +3050,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 104</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EnQIbmiUtoOEwUxrW1lcPhklnse" alt="蓝火萤：光更冷，亮得更久，能一直亮到天快亮。它们聚在溪边" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>蓝火萤</h3><span class="latin">Pyractomena caerulea</span></div>
         </div>
         <div class="creature-body">
@@ -3170,7 +3067,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 105</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Te35bT08UojY42xeuhbcCXd2nSd" alt="微光蠕虫：没有眼睛，也没有脚，只在土里慢慢移动。翻开的土里" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>微光蠕虫</h3><span class="latin">Vermes luminis</span></div>
         </div>
         <div class="creature-body">
@@ -3188,7 +3084,6 @@
         <div class="creature-media">
           <span class="creature-no">NO. 106</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AsVPbbMTOolSBhx8PaFcLra6nYg" alt="冷光菌蚊：停在菌盖上，翅膀沾着孢子一起发亮。它们从不远飞，" />
-          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>冷光菌蚊</h3><span class="latin">Fungus frigidus</span></div>
         </div>
         <div class="creature-body">
@@ -3472,7 +3367,7 @@
         <div class="creature-media plate">
           <span class="creature-no">NO. 121</span>
           <div class="plate-ring" aria-hidden="true"></div>
-          <span class="glyph" aria-hidden="true">鼹</span>
+          <span class="glyph" aria-hidden="true">鼠</span>
           <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>矿脂鼹</h3><span class="latin">Talpa bituminosa</span></div>
         </div>
@@ -3529,7 +3424,7 @@
         <div class="creature-media plate">
           <span class="creature-no">NO. 124</span>
           <div class="plate-ring" aria-hidden="true"></div>
-          <span class="glyph" aria-hidden="true">鹫</span>
+          <span class="glyph" aria-hidden="true">鹰</span>
           <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>骨晶鹫</h3><span class="latin">Vultur osseus</span></div>
         </div>
@@ -4289,7 +4184,7 @@
         <div class="creature-media plate">
           <span class="creature-no">NO. 164</span>
           <div class="plate-ring" aria-hidden="true"></div>
-          <span class="glyph" aria-hidden="true">獐</span>
+          <span class="glyph" aria-hidden="true">鹿</span>
           <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>苔原獐</h3><span class="latin">Moschus muscosus</span></div>
         </div>
@@ -4346,7 +4241,7 @@
         <div class="creature-media plate">
           <span class="creature-no">NO. 167</span>
           <div class="plate-ring" aria-hidden="true"></div>
-          <span class="glyph" aria-hidden="true">鳗</span>
+          <span class="glyph" aria-hidden="true">鱼</span>
           <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>潮纹鳗</h3><span class="latin">Anguilla aestuarii</span></div>
         </div>
@@ -4365,7 +4260,7 @@
         <div class="creature-media plate">
           <span class="creature-no">NO. 168</span>
           <div class="plate-ring" aria-hidden="true"></div>
-          <span class="glyph" aria-hidden="true">鳐</span>
+          <span class="glyph" aria-hidden="true">鱼</span>
           <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>蓝河鳐</h3><span class="latin">Raja caerulea</span></div>
         </div>
@@ -4422,7 +4317,7 @@
         <div class="creature-media plate">
           <span class="creature-no">NO. 171</span>
           <div class="plate-ring" aria-hidden="true"></div>
-          <span class="glyph" aria-hidden="true">鲶</span>
+          <span class="glyph" aria-hidden="true">鱼</span>
           <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>长须鲶</h3><span class="latin">Silurus longibarbus</span></div>
         </div>
@@ -4441,7 +4336,7 @@
         <div class="creature-media plate">
           <span class="creature-no">NO. 172</span>
           <div class="plate-ring" aria-hidden="true"></div>
-          <span class="glyph" aria-hidden="true">鲀</span>
+          <span class="glyph" aria-hidden="true">鱼</span>
           <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>星点鲀</h3><span class="latin">Tetraodon stellatus</span></div>
         </div>
@@ -4479,7 +4374,7 @@
         <div class="creature-media plate">
           <span class="creature-no">NO. 174</span>
           <div class="plate-ring" aria-hidden="true"></div>
-          <span class="glyph" aria-hidden="true">鲑</span>
+          <span class="glyph" aria-hidden="true">鱼</span>
           <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>银鳞鲑</h3><span class="latin">Salmo argenteus</span></div>
         </div>
@@ -4498,7 +4393,7 @@
         <div class="creature-media plate">
           <span class="creature-no">NO. 175</span>
           <div class="plate-ring" aria-hidden="true"></div>
-          <span class="glyph" aria-hidden="true">鳝</span>
+          <span class="glyph" aria-hidden="true">鱼</span>
           <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>潜沙鳝</h3><span class="latin">Ophichthys arenarius</span></div>
         </div>
@@ -4650,7 +4545,7 @@
         <div class="creature-media plate">
           <span class="creature-no">NO. 183</span>
           <div class="plate-ring" aria-hidden="true"></div>
-          <span class="glyph" aria-hidden="true">鲵</span>
+          <span class="glyph" aria-hidden="true">鱼</span>
           <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>深潭鲵</h3><span class="latin">Salamandra profunda</span></div>
         </div>
@@ -4726,7 +4621,7 @@
         <div class="creature-media plate">
           <span class="creature-no">NO. 187</span>
           <div class="plate-ring" aria-hidden="true"></div>
-          <span class="glyph" aria-hidden="true">鳟</span>
+          <span class="glyph" aria-hidden="true">鱼</span>
           <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>冰水鳟</h3><span class="latin">Salmo frigidus</span></div>
         </div>
@@ -4916,7 +4811,7 @@
         <div class="creature-media plate">
           <span class="creature-no">NO. 197</span>
           <div class="plate-ring" aria-hidden="true"></div>
-          <span class="glyph" aria-hidden="true">隼</span>
+          <span class="glyph" aria-hidden="true">鸟</span>
           <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>高塔隼</h3><span class="latin">Falco turricola</span></div>
         </div>
@@ -4935,7 +4830,7 @@
         <div class="creature-media plate">
           <span class="creature-no">NO. 198</span>
           <div class="plate-ring" aria-hidden="true"></div>
-          <span class="glyph" aria-hidden="true">鸮</span>
+          <span class="glyph" aria-hidden="true">鹰</span>
           <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>夜巡鸮</h3><span class="latin">Strix noctivaga</span></div>
         </div>
@@ -4954,7 +4849,7 @@
         <div class="creature-media plate">
           <span class="creature-no">NO. 199</span>
           <div class="plate-ring" aria-hidden="true"></div>
-          <span class="glyph" aria-hidden="true">鹫</span>
+          <span class="glyph" aria-hidden="true">鹰</span>
           <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>白尾鹫</h3><span class="latin">Vultur albicauda</span></div>
         </div>
@@ -5011,7 +4906,7 @@
         <div class="creature-media plate">
           <span class="creature-no">NO. 202</span>
           <div class="plate-ring" aria-hidden="true"></div>
-          <span class="glyph" aria-hidden="true">鳐</span>
+          <span class="glyph" aria-hidden="true">鱼</span>
           <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>气流鳐</h3><span class="latin">Raja ventosa</span></div>
         </div>
@@ -5068,7 +4963,7 @@
         <div class="creature-media plate">
           <span class="creature-no">NO. 205</span>
           <div class="plate-ring" aria-hidden="true"></div>
-          <span class="glyph" aria-hidden="true">螟</span>
+          <span class="glyph" aria-hidden="true">蛾</span>
           <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>星尘螟</h3><span class="latin">Tinea stellata</span></div>
         </div>
@@ -5087,7 +4982,7 @@
         <div class="creature-media plate">
           <span class="creature-no">NO. 206</span>
           <div class="plate-ring" aria-hidden="true"></div>
-          <span class="glyph" aria-hidden="true">蜉</span>
+          <span class="glyph" aria-hidden="true">萤</span>
           <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>微光蜉</h3><span class="latin">Ephemera lucida</span></div>
         </div>
