@@ -470,25 +470,25 @@
   .creature-tags span{font-size:11px;letter-spacing:.1em;color:#a8c8ea;border:1px solid rgba(140,180,255,.2);border-radius:999px;padding:3px 10px;background:rgba(121,230,255,.05);}
   .creature{cursor:pointer;}
 
-  /* ===== 3.10 记忆星河 ===== */
+  /* ===== 3.20 记忆星河 · 3D 银河 ===== */
   .mx-inner{max-width:1080px;margin:0 auto;padding:38px 28px 120px;}
-  .mx-sky{position:relative;margin-top:26px;height:min(46vh,380px);border-radius:24px;overflow:hidden;
+  .mx-stage{position:relative;margin-top:22px;height:min(56vh,520px);border-radius:24px;overflow:hidden;
     border:1px solid rgba(140,180,255,.22);
-    background:radial-gradient(ellipse at 50% 118%, rgba(60,120,205,.30), rgba(6,12,24,.97) 62%),
-               radial-gradient(ellipse at 18% 0%, rgba(121,230,255,.10), transparent 56%),
-               radial-gradient(1.2px 1.2px at 12% 22%, rgba(200,225,255,.55), transparent 60%),
-               radial-gradient(1.2px 1.2px at 72% 16%, rgba(200,225,255,.4), transparent 60%),
-               radial-gradient(1.4px 1.4px at 44% 68%, rgba(200,225,255,.35), transparent 60%),
-               radial-gradient(1.2px 1.2px at 86% 58%, rgba(200,225,255,.45), transparent 60%),
-               radial-gradient(1px 1px at 28% 84%, rgba(200,225,255,.3), transparent 60%),
-               radial-gradient(1px 1px at 62% 38%, rgba(200,225,255,.3), transparent 60%);}
-  .mx-star{position:absolute;width:5px;height:5px;border-radius:50%;background:#dff0ff;
-    box-shadow:0 0 10px rgba(180,225,255,.9);animation:mxTw 6s ease-in-out infinite;}
-  .mx-star.mine{background:#ffe4b0;box-shadow:0 0 16px rgba(255,214,150,.95);}
-  .mx-star.fresh{animation:mxPop 1.6s ease-out 1 both, mxTw 6s ease-in-out 1.6s infinite;}
-  @keyframes mxTw{0%,100%{opacity:.35;transform:scale(.8);}50%{opacity:1;transform:scale(1.2);}}
-  @keyframes mxPop{0%{opacity:0;transform:scale(0);}55%{opacity:1;transform:scale(2.6);}100%{opacity:1;transform:scale(1);}}
-  .mx-meta{margin-top:14px;font-size:12.5px;color:#8fb0d8;letter-spacing:.06em;}
+    background:radial-gradient(ellipse at 50% 82%, rgba(70,120,210,.22), rgba(4,9,19,.98) 62%),
+               radial-gradient(ellipse at 22% 6%, rgba(121,230,255,.08), transparent 55%);}
+  .mx-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;}
+  .mx-stage canvas.dragging{cursor:grabbing;}
+  .mx-hud{position:absolute;left:16px;bottom:12px;font-size:11px;letter-spacing:.12em;color:#7e96b8;pointer-events:none;}
+  .mx-info{position:absolute;right:14px;top:14px;max-width:250px;padding:11px 15px;border-radius:14px;
+    background:rgba(6,14,28,.86);border:1px solid rgba(140,180,255,.26);backdrop-filter:blur(6px);
+    font-size:12.5px;color:#d6e8ff;line-height:1.7;display:none;word-break:break-word;}
+  .mx-info.on{display:block;}
+  .mx-info b{display:block;font-weight:500;color:#ffe4b0;font-size:13.5px;margin-bottom:3px;}
+  .mx-info em{display:block;font-style:normal;color:#7f97ba;font-size:11px;letter-spacing:.08em;margin-top:5px;}
+  .mx-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12.5px;
+    letter-spacing:.16em;color:#8fb0d8;}
+  .mx-loading.off{display:none;}
+  .mx-meta{margin-top:14px;font-size:12.5px;color:#8fb0d8;letter-spacing:.06em;line-height:1.9;}
   .mx-meta b{color:#dff0ff;font-weight:500;}
   .mx-form{display:grid;grid-template-columns:1fr 1.7fr auto;gap:12px;margin-top:20px;}
   .mx-input{width:100%;box-sizing:border-box;padding:13px 16px;border-radius:12px;font-size:13.5px;color:#e6f1ff;
@@ -511,10 +511,11 @@
   @media (max-width:760px){
     .mx-form{grid-template-columns:1fr;}
     .mx-list{grid-template-columns:1fr;}
-    .mx-sky{height:34vh;}
+    .mx-stage{height:48vh;}
     .mx-inner{padding:26px 18px 110px;}
+    .mx-hud{font-size:10px;letter-spacing:.06em;}
+    .mx-info{max-width:200px;font-size:12px;}
   }
-
   /* ===== 动物档案小窗 ===== */
   body.locked{overflow:hidden;}
   .modal{position:fixed;inset:0;z-index:300;display:none;}
@@ -5259,8 +5260,13 @@
     <a class="page-back" href="#top">← 返回星球主页</a>
     <div class="sec-index">MEMORY RIVER</div>
     <h2 class="sec-title">记忆星河</h2>
-    <p class="sec-desc" style="margin-top:12px;">每个来过的人，都会在这条河里留下一颗星。不记 IP、不装统计脚本，只留一颗光——想署名就署名，不想就匿名。</p>
-    <div class="mx-sky" id="mxSky" aria-hidden="true"></div>
+    <p class="sec-desc" style="margin-top:12px;">每个来过的人，都会在这条河里留下一颗星，永久保存。星多了，就连成一片银河——可以拖动旋转、放大缩小，点任意一颗星，看看那是谁留下的。不记 IP、不装统计脚本。</p>
+    <div class="mx-stage" id="mxStage">
+      <canvas id="mxCanvas"></canvas>
+      <div class="mx-hud">拖动旋转 · 滚轮 / 双指缩放 · 点一颗星看见是谁</div>
+      <div class="mx-info" id="mxInfo"></div>
+      <div class="mx-loading" id="mxLoading">星海加载中…</div>
+    </div>
     <div class="mx-meta" id="mxMeta">星河正在连线…</div>
     <div class="mx-form">
       <input class="mx-input" id="mxName" maxlength="12" placeholder="署名（可不填）" aria-label="署名" />
@@ -5299,7 +5305,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span><b>kalxcv</b> · 星球档案 · 第 3.10 版</span>
+    <span><b>kalxcv</b> · 星球档案 · 第 3.20 版</span>
     <span>全部内容为虚构设定 · 由 <b>璀璨喵</b> 创作</span>
   </div>
 </footer>
@@ -6143,25 +6149,36 @@ var S = {
 </script>
 
 <script>
-/* kalxcv 3.10 · 记忆星河：每次访问在公共通道留一颗星（不采集 IP / 设备信息） */
+/* kalxcv 3.20 · 记忆星河：3D 银河 + 永久存档（stars.json）+ 本地离网兜底 */
 (function () {
-  var TOPIC = 'kalxcv-xinghe-9f3c1a';
+  var TOPIC = 'kalxcv-xinghe-c4e91b';
   var API = 'https://ntfy.sh/' + TOPIC;
-  var LS_ID = 'kx_vid', LS_STARS = 'kx_stars', LS_NICK = 'kx_nick';
-  var sky = document.getElementById('mxSky');
+  var ARCHIVE = [
+    'https://cdn.jsdelivr.net/gh/Cartethyia52013/kal-xcv@main/stars.json',
+    'https://raw.githubusercontent.com/Cartethyia52013/kal-xcv/main/stars.json'
+  ];
+  var LS_ID = 'kx_vid', LS_STARS = 'kx_stars', LS_NICK = 'kx_nick', LS_OUT = 'kx_outbox';
+  var MAX_DOTS = 12000;
+
+  var cv = document.getElementById('mxCanvas');
+  var stage = document.getElementById('mxStage');
   var meta = document.getElementById('mxMeta');
   var list = document.getElementById('mxList');
-  if (!sky) return;
+  var info = document.getElementById('mxInfo');
+  var loading = document.getElementById('mxLoading');
+  if (!cv || !stage) return;
 
+  /* ---------- 身份与本地存储 ---------- */
   function uid() { return Math.random().toString(36).slice(2, 10); }
   var vid;
   try { vid = localStorage.getItem(LS_ID); if (!vid) { vid = uid(); localStorage.setItem(LS_ID, vid); } }
   catch (e) { vid = uid(); }
 
-  function loadLocal() {
-    try { return JSON.parse(localStorage.getItem(LS_STARS) || '[]'); } catch (e) { return []; }
-  }
-  function saveLocal(a) { try { localStorage.setItem(LS_STARS, JSON.stringify(a.slice(-300))); } catch (e) {} }
+  function lsGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  var local = lsGet(LS_STARS, []);
+  var outbox = lsGet(LS_OUT, []);
 
   function hash(str) {
     var x = 2166136261;
@@ -6170,6 +6187,7 @@ var S = {
   }
   function clean(v, max) { return (v || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max); }
 
+  /* ---------- 写入公共通道（失败进离网队列） ---------- */
   function publish(rec) {
     return fetch(API, {
       method: 'POST',
@@ -6177,85 +6195,330 @@ var S = {
       body: JSON.stringify(rec)
     }).then(function (r) { return r.ok; }).catch(function () { return false; });
   }
+  function flushOutbox() {
+    if (!outbox.length) return;
+    var rec = outbox[0];
+    publish(rec).then(function (ok) {
+      if (ok) { outbox.shift(); lsSet(LS_OUT, outbox); setTimeout(flushOutbox, 900); }
+    });
+  }
 
   function record(name, word) {
     var rec = {
-      v: 1,
-      id: vid + '-' + Date.now().toString(36),
-      n: clean(name, 12) || '匿名旅人',
-      s: clean(word, 40),
-      t: Date.now()
+      v: 1, id: vid + '-' + Date.now().toString(36),
+      n: clean(name, 12) || '匿名旅人', s: clean(word, 40), t: Date.now()
     };
-    var a = loadLocal(); a.push(rec); saveLocal(a);
+    rec.mine = true;
+    local.push(rec); lsSet(LS_STARS, local.slice(-3000));
     try { localStorage.setItem(LS_NICK, rec.n); } catch (e) {}
-    publish(rec);
+    publish(rec).then(function (ok) { if (!ok) { outbox.push(rec); lsSet(LS_OUT, outbox); } });
     return rec;
   }
 
+  /* ---------- 数据汇总 ---------- */
+  var remote = [], archive = [], riverOffline = false;
+  var stars = [];
+
+  function norm(x) {
+    if (!x || !x.id || !x.n) return null;
+    return { id: String(x.id).slice(0, 40), n: String(x.n).slice(0, 12), s: String(x.s || '').slice(0, 40), t: +x.t || 0 };
+  }
+
+  function rebuild() {
+    var seen = {}, arr = [];
+    function push(r) { if (!r || seen[r.id]) return; seen[r.id] = 1; arr.push(r); }
+    local.forEach(function (r) { var n = norm(r); if (n) { n.mine = true; push(n); } });
+    archive.forEach(function (r) { push(norm(r)); });
+    remote.forEach(function (r) { push(norm(r)); });
+    arr.sort(function (a, b) { return (a.t || 0) - (b.t || 0); });
+    stars = arr;
+    layout();
+    renderInfo();
+    renderList();
+    layoutDirty = true;
+  }
+
+  function renderInfo() {
+    var mine = stars.filter(function (r) { return r.mine; }).length;
+    var msg = '银河里共有 <b>' + stars.length + '</b> 颗星 · 其中 <b>' + mine + '</b> 颗是你留下的';
+    if (outbox.length) msg += '<br><span style="color:#c8a26a">有 ' + outbox.length + ' 颗星还没送上云端，下次打开会自动补上。</span>';
+    else if (riverOffline) msg += '<br><span style="color:#c8a26a">公共通道暂时连不上，你的星先存在这台设备上。</span>';
+    meta.innerHTML = msg;
+    if (loading) loading.className = 'mx-loading off';
+  }
+
   function fmt(t) {
-    var d = new Date(t);
-    var p = function (n) { return (n < 10 ? '0' : '') + n; };
-    return (d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    var d = new Date(t || Date.now()), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
   }
 
-  var rendered = {}, riverOffline = false;
-  function addStar(rec, fresh) {
-    var h1 = hash(rec.id), h2 = hash(rec.id + 'y');
-    var x = 3 + (h1 % 9400) / 100;      /* 3% – 97% */
-    var y = 6 + (h2 % 8600) / 100;      /* 6% – 92% */
-    var d = document.createElement('i');
-    d.className = 'mx-star' + (rec.mine ? ' mine' : '') + (fresh ? ' fresh' : '');
-    d.style.left = x + '%';
-    d.style.top = y + '%';
-    d.style.animationDelay = ((h1 % 400) / 100) + 's';
-    var s2 = 5 + (h2 % 5);
-    d.style.width = s2 + 'px'; d.style.height = s2 + 'px';
-    d.title = rec.n + (rec.s ? '：' + rec.s : '');
-    sky.appendChild(d);
-  }
-
-  function renderAll(remote) {
-    var local = loadLocal();
-    var all = {}, arr = [];
-    function push(r) { if (!r || !r.id || all[r.id]) return; all[r.id] = 1; arr.push(r); }
-    local.forEach(function (r) { r.mine = true; push(r); });
-    (remote || []).forEach(function (r) { r.mine = !!all[r.id]; push(r); });
-    arr.sort(function (a, b) { return (b.t || 0) - (a.t || 0); });
-    var show = arr.slice(0, 160);
-
-    sky.innerHTML = '';
-    show.forEach(function (r) { addStar(r, false); });
-
-    var mine = show.filter(function (r) { return r.mine; }).length;
-    meta.innerHTML = '星河中可见 <b>' + show.length + '</b> 颗星 · 其中 <b>' + mine + '</b> 颗是你留下的' +
-      (local.length ? '（本地存了 ' + local.length + ' 颗）' : '') +
-      (riverOffline ? '<br><span style="color:#c8a26a">公共星河暂时连不上，你的星先存在这台设备上，连线后会自动补上去。</span>' : '');
-
+  function renderList() {
+    if (!list) return;
     list.innerHTML = '';
-    if (!show.length) {
-      list.innerHTML = '<div class="mx-empty">还没有星。你是第一个。</div>';
-      return;
-    }
-    show.slice(0, 24).forEach(function (r) {
+    var show = stars.slice(-12).reverse();
+    if (!show.length) { list.innerHTML = '<div class="mx-empty">还没有星。你是第一个。</div>'; return; }
+    show.forEach(function (r) {
       var it = document.createElement('div'); it.className = 'mx-item';
-      var b = document.createElement('b'); b.textContent = r.n || '匿名旅人';
-      var em = document.createElement('em'); em.textContent = fmt(r.t || Date.now()) + (r.mine ? ' · 你' : '');
+      var b = document.createElement('b'); b.textContent = r.n;
+      var em = document.createElement('em'); em.textContent = fmt(r.t) + (r.mine ? ' · 你' : '');
       it.appendChild(b); it.appendChild(em);
       if (r.s) { var sp = document.createElement('span'); sp.textContent = r.s; it.appendChild(sp); }
       list.appendChild(it);
     });
   }
 
+  /* ---------- 3D 银河 ---------- */
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, dpr = 1;
+  var yaw = 0.6, pitch = 0.42, dist = 2.9;
+  var pts = [];
+  var layoutDirty = true;
+  var hover = null, sel = null;
+
+  function layout() {
+    var N = stars.length;
+    var step = 1;
+    if (N > MAX_DOTS) step = Math.ceil(N / MAX_DOTS);
+    pts = [];
+    for (var i = 0; i < N; i += step) {
+      var r0 = stars[i];
+      var h1 = hash(r0.id), h2 = hash(r0.id + 'b'), h3 = hash(r0.id + 'c');
+      var arm = h1 % 3;
+      var t = i / Math.max(1, N - 1);                 /* 0 = 最早，靠近核心 */
+      var rad = 0.22 + Math.pow(t, 0.72) * 1.05 + ((h2 % 1000) / 1000 - 0.5) * 0.08;
+      var theta = arm * (Math.PI * 2 / 3) + rad * 2.55 + ((h3 % 1000) / 1000 - 0.5) * 0.28;
+      var y = ((hash(r0.id + 'y') % 1000) / 1000 - 0.5) * 0.16 * (1.15 - rad * 0.6);
+      pts.push({
+        x: Math.cos(theta) * rad,
+        y: y,
+        z: Math.sin(theta) * rad,
+        mine: !!r0.mine,
+        fresh: Date.now() - r0.t < 180000,
+        r: r0
+      });
+    }
+  }
+
+  var userZoom = false;
+  function resize() {
+    var rect = stage.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, Math.round(rect.width));
+    H = Math.max(1, Math.round(rect.height));
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    if (!userZoom) dist = W < 620 ? 3.55 : 2.95;
+    layoutDirty = true;
+  }
+  window.addEventListener('resize', resize);
+
+  function project(p) {
+    var cy = Math.cos(yaw), sy = Math.sin(yaw);
+    var cx = Math.cos(pitch), sx = Math.sin(pitch);
+    var x1 = p.x * cy - p.z * sy;
+    var z1 = p.x * sy + p.z * cy;
+    var y1 = p.y * cx - z1 * sx;
+    var z2 = p.y * sx + z1 * cx;
+    var zc = z2 + dist;
+    if (zc < 0.15) return null;
+    var f = Math.min(W, H) * 1.05;
+    return { sx: W / 2 + (x1 / zc) * f, sy: H / 2 + (y1 / zc) * f, z: zc, k: 1 / zc };
+  }
+
+  /* ---------- 程序化星尘：让银河的形始终在 ---------- */
+  var dust = [];
+  (function makeDust(n) {
+    var seed = 20251217;
+    function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+    for (var i = 0; i < n; i++) {
+      var arm = i % 3;
+      var t = Math.pow(rnd(), 0.62);
+      var rad = 0.14 + t * 1.22;
+      var theta = arm * (Math.PI * 2 / 3) + rad * 2.5 + (rnd() - 0.5) * 0.42;
+      dust.push({
+        x: Math.cos(theta) * rad * (1 + (rnd() - 0.5) * 0.06),
+        y: (rnd() - 0.5) * 0.09 * (1.2 - t * 0.7),
+        z: Math.sin(theta) * rad * (1 + (rnd() - 0.5) * 0.06),
+        a: 0.10 + rnd() * 0.30,
+        s: 0.6 + rnd() * 1.1
+      });
+    }
+  })(2400);
+
+  var last = 0, idle = 0, dragging = false;
+  function draw(now) {
+    if (!W || !H) resize();
+    if (!document.body.classList.contains('memory-mode')) { rafId = null; return; }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+
+    if (!dragging && now - idle > 2600) yaw += 0.0014;
+
+    /* 核心光晕 */
+    var core = project({ x: 0, y: 0, z: 0 });
+    if (core) {
+      var cg = ctx.createRadialGradient(core.sx, core.sy, 0, core.sx, core.sy, Math.min(W, H) * 0.30);
+      cg.addColorStop(0, 'rgba(150,210,255,.30)');
+      cg.addColorStop(0.25, 'rgba(96,150,235,.13)');
+      cg.addColorStop(1, 'rgba(60,110,200,0)');
+      ctx.fillStyle = cg;
+      ctx.beginPath(); ctx.arc(core.sx, core.sy, Math.min(W, H) * 0.30, 0, 6.284); ctx.fill();
+    }
+
+    /* 星尘（不排序，靠深度衰减） */
+    for (var d = 0; d < dust.length; d++) {
+      var dp = dust[d], dq = project(dp);
+      if (!dq) continue;
+      var dep0 = Math.max(0, Math.min(1, (dist + 1.5 - dq.z) / 2.9));
+      var al = dp.a * (0.25 + dep0 * 0.75);
+      var sz = dp.s * (0.55 + dep0 * 0.9);
+      ctx.fillStyle = 'rgba(150,196,255,' + al.toFixed(3) + ')';
+      ctx.fillRect(dq.sx - sz / 2, dq.sy - sz / 2, sz, sz);
+    }
+
+    /* 真正的星（按远近排序） */
+    var arr = [];
+    for (var j = 0; j < pts.length; j++) {
+      var q = project(pts[j]);
+      if (q) arr.push({ q: q, p: pts[j] });
+    }
+    arr.sort(function (A, B) { return B.q.z - A.q.z; });
+
+    for (var i = 0; i < arr.length; i++) {
+      var it = arr[i], qq = it.q, p = it.p;
+      var dep = Math.max(0, Math.min(1, (dist + 1.5 - qq.z) / 2.9));
+      var scale = 1 / Math.max(0.45, qq.z * 0.42);
+      var rad = (p.mine ? 1.9 : 1.5) * scale * (p.fresh ? 1.5 : 1);
+      var a = 0.55 + dep * 0.42;
+      var col = p.mine ? '255,214,150' : '206,235,255';
+      var g = ctx.createRadialGradient(qq.sx, qq.sy, 0, qq.sx, qq.sy, Math.max(3, rad * 5));
+      g.addColorStop(0, 'rgba(255,255,255,' + Math.min(1, a).toFixed(3) + ')');
+      g.addColorStop(0.18, 'rgba(' + col + ',' + (a * 0.85).toFixed(3) + ')');
+      g.addColorStop(0.45, 'rgba(' + col + ',' + (a * 0.20).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(' + col + ',0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(qq.sx, qq.sy, Math.max(3, rad * 5), 0, 6.284);
+      ctx.fill();
+    }
+
+    var hi = sel || hover;
+    if (hi) {
+      var qh = project(hi);
+      if (qh) {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = 'rgba(255,228,176,.85)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(qh.sx, qh.sy, 9, 0, 6.284); ctx.stroke();
+      }
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  var rafId = null;
+  function loop(now) {
+    draw(now);
+    rafId = requestAnimationFrame(loop);
+  }
+  function start() {
+    if (rafId === null) rafId = requestAnimationFrame(loop);
+  }
+  function stop() {
+    if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+  }
+
+  /* ---------- 交互 ---------- */
+  var px = 0, py = 0, pinch = 0;
+  cv.addEventListener('pointerdown', function (e) {
+    dragging = true; px = e.clientX; py = e.clientY; idle = performance.now();
+    cv.classList.add('dragging');
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  cv.addEventListener('pointermove', function (e) {
+    if (!dragging) { hoverPick(e); return; }
+    var dx = e.clientX - px, dy = e.clientY - py;
+    px = e.clientX; py = e.clientY;
+    yaw += dx * 0.006;
+    pitch = Math.max(-1.25, Math.min(1.25, pitch + dy * 0.005));
+    idle = performance.now();
+  });
+  function endDrag() { dragging = false; idle = performance.now(); cv.classList.remove('dragging'); }
+  cv.addEventListener('pointerup', endDrag);
+  cv.addEventListener('pointercancel', endDrag);
+  cv.addEventListener('pointerleave', function () { hover = null; });
+
+  cv.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    userZoom = true;
+    dist = Math.max(1.15, Math.min(6.5, dist * (1 + (e.deltaY > 0 ? 0.11 : -0.11))));
+    idle = performance.now();
+  }, { passive: false });
+
+  cv.addEventListener('touchmove', function (e) {
+    if (e.touches.length === 2) {
+      var dx = e.touches[0].clientX - e.touches[1].clientX;
+      var dy = e.touches[0].clientY - e.touches[1].clientY;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      if (pinch) { userZoom = true; dist = Math.max(1.15, Math.min(6.5, dist * (pinch / d))); }
+      pinch = d;
+      idle = performance.now();
+    }
+  }, { passive: true });
+  cv.addEventListener('touchend', function () { pinch = 0; });
+
+  function pick(cx, cy, tol) {
+    var best = null, bd = tol;
+    for (var i = 0; i < pts.length; i++) {
+      var q = project(pts[i]);
+      if (!q) continue;
+      var d = Math.hypot(q.sx - cx, q.sy - cy);
+      if (d < bd) { bd = d; best = pts[i]; }
+    }
+    return best;
+  }
+  function hoverPick(e) {
+    var rect = cv.getBoundingClientRect();
+    hover = pick(e.clientX - rect.left, e.clientY - rect.top, 14);
+    cv.style.cursor = hover ? 'pointer' : 'grab';
+  }
+  cv.addEventListener('click', function (e) {
+    var rect = cv.getBoundingClientRect();
+    var p = pick(e.clientX - rect.left, e.clientY - rect.top, 16);
+    if (!p) { info.classList.remove('on'); sel = null; return; }
+    sel = p;
+    info.innerHTML = '';
+    var b = document.createElement('b'); b.textContent = p.r.n + (p.r.mine ? '（你）' : '');
+    var em = document.createElement('em'); em.textContent = fmt(p.r.t);
+    info.appendChild(b);
+    if (p.r.s) { var sp = document.createElement('span'); sp.textContent = p.r.s; info.appendChild(sp); }
+    info.appendChild(em);
+    info.classList.add('on');
+    setTimeout(function () { info.classList.remove('on'); }, 6000);
+  });
+
+  /* ---------- 启动 ---------- */
+  function fetchArchive() {
+    var i = 0;
+    function next() {
+      if (i >= ARCHIVE.length) return Promise.resolve([]);
+      var url = ARCHIVE[i++];
+      return fetch(url, { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (j) { return (j && j.stars) || []; })
+        .catch(next);
+    }
+    return next();
+  }
   function fetchRiver() {
     return fetch(API + '/json?poll=1&since=all', { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (r) { if (!r.ok) throw 0; return r.text(); })
       .then(function (txt) {
         var out = [];
         (txt || '').split('\n').forEach(function (line) {
-          if (!line) return;
+          if (!line.trim()) return;
           try {
-            var m = JSON.parse(line);
-            var o = JSON.parse(m.message);
+            var m = JSON.parse(line), o = JSON.parse(m.message);
             if (o && o.id && o.n) out.push(o);
           } catch (e) {}
         });
@@ -6265,48 +6528,50 @@ var S = {
       .catch(function () { riverOffline = true; return []; });
   }
 
-  /* 每次访问自动留一颗星（同一秒内不重复记） */
+  resize();
+  rebuild();
+  start();
+
+  fetchArchive().then(function (a) { archive = a || []; rebuild(); });
+  fetchRiver().then(function (r) { remote = r || []; rebuild(); flushOutbox(); });
+
+  /* 每次访问自动留一颗星 */
   var nick = '';
   try { nick = localStorage.getItem(LS_NICK) || ''; } catch (e) {}
-  var last = 0;
-  try { last = parseInt(localStorage.getItem('kx_last') || '0', 10) || 0; } catch (e) {}
-  var now = Date.now();
-  if (now - last > 1500) {
-    try { localStorage.setItem('kx_last', String(now)); } catch (e) {}
+  var lastDay = '';
+  try { lastDay = localStorage.getItem('kx_day') || ''; } catch (e) {}
+  var today = new Date().toISOString().slice(0, 10);
+  if (lastDay !== today) {
+    try { localStorage.setItem('kx_day', today); } catch (e) {}
     record(nick, '');
+    rebuild();
   }
 
   var btn = document.getElementById('mxGo');
   if (btn) btn.addEventListener('click', function () {
     var nEl = document.getElementById('mxName'), wEl = document.getElementById('mxWord');
     var rec = record(nEl ? nEl.value : '', wEl ? wEl.value : '');
-    rec.mine = true;
     if (wEl) wEl.value = '';
     btn.disabled = true; btn.textContent = '已点亮';
-    fetchRiver().then(function (remote) {
-      renderAll(remote);
-      addStar(rec, true);
-      btn.disabled = false; btn.textContent = '再点亮一颗';
-    });
+    rebuild();
+    var p = pts[pts.length - 1];
+    if (p) { sel = p; }
+    setTimeout(function () { btn.disabled = false; btn.textContent = '再点亮一颗'; }, 1200);
   });
 
-  /* 进入星河页时刷新一次 */
-  var booted = false;
-  function boot() {
-    if (booted) return; booted = true;
-    fetchRiver().then(renderAll);
-  }
-  if (location.hash === '#memory') boot();
-  window.addEventListener('hashchange', function () { if (location.hash === '#memory') boot(); });
+  /* 进出独立页时停/启动画 */
   document.addEventListener('click', function (e) {
     var t = e.target;
     while (t && t !== document) {
-      if (t.tagName === 'A' && t.getAttribute('href') === '#memory') { boot(); return; }
+      if (t.tagName === 'A' && t.getAttribute('href') === '#memory') { resize(); start(); return; }
+      if (t.tagName === 'A' && t.getAttribute('href') === '#top') { stop(); return; }
       t = t.parentNode;
     }
   });
-  /* 预取：主页加载 2 秒后静默拉一次，进页面时更快 */
-  setTimeout(function () { if (!booted) fetchRiver(); }, 2200);
+  window.addEventListener('hashchange', function () {
+    if (location.hash === '#memory') { resize(); start(); } else stop();
+  });
+  if (location.hash === '#memory') start();
 })();
 </script>
 </body>

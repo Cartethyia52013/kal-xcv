@@ -3,7 +3,7 @@
 """从公共通道拉取最近的星，合并进 stars.json（永久存档）。仅用标准库。"""
 import json, os, sys, time, urllib.request
 
-TOPIC = 'kalxcv-xinghe-9f3c1a'
+TOPIC = 'kalxcv-xinghe-c4e91b'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STARS = os.path.join(ROOT, 'stars.json')
 
