@@ -14,6 +14,20 @@
 <noscript><link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600&display=swap" /></noscript>
 <script>document.documentElement.classList.add('js');</script>
 <style>
+
+  /* ===== 3.0 新增：剪影档案卡（未成像物种） ===== */
+  .creature-media.plate{display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 44%, rgba(58,120,205,.30), rgba(7,14,28,.97) 64%);}
+  .creature-media.plate .plate-ring{position:absolute;width:132px;height:132px;border-radius:50%;
+    border:1px solid rgba(140,180,255,.28);box-shadow:inset 0 0 34px rgba(121,230,255,.16);}
+  .creature-media.plate .glyph{position:relative;z-index:1;font-family:var(--serif);font-size:52px;
+    color:#dbeaff;letter-spacing:.04em;text-shadow:0 0 28px rgba(121,230,255,.55);transition:transform .9s ease;}
+  .creature:hover .creature-media.plate .glyph{transform:scale(1.07);}
+  .creature-media.plate .plate-note{position:absolute;left:0;right:0;bottom:72px;text-align:center;font-size:10.5px;letter-spacing:.26em;color:rgba(160,195,235,.55);}
+  .modal-img.plate{display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 44%, rgba(58,120,205,.30), rgba(7,14,28,.97) 64%);}
+  .modal-img.plate .glyph{font-family:var(--serif);font-size:76px;color:#e4f0ff;text-shadow:0 0 32px rgba(121,230,255,.6);}
+
   :root{
     --bg:#040913;
     --ink:#e6f0ff;
@@ -84,7 +98,6 @@
   }
   @media (prefers-reduced-motion: reduce){ .bday-star{animation:none;} }
 
-  /* 2.95 公开纪念徽章 */
   .pub-badge{
     display:inline-flex;align-items:center;gap:6px;vertical-align:middle;
     margin-left:10px;padding:5px 12px;border-radius:999px;
@@ -880,25 +893,6 @@
 <canvas id="bg"></canvas>
 
 <!-- ===== 导航 ===== -->
-<!-- ===== 开服公告弹窗 ===== -->
-<div class="notice-mask" id="noticeMask" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" aria-hidden="true">
-  <div class="notice">
-    <button class="notice-x" id="noticeClose" aria-label="关闭公告" title="关闭公告">✕</button>
-    <div class="notice-kicker">OPENING NOTICE</div>
-    <h3 id="noticeTitle">开 服 公 告</h3>
-    <div class="notice-date">2026.12.16 · 正式公开</div>
-    <div class="notice-body">
-      <p>「kalxcv 星球」今天正式向所有人开放。</p>
-      <p>当前版本 <em>2.95 公开纪念版</em>，星球档案、七大城区、妖精与动物档案全部上线。</p>
-      <p>往后会继续更新，欢迎常来。</p>
-    </div>
-    <div class="notice-sep"></div>
-    <span class="notice-gold">姐姐生日快乐</span>
-    <div class="notice-sub">愿你被这颗星球所有的光温柔以待</div>
-    <button class="notice-btn" id="noticeGo">进入 kalxcv 星球</button>
-  </div>
-</div>
-
 <header class="nav">
   <div class="bday" id="bdayRibbon" hidden>
     <div class="bday-inner">
@@ -920,7 +914,6 @@
     </a>
     <nav class="nav-links">
       <a href="#archive">星球档案</a>
-      <a href="#" class="nav-notice" id="navNotice">公告</a>
       <a href="#story">故事</a>
       <a href="#sky">天际</a>
       <a href="#cities">七大城区</a>
@@ -937,7 +930,7 @@
 <section class="hero" id="top">
   <div class="hero-bg"><div class="hero-planet"></div><video class="hero-video" id="heroVideo" muted loop playsinline webkit-playsinline="true" x5-playsinline="true" x5-video-player-type="h5" x5-video-orientation="portrait" preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TMD7b0wf8oid6WxcUwscl5cNnvb"></video><div class="hero-scrim"></div><div class="hero-glow"></div></div>
   <div class="wrap">
-    <div class="eyebrow reveal"><i></i><span>KALXCV · 人类 · 动物 · 妖精 · 共存星球</span></div><div class="pub-badge reveal"><i></i><span>2.95 · 公开纪念版</span></div>
+    <div class="eyebrow reveal"><i></i><span>KALXCV · 人类 · 动物 · 妖精 · 共存星球</span></div>
     <h1 class="hero-title reveal">欢迎来到关于<br />kalxcv 星球的介绍</h1>
     <p class="hero-lead reveal">
       这是一颗人类、动物与妖精共同生活的星球。它有 42 小时的一天、一天五顿饭、两小时的黄昏，
@@ -1274,7 +1267,7 @@
 
 <div class="wrap"><div class="divider"></div></div>
 
-<!-- ===== 动物 ===== -->
+<!-- ===== 动物（3.0：210 种，107–210 为剪影档案） ===== -->
 <section id="creatures">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -1282,22 +1275,23 @@
         <div class="sec-index">05 / ANIMALS</div>
         <h2 class="sec-title">动物档案</h2>
       </div>
-      <p class="sec-desc">动物是这颗星球数量第二多的居民。按编号排列，这里已收录<b style="color:#cfe6ff;font-weight:400;">一百零六种</b>，分晶体、林地、水域、空域、微光五类。<b style="color:#cfe6ff;font-weight:400;">点任意一张卡片，会弹出一个档案小窗</b>，手机上也一样。</p>
+      <p class="sec-desc">动物是这颗星球数量第二多的居民。按编号排列，这里已收录<b style="color:#cfe6ff;font-weight:400;">二百一十种</b>，分晶体、林地、水域、空域、微光五类。<b style="color:#cfe6ff;font-weight:400;">点任意一张卡片，会弹出一个档案小窗</b>，手机上也一样。</p>
     </div>
 
     <div class="filter-bar" id="animalFilter">
-      <button class="chip is-on" data-group="all">全部 <b>106</b></button>
-      <button class="chip" data-group="晶体">晶体 <b>30</b></button>
-      <button class="chip" data-group="林地">林地 <b>30</b></button>
-      <button class="chip" data-group="水域">水域 <b>23</b></button>
-      <button class="chip" data-group="空域">空域 <b>15</b></button>
-      <button class="chip" data-group="微光">微光 <b>8</b></button>
+      <button class="chip is-on" data-group="all">全部 <b>210</b></button>
+      <button class="chip" data-group="晶体">晶体 <b>60</b></button>
+      <button class="chip" data-group="林地">林地 <b>60</b></button>
+      <button class="chip" data-group="水域">水域 <b>45</b></button>
+      <button class="chip" data-group="空域">空域 <b>29</b></button>
+      <button class="chip" data-group="微光">微光 <b>16</b></button>
     </div>
     <div class="creatures">
       <article class="creature reveal" data-group="晶体">
         <div class="creature-media">
           <span class="creature-no">NO. 01</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NcenbbYPOoOnNZxXAPZcP8rInrh" alt="蓝白小猫：蓝白双色短毛猫，尾尖带着一小簇蓝光" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>蓝白小猫</h3><span class="latin">Felis caeruleus</span></div>
         </div>
         <div class="creature-body">
@@ -1315,6 +1309,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 02</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XoJ3b4Fb1oillCxu46ocWwgDnQd" alt="晶体尾巴的小狗：米白色幼犬，尾巴由蓝色透明晶体构成" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶体尾巴的小狗</h3><span class="latin">Canis crystallicaudus</span></div>
         </div>
         <div class="creature-body">
@@ -1332,6 +1327,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 03</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QK8dbYlgzoVnExx45PfchCRxnTX" alt="鸡：白羽带淡蓝光泽的鸡站在苔藓地上" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>鸡</h3><span class="latin">Gallus kalxcv</span></div>
         </div>
         <div class="creature-body">
@@ -1349,6 +1345,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 04</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Tz8sbOIyvo80v2xWXuwcTco3nvg" alt="能量蝶：翅膀由青蓝色流动能量光构成的蝴蝶" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>能量蝶</h3><span class="latin">Papilio energiae</span></div>
         </div>
         <div class="creature-body">
@@ -1366,6 +1363,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 05</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QRl2bWNbeo9bqGxFY8ccUo13nfe" alt="绿晶蛇：绿色半透明晶体鳞片的蛇盘在暗河边石头上" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>绿晶蛇</h3><span class="latin">Serpens viridicrystallus</span></div>
         </div>
         <div class="creature-body">
@@ -1383,6 +1381,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 06</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OtBrbiYfGo4bqyxhQ2QcTp2HnWb" alt="白晶鸟：白色晶体状羽毛的鸟在星空中展翅" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>白晶鸟</h3><span class="latin">Avis alba crystallina</span></div>
         </div>
         <div class="creature-body">
@@ -1400,6 +1399,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 07</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L5AAb0MDZoPOeuxwRuycHwt4ngc" alt="星纱水母：半透明伞盖、蓝紫渐变的浮空生物" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>星纱水母</h3><span class="latin">Velum stellare</span></div>
         </div>
         <div class="creature-body">
@@ -1417,6 +1417,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 08</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YHUybhrILoW9TJxgzlOcV45tnlN" alt="晶体心的小鱼：半透明小鱼，胸腔里有一颗发光的晶体心脏" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶体心的小鱼</h3><span class="latin">Piscis cordis crystalli</span></div>
         </div>
         <div class="creature-body">
@@ -1434,6 +1435,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 09</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TWLUb21TioEkjDxJNUqc2lrhnbu" alt="水蜻蜓：翅膀如水晶薄片、停在浅水上的蜻蜓" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>水蜻蜓</h3><span class="latin">Anax crystallinus</span></div>
         </div>
         <div class="creature-body">
@@ -1451,6 +1453,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 010</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MTuHbhFOzopa3Ax2VpycN1L2n9f" alt="牛：白与灰蓝相间、牛角带淡蓝纹路的牛站在草原上" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>牛</h3><span class="latin">Bos kalxcv</span></div>
         </div>
         <div class="creature-body">
@@ -1468,6 +1471,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 011</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IVaxbEOZoo25wXxmAoQcw40Hnde" alt="棉羊：羊毛蓬松如棉花的白色绵羊" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>棉羊</h3><span class="latin">Ovis gossypium</span></div>
         </div>
         <div class="creature-body">
@@ -1485,6 +1489,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 012</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FcqRbMIcaoEfStx0Bnhcjq3knvd" alt="暗狼：月光下黑色毛发的狼，眼睛泛蓝光" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>暗狼</h3><span class="latin">Lupus tenebris</span></div>
         </div>
         <div class="creature-body">
@@ -1502,6 +1507,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 013</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ukyrb1a1AoY2o7xyPiRcEHiLn1b" alt="萤晶虫：透明晶体甲壳、腹端发出青蓝光的小甲虫" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>萤晶虫</h3><span class="latin">Lampyris crystallina</span></div>
         </div>
         <div class="creature-body">
@@ -1519,6 +1525,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 014</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DXb1bzd4VoZr6mxU4cscRBHznIe" alt="龙虾：深蓝甲壳带银白纹路的龙虾立在礁石上" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>龙虾</h3><span class="latin">Homarus kalxcv</span></div>
         </div>
         <div class="creature-body">
@@ -1536,6 +1543,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 015</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Jas9bsY7AoKTLcxknKgcNsRqnPe" alt="棉狐狸：白色长毛、尾巴蓬松的白狐站在林边" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>棉狐狸</h3><span class="latin">Vulpes gossypium</span></div>
         </div>
         <div class="creature-body">
@@ -1553,6 +1561,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 16</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FtGubqRUIorNmJxgZw3cPsn4nEf" alt="白河浮鲸：珍珠白色巨兽游过云海，背部生长发光苔原与晶簇" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>白河浮鲸</h3><span class="latin">Balaena nivea</span></div>
         </div>
         <div class="creature-body">
@@ -1570,6 +1579,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 17</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YBS3bnMiOoeiKUxWTBCcIVM7nph" alt="晶鳞鹿：鹿角是整块长出来的青蓝晶体，背脊覆着半透明的晶鳞" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶鳞鹿</h3><span class="latin">Cervus crystallinus</span></div>
         </div>
         <div class="creature-body">
@@ -1587,6 +1597,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 18</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LfyrbevQAoSSBoxGNbScVXVWnQb" alt="紫晶蜥：全身覆着紫罗兰色的晶体鳞，眼瞳是亮青色的竖瞳。它" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>紫晶蜥</h3><span class="latin">Lacerta amethystina</span></div>
         </div>
         <div class="creature-body">
@@ -1604,6 +1615,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 19</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TRw4bfmmeouFxSxyj2jcGeZPnH8" alt="琥珀蜂：腹部是琥珀色的透明晶体，翅膀薄如玻璃。飞过时拖出" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>琥珀蜂</h3><span class="latin">Apis succinea</span></div>
         </div>
         <div class="creature-body">
@@ -1621,6 +1633,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 20</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z7qNbUKDvoYRfmxPtiWcGdEsnVb" alt="晶壳蜗牛：壳是一层层堆起来的螺旋晶体，壳里有光在慢慢流动。" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶壳蜗牛</h3><span class="latin">Cochlea vitrea</span></div>
         </div>
         <div class="creature-body">
@@ -1638,6 +1651,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 21</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A1A0bSR4soncUyx2zeNcg7gVnSf" alt="晶刺猬：背上每一根刺都是一枚细小的晶体，受惊时会整片立起" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶刺猬</h3><span class="latin">Erinaceus spinosus</span></div>
         </div>
         <div class="creature-body">
@@ -1655,6 +1669,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 22</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QWxybPLxKop6DLxRtNicYRSXn82" alt="碎晶蟹：甲壳像摔碎又长回去的晶体，缝隙里透出蓝光。它把碎" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>碎晶蟹</h3><span class="latin">Cancer fractus</span></div>
         </div>
         <div class="creature-body">
@@ -1672,6 +1687,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 23</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PxRubSm45oTnh0x9M3CcE9BZnPc" alt="青晶蛙：皮肤半透明，能看见里面淡青色的骨骼。叫声像两片玻" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>青晶蛙</h3><span class="latin">Rana vitrea</span></div>
         </div>
         <div class="creature-body">
@@ -1689,6 +1705,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 24</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RQr5bNdogo2Ikexcl1PcJo4FnMf" alt="晶露螳螂：前足内侧凝着一层露水般的晶膜，挥落时会在空中留下" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶露螳螂</h3><span class="latin">Mantis roralis</span></div>
         </div>
         <div class="creature-body">
@@ -1706,6 +1723,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 25</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PNchbSp75ocfO6xzf1Scbl1OnPc" alt="银晶貂：毛色银白，尾尖和耳缘长着细小的晶体。它喜欢偷亮的" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>银晶貂</h3><span class="latin">Martes argentea</span></div>
         </div>
         <div class="creature-body">
@@ -1723,6 +1741,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 26</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XdpHblRvDo7z0axJeiVcwd78nkb" alt="晶纹陆龟：背甲上天然长出一圈圈晶纹，越老的龟纹路越密。有人" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶纹陆龟</h3><span class="latin">Testudo crystallina</span></div>
         </div>
         <div class="creature-body">
@@ -1740,6 +1759,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 27</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LofHbifeyo7lWGxFibJcskzrnGh" alt="晶角羊：双角由淡金色晶体盘成螺旋，一年长一层。牧人剪它的" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶角羊</h3><span class="latin">Ovis cornucrystallina</span></div>
         </div>
         <div class="creature-body">
@@ -1757,6 +1777,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 28</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UIqkbOHrGo3BfWxVclHcjDSCnfl" alt="晶背甲虫：背甲是一整块黑色晶体，边缘泛蓝。它推的东西不是粪" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶背甲虫</h3><span class="latin">Scarabaeus vitreus</span></div>
         </div>
         <div class="creature-body">
@@ -1774,6 +1795,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 29</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UxZQb7UFNozLE9xRl7dcTQNbntg" alt="晶须海豹：胡须是一根根细晶，能在全黑的水下感知洋流。它睡觉" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶须海豹</h3><span class="latin">Phoca crystallifera</span></div>
         </div>
         <div class="creature-body">
@@ -1791,6 +1813,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 30</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GB6SbNSIVohOHZxC3aZcZbJVnYd" alt="晶壳寄居蟹：它不住贝壳，住一块中空的晶体。换壳时会在浅滩上排" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶壳寄居蟹</h3><span class="latin">Pagurus vitreus</span></div>
         </div>
         <div class="creature-body">
@@ -1808,6 +1831,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 31</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GSW8bWTLpoeO5Uxe7M7cr4QanYb" alt="白晶羚：通体雪白，额心嵌着一小枚晶体，跑动时像一颗移动的" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>白晶羚</h3><span class="latin">Gazella alba</span></div>
         </div>
         <div class="creature-body">
@@ -1825,6 +1849,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 32</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SEGRb00VKoYDgBxsvL1ch4XenZb" alt="晶羽猫头鹰：飞羽末端凝着细晶，落枝时不发一声。它的眼睛能在两" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶羽猫头鹰</h3><span class="latin">Strix vitrea</span></div>
         </div>
         <div class="creature-body">
@@ -1842,6 +1867,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 33</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IqMQb19p5owimvxkJa4cEK3Cnih" alt="蓝晶鲟：背脊一排菱形晶板，寿命长到人们用它的年龄来纪年。" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>蓝晶鲟</h3><span class="latin">Acipenser caeruleus</span></div>
         </div>
         <div class="creature-body">
@@ -1859,6 +1885,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 34</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DEMQb8JzvoQdx7xQpEIcyuSenLI" alt="晶体蜈蚣：每一节体节都是一小片晶体，走得越快步节越亮。它不" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶体蜈蚣</h3><span class="latin">Scolopendra crystallina</span></div>
         </div>
         <div class="creature-body">
@@ -1876,6 +1903,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 35</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LbOLbKnGXoqmycxL3aqcvYWBn0e" alt="晶绒兔：耳朵内侧是薄薄的晶膜，能收拢远处的声音。它跳起来" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶绒兔</h3><span class="latin">Lepus crystallinus</span></div>
         </div>
         <div class="creature-body">
@@ -1893,6 +1921,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 36</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O5cxbrV9Lo1U5ex3PmTc6ugQnWc" alt="晶甲鼠：背上一小块硬晶甲，是这颗星球最小的晶体生物。它把" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶甲鼠</h3><span class="latin">Mus crystallinus</span></div>
         </div>
         <div class="creature-body">
@@ -1910,6 +1939,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 37</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/J2SYbPU9Torh4gx8Wukci03Inhf" alt="晶鳞蟒：鳞片像一片片薄晶叠成，游动时整条身体泛起波浪状的" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶鳞蟒</h3><span class="latin">Python crystallinus</span></div>
         </div>
         <div class="creature-body">
@@ -1927,6 +1957,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 38</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KWnFbX2qpozM2axv38Pc0VUSnxe" alt="晶蹄驼：四蹄是整块晶体，走沙地不留痕。驼峰里存的不是水，" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶蹄驼</h3><span class="latin">Camelus crystallinus</span></div>
         </div>
         <div class="creature-body">
@@ -1944,6 +1975,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 39</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DmrHbc7E6o6yRlxPHEdctw7PnBe" alt="晶棘蜥：全身布满棘状晶体，走路极慢，靠一身硬壳活着。它喝" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶棘蜥</h3><span class="latin">Moloch vitreus</span></div>
         </div>
         <div class="creature-body">
@@ -1961,6 +1993,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 40</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Y8Z8b5zwDoTAPcxIDP9cFqmwnij" alt="冰晶狐：毛尖凝着霜一样的晶粒，呼吸带出白雾。它在雪线附近" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>冰晶狐</h3><span class="latin">Vulpes glacialis</span></div>
         </div>
         <div class="creature-body">
@@ -1978,6 +2011,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 41</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QHnqbqPEFo3CWBxLMbTcsvMMngc" alt="晶爪鹰：爪尖是五枚短晶，抓住猎物时不会滑脱。它一生只认一" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶爪鹰</h3><span class="latin">Aquila crystallina</span></div>
         </div>
         <div class="creature-body">
@@ -1995,6 +2029,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 42</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S9RobiRdfocz7ixfs0XcrEMEnag" alt="晶巢蚁：把晶粒咬碎、混进唾液筑巢，巢壁会透光。整座蚁丘在" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶巢蚁</h3><span class="latin">Formica crystallina</span></div>
         </div>
         <div class="creature-body">
@@ -2012,6 +2047,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 43</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BfQRbEGGIo2GV3x3KA1c5pU6nKe" alt="晶尾孔雀：尾羽展开时，每一根羽端都是一小片晶体，像把一整片" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶尾孔雀</h3><span class="latin">Pavo crystallinus</span></div>
         </div>
         <div class="creature-body">
@@ -2029,6 +2065,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 44</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JcpQb0hR1oU6J9xMNI7csGvwnfh" alt="晶球藻团：数万枚单细胞聚成一枚透明的球，在水中缓慢旋转。它" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶球藻团</h3><span class="latin">Volvox vitreus</span></div>
         </div>
         <div class="creature-body">
@@ -2046,6 +2083,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 45</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BRh5bPtrVoqkvvxlgo9c1peJnUb" alt="晶脊鲸：背脊长着一列晶棘，浮上水面换气时会带起一道水光。" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>晶脊鲸</h3><span class="latin">Balaena crystallina</span></div>
         </div>
         <div class="creature-body">
@@ -2063,6 +2101,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 46</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Nt7xbSeRHou91mxU1hQcWt92ncd" alt="苔背熊：背上长着一层真的苔藓，冬眠醒来时苔藓还在长。老熊" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>苔背熊</h3><span class="latin">Ursus muscosus</span></div>
         </div>
         <div class="creature-body">
@@ -2080,6 +2119,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 47</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H1TibvsQposaGbxSyb3c6xDnnpg" alt="雾角鹿：角上总缠着一小团雾，走到哪里都跟着一层水汽。它一" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>雾角鹿</h3><span class="latin">Cervus nebulae</span></div>
         </div>
         <div class="creature-body">
@@ -2097,6 +2137,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 48</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H2qBbdKagof9cGxpwCLc04zhnjd" alt="藤尾猴：尾巴细长如藤，能缠住整根枝干。它们用尾巴互相拉成" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>藤尾猴</h3><span class="latin">Cercopithecus viteus</span></div>
         </div>
         <div class="creature-body">
@@ -2114,6 +2155,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 49</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MUZJbbaerop1JUxFljwcdC5RnDb" alt="树冠松鼠：在林星城的钢架与树冠之间来去，尾巴上粘着晶尘。它" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>树冠松鼠</h3><span class="latin">Sciurus culminis</span></div>
         </div>
         <div class="creature-body">
@@ -2131,6 +2173,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 50</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RLv8bAbYMo0ZkxxapNcc0MqtnPe" alt="影斑豹：斑纹会随光线变深变浅，站在阴影里几乎完全消失。它" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>影斑豹</h3><span class="latin">Panthera umbra</span></div>
         </div>
         <div class="creature-body">
@@ -2148,6 +2191,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 51</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A8nvboVMGoVuNnxZTu1cMxImncd" alt="绒耳猞猁：耳尖长着一撮绒，能感知空气里极小的震动。它走路时" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>绒耳猞猁</h3><span class="latin">Lynx lanatus</span></div>
         </div>
         <div class="creature-body">
@@ -2165,6 +2209,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 52</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RhD5bGogDo8UiNx1qNPcLndenfd" alt="苔藓野猪：背脊的鬃毛里混着苔藓，拱过的地会长出更好的草。林" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>苔藓野猪</h3><span class="latin">Sus muscosus</span></div>
         </div>
         <div class="creature-body">
@@ -2182,6 +2227,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 53</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JmGxbeVqKorvGVxBkE9cXbpJn9g" alt="长尾野猫：尾巴比身体还长，用来在细枝上平衡。它们对人没有兴" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>长尾野猫</h3><span class="latin">Felis longicauda</span></div>
         </div>
         <div class="creature-body">
@@ -2199,6 +2245,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 54</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RIU4bQuIRoIsBrxgBJnc5avunph" alt="灰林狼：从不成群超过五只，叫起来是两短一长。传说它们记得" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>灰林狼</h3><span class="latin">Canis silvestris</span></div>
         </div>
         <div class="creature-body">
@@ -2216,6 +2263,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 55</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Garqb1ZBPo3knQx3ZmdcKWi8ntg" alt="林间小狐：耳朵大得不成比例，用来听地下的虫。它会在人的门口" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>林间小狐</h3><span class="latin">Vulpes silvatica</span></div>
         </div>
         <div class="creature-body">
@@ -2233,6 +2281,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 56</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PxmKbiLxxolNuBxqbzKcC6O1nWg" alt="树洞浣熊：住在树洞里，把捡来的东西按颜色分堆。有人见过它把" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>树洞浣熊</h3><span class="latin">Procyon cavus</span></div>
         </div>
         <div class="creature-body">
@@ -2250,6 +2299,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 57</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DzT3bQhQ7oIH7MxjiL3cpNtrnag" alt="巨角山羊：角宽过一米，一生只长一次，撞过一次就再也不撞。它" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>巨角山羊</h3><span class="latin">Capra grandicornis</span></div>
         </div>
         <div class="creature-body">
@@ -2267,6 +2317,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 58</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GDokb2ghkocNrpxD9decsQ27nFf" alt="泥沼河马：皮肤上覆着一层会发光的泥，白天沉在沼里只露眼睛。" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>泥沼河马</h3><span class="latin">Hippopotamus palustris</span></div>
         </div>
         <div class="creature-body">
@@ -2284,6 +2335,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 59</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ak0PbjMfMoDJyPxbNjAcmwIWn9b" alt="圆耳田鼠：耳朵圆得像两枚硬币，听得见地下水流。它们在田里挖" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>圆耳田鼠</h3><span class="latin">Microtus rotundus</span></div>
         </div>
         <div class="creature-body">
@@ -2301,6 +2353,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 60</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/THSnbtkcCoB5tQxXY4scWqtgnee" alt="蕨影野马：鬃毛像一丛倒垂的蕨叶，跑起来沙沙响。野马群只在长" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>蕨影野马</h3><span class="latin">Equus filicis</span></div>
         </div>
         <div class="creature-body">
@@ -2318,6 +2371,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 61</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/II1ebv1vYo4Ou1xIuNMcPQq7nso" alt="林麝：体型小，胆子也小，闻到人的味道会僵住半分钟。它身" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>林麝</h3><span class="latin">Moschus silvae</span></div>
         </div>
         <div class="creature-body">
@@ -2335,6 +2389,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 62</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B7ONbtOUAoNO7kxHvSRc0Agnnky" alt="松针貂：毛粗硬如松针，雨打上去会顺着滑落。它能在树间跳跃" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>松针貂</h3><span class="latin">Martes pini</span></div>
         </div>
         <div class="creature-body">
@@ -2352,6 +2407,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 63</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LrYMbZ7hvoLUrPxbQe1cYFBhn8e" alt="藤蔓蜥：尾巴分叉成几根细藤，能缠住枝条把自己吊起来。它挂" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>藤蔓蜥</h3><span class="latin">Lacerta vitis</span></div>
         </div>
         <div class="creature-body">
@@ -2369,6 +2425,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 64</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TvpNbzq3QobjutxTQ1tchb53n8c" alt="露水蛙：只有指甲盖大，皮肤像凝住的露。清晨成百上千只一起" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>露水蛙</h3><span class="latin">Rana roralis</span></div>
         </div>
         <div class="creature-body">
@@ -2386,6 +2443,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 65</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XUbwbzLA8o3hyCxInACcryYQnBe" alt="树皮甲虫：背甲纹路与树皮完全一致，它一生只在一棵树上。树死" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>树皮甲虫</h3><span class="latin">Coleoptera corticis</span></div>
         </div>
         <div class="creature-body">
@@ -2403,6 +2461,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 66</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZyEJbvoEYo5uPAxzUhJcsFY4nv4" alt="蜜袋鼯：滑翔膜边缘泛着淡金，夜里从高处滑下像一小片落叶。" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>蜜袋鼯</h3><span class="latin">Petaurus mellis</span></div>
         </div>
         <div class="creature-body">
@@ -2420,6 +2479,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 67</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V8vVb7RKdoV2fAxC7Q7cok8XnUe" alt="长毛羚：毛长到遮住眼睛，靠耳朵和气味认路。它们排成一线穿" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>长毛羚</h3><span class="latin">Antilope longa</span></div>
         </div>
         <div class="creature-body">
@@ -2437,6 +2497,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 68</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UKTPbjgmIoRu1yxWT7RcqaQInUd" alt="石纹獾：毛色与灰岩一致，挖洞极快。它的洞里常有别的动物借" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>石纹獾</h3><span class="latin">Meles lapideus</span></div>
         </div>
         <div class="creature-body">
@@ -2454,6 +2515,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 69</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KH9Qbs0vuokm32xUWgscOlpDnYc" alt="沼泽獭：在泥水里打滚是它的爱好，皮毛永远半湿。它会把抓到" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>沼泽獭</h3><span class="latin">Lutra palustris</span></div>
         </div>
         <div class="creature-body">
@@ -2471,6 +2533,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 70</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VJaUb12v9oMqj7xy8tic1E06nue" alt="白耳狐：耳内雪白，夜里能反出一点微光。它与人最亲近，会在" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>白耳狐</h3><span class="latin">Vulpes aurialba</span></div>
         </div>
         <div class="creature-body">
@@ -2488,6 +2551,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 71</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vao7beKR5o45m0xGc0scTxuGn4d" alt="潮汐鳐：身体薄如一片叶，随潮水贴着沙底滑行。它背上有一层" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>潮汐鳐</h3><span class="latin">Raja aestus</span></div>
         </div>
         <div class="creature-body">
@@ -2505,6 +2569,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 72</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BfTtbePSwoW8nWxFyHscqi25nod" alt="光鳞鱼群：单条只有指长，成群时会把整片水域照成一片蓝。鱼群" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>光鳞鱼群</h3><span class="latin">Piscis lucens</span></div>
         </div>
         <div class="creature-body">
@@ -2522,6 +2587,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 73</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZKembnaMMotJzHxj4s8cpPfcnvg" alt="深海灯笼鱼：额前垂一枚小灯，灯里养着会发光的菌。它一生没上过" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>深海灯笼鱼</h3><span class="latin">Lucernula abyssi</span></div>
         </div>
         <div class="creature-body">
@@ -2539,6 +2605,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 74</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GXUFbPpwrosP6FxVRfQcuQQDnJc" alt="珊瑚螳螂虾：螯肢上的色彩比珊瑚还多，一击能把贝壳打穿。它守着" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>珊瑚螳螂虾</h3><span class="latin">Squilla coralli</span></div>
         </div>
         <div class="creature-body">
@@ -2556,6 +2623,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 75</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PpEabgO7OodnIfxqiWRcnAlYnLe" alt="蓝环章鱼：受惊时全身亮起蓝环，是这颗星球最清楚的警告。它聪" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>蓝环章鱼</h3><span class="latin">Octopus cyaneus</span></div>
         </div>
         <div class="creature-body">
@@ -2573,6 +2641,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 76</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LUM0bhlCNoB4lkxF4Uqcm0yzn7d" alt="巨型水母：伞盖宽过十米，触手垂到几十米深。它漂过时，整片海" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>巨型水母</h3><span class="latin">Medusa grandis</span></div>
         </div>
         <div class="creature-body">
@@ -2590,6 +2659,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 77</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PJ1AbTiU9oo69vx15L0cFyzfnYZ" alt="海马簇：它们总是一簇一簇地挂在海草上，尾巴互相缠着。浪大" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>海马簇</h3><span class="latin">Hippocampus gregarius</span></div>
         </div>
         <div class="creature-body">
@@ -2607,6 +2677,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 78</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MMSfbZ8dvoODMaxYMTJcpjtVnAd" alt="沙底比目鱼：平躺在沙里，两只眼睛都长在同一侧。它挪动的时候，" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>沙底比目鱼</h3><span class="latin">Pleuronectes harenae</span></div>
         </div>
         <div class="creature-body">
@@ -2624,6 +2695,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 79</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XQ8Ob4VKPoqv73xalUTcu0NTnme" alt="潮池小蟹：只有拇指大，住在潮池里。退潮时它把水堵在池中，涨" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>潮池小蟹</h3><span class="latin">Cancer piscinae</span></div>
         </div>
         <div class="creature-body">
@@ -2641,6 +2713,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 80</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GNgAbUBBMoTbLAxsQ6fceiscn8c" alt="河湾鳗：身体柔软到能钻进任何缝，逆流时贴着石面不走水。它" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>河湾鳗</h3><span class="latin">Anguilla sinuosa</span></div>
         </div>
         <div class="creature-body">
@@ -2658,6 +2731,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 81</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FsKfbyqo9ofkf1xKYJzcLgqKnhf" alt="淡水豚：吻部细长，眼睛几乎不用，全靠回声认路。它常跟着船" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>淡水豚</h3><span class="latin">Delphinus fluvialis</span></div>
         </div>
         <div class="creature-body">
@@ -2675,6 +2749,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 82</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FQr8bqZxpor6A0xq3YCcWev4nV2" alt="海藻海兔：身上长着一丛丛像海藻的突起，游动时像一片被剪下的" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>海藻海兔</h3><span class="latin">Aplysia algarum</span></div>
         </div>
         <div class="creature-body">
@@ -2692,6 +2767,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 83</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CRBGbTGCwodgsfxK6oXckw1Cnhd" alt="冰海磷虾群：寒海里最密的一层生物，多到能把海面染成一片淡红。" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>冰海磷虾群</h3><span class="latin">Euphausia glacialis</span></div>
         </div>
         <div class="creature-body">
@@ -2709,6 +2785,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 84</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GIQkbhWOLor4z3xOxVbcNAmInVf" alt="贝壳寄居虫：一生住在同一枚贝壳里，把壳背在背上爬。壳比它老得" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>贝壳寄居虫</h3><span class="latin">Vermiculus conchae</span></div>
         </div>
         <div class="creature-body">
@@ -2726,6 +2803,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 85</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Cx5wbpezIozBWyxdItsc5wdinrg" alt="深海六鳃鲨：最古老的鲨之一，六道鳃裂，动作极慢。它上浮一次要" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>深海六鳃鲨</h3><span class="latin">Hexanchus abyssi</span></div>
         </div>
         <div class="creature-body">
@@ -2743,6 +2821,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 86</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TcpwbRe3do9iIJx4Q3cct2yknLc" alt="涌泉蝾螈：只活在泉眼周围三米内，水一断它就死。皮肤会随水温" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>涌泉蝾螈</h3><span class="latin">Salamandra fontis</span></div>
         </div>
         <div class="creature-body">
@@ -2760,6 +2839,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 87</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LZakbnUVComlf4xpaDwcZ1WCnRe" alt="水獭群：五六只一起，睡觉时手拉着手，怕被水冲散。它们把最" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>水獭群</h3><span class="latin">Lutra gregalis</span></div>
         </div>
         <div class="creature-body">
@@ -2777,6 +2857,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 88</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XSJjbAnvGouD5PxAifBcLonMn9c" alt="波纹水蛇：游动时身体扭成规则的波纹，几乎不激起水花。它能在" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>波纹水蛇</h3><span class="latin">Natrix undata</span></div>
         </div>
         <div class="creature-body">
@@ -2794,6 +2875,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 89</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ApxSbrMCeoznyoxgDHRcg6sXnPe" alt="长翼海鸥：翼展近两米，能借着海风一整天不落地。它们跟着渔船" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>长翼海鸥</h3><span class="latin">Larus longipennis</span></div>
         </div>
         <div class="creature-body">
@@ -2811,6 +2893,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 90</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XZ4WbygYRoTwEhxvEZvceKurnve" alt="高空信天翁：一生大部分时间在空中，落地只为繁殖。它认得海上的" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>高空信天翁</h3><span class="latin">Diomedea alta</span></div>
         </div>
         <div class="creature-body">
@@ -2828,6 +2911,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 91</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ARtsbEthMowq73xiiKIcujoBnlg" alt="雾隼：俯冲时几乎不发出声音，羽毛边缘柔软如绒。它常停在" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>雾隼</h3><span class="latin">Falco nebulae</span></div>
         </div>
         <div class="creature-body">
@@ -2845,6 +2929,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 92</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NEF4bapDEofDY9xGawgcDgSKn2c" alt="双尾燕：尾羽分两条长剪，飞起来像两个黑色的箭头。它们把巢" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>双尾燕</h3><span class="latin">Hirundo bicauda</span></div>
         </div>
         <div class="creature-body">
@@ -2862,6 +2947,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 93</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VcPlbYvxSodkmLxPW6Yczqdentf" alt="夜行蝠群：黄昏出洞，成一条黑色的河，能持续飞一小时。它们不" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>夜行蝠群</h3><span class="latin">Vespertilio gregarius</span></div>
         </div>
         <div class="creature-body">
@@ -2879,6 +2965,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 94</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WR3Zb9VIXopdYdxOmhVcEUHQnSb" alt="蓝羽翠鸟：羽色是一种几乎没有杂质的蓝，落在水边像一枚钉子。" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>蓝羽翠鸟</h3><span class="latin">Alcedo caerulea</span></div>
         </div>
         <div class="creature-body">
@@ -2896,6 +2983,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 95</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G5iWb87EaofP8gxuenFcm3zKn7q" alt="云纹鹤：翅上有云一样的白纹，飞得极高，几乎贴着云层。它们" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>云纹鹤</h3><span class="latin">Grus nubila</span></div>
         </div>
         <div class="creature-body">
@@ -2913,6 +3001,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 96</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Bb0tbVMlDoMltgx36HFcslauntd" alt="羽冠鹭：头顶一撮羽冠会随情绪竖起。它站在浅水里一动不动，" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>羽冠鹭</h3><span class="latin">Ardea cristata</span></div>
         </div>
         <div class="creature-body">
@@ -2930,6 +3019,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 97</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/N6OjbPU3uoO9QFxjF62cTRFvntb" alt="星点夜莺：羽上密布极小光点，夜里像一小片会唱歌的天。它的歌" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>星点夜莺</h3><span class="latin">Luscinia stellata</span></div>
         </div>
         <div class="creature-body">
@@ -2947,6 +3037,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 98</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X9jEbVkbwolgaGxEpETc9E66njh" alt="岩壁秃鹫：翼展三米，盘旋时几乎不动翅膀。它们只吃已经死去的" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>岩壁秃鹫</h3><span class="latin">Vultur rupestris</span></div>
         </div>
         <div class="creature-body">
@@ -2964,6 +3055,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 99</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DoZQbSsDiopGivxWJRGcGj3mntg" alt="光尾雨燕：尾羽末端带一小段光，成群飞过夜空像一场缓慢的流星" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>光尾雨燕</h3><span class="latin">Apus lucicauda</span></div>
         </div>
         <div class="creature-body">
@@ -2981,6 +3073,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 100</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BWEebWGv3o2joXxNnOnctFVRnfe" alt="鸣角鸮：头顶两撮耳羽像小小的角，叫起来是低低的两声。夜里" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>鸣角鸮</h3><span class="latin">Otus cantans</span></div>
         </div>
         <div class="creature-body">
@@ -2998,6 +3091,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 101</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G4webngCZorcWWxFQdDcKEEwn7e" alt="萤光甲虫群：成百上千只同时亮起又同时灭，像有人在林子里按开关" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>萤光甲虫群</h3><span class="latin">Lampyris gregalis</span></div>
         </div>
         <div class="creature-body">
@@ -3015,6 +3109,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 102</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VZNqbpAgfo4CDlxbfJzcB201n3g" alt="光丝蜘蛛：吐出的丝在暗处发微光，织成的网像一小片星图。它靠" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>光丝蜘蛛</h3><span class="latin">Aranea lucifila</span></div>
         </div>
         <div class="creature-body">
@@ -3032,6 +3127,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 103</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GRf0bDjaFo3tzVxGcrUc0E6KnMb" alt="星尘蛾：翅上覆着一层会掉的微光粉，一夜能掉一半。掉下来的" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>星尘蛾</h3><span class="latin">Tinea stellata</span></div>
         </div>
         <div class="creature-body">
@@ -3049,6 +3145,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 104</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EnQIbmiUtoOEwUxrW1lcPhklnse" alt="蓝火萤：光更冷，亮得更久，能一直亮到天快亮。它们聚在溪边" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>蓝火萤</h3><span class="latin">Pyractomena caerulea</span></div>
         </div>
         <div class="creature-body">
@@ -3066,6 +3163,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 105</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Te35bT08UojY42xeuhbcCXd2nSd" alt="微光蠕虫：没有眼睛，也没有脚，只在土里慢慢移动。翻开的土里" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>微光蠕虫</h3><span class="latin">Vermes luminis</span></div>
         </div>
         <div class="creature-body">
@@ -3083,6 +3181,7 @@
         <div class="creature-media">
           <span class="creature-no">NO. 106</span>
           <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AsVPbbMTOolSBhx8PaFcLra6nYg" alt="冷光菌蚊：停在菌盖上，翅膀沾着孢子一起发亮。它们从不远飞，" />
+          <span class="plate-note">档案示意图</span>
           <div class="creature-head"><h3>冷光菌蚊</h3><span class="latin">Fungus frigidus</span></div>
         </div>
         <div class="creature-body">
@@ -3093,6 +3192,1982 @@
             <div class="spec"><span class="k">食性</span><span class="v">孢子</span></div>
           </div>
           <div class="creature-tags"><span>菌伴</span><span>极小</span><span>冷光</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 107</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蜗</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>苔晶蜗</h3><span class="latin">Tecta muscina</span></div>
+        </div>
+        <div class="creature-body">
+          <p>壳上长着一层细苔，壳纹是浅绿的晶体。它爬过的地方会留下一条极淡的亮痕，要到第二天清晨才消失。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">6 – 9 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 湿石</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">苔藓与晶尘</span></div>
+          </div>
+          <div class="creature-tags"><span>苔壳</span><span>慢行</span><span>亮痕</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 108</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蟹</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>盐晶蟹</h3><span class="latin">Salso cancer</span></div>
+        </div>
+        <div class="creature-body">
+          <p>背甲是一整块透明盐晶，晒久了会自己析出细小的盐花。潮退时成群横穿盐滩，像地面上一片会走的碎冰。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">12 – 18 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">镜湖 · 盐滩</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">盐藻与腐贝</span></div>
+          </div>
+          <div class="creature-tags"><span>盐壳</span><span>群行</span><span>耐旱</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 109</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蜥</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>碎光蜥</h3><span class="latin">Lacerta lucifraga</span></div>
+        </div>
+        <div class="creature-body">
+          <p>鳞片把光打碎成很多小块，走一步就闪一片。受惊时会立刻贴住岩石不动，把自己变成一块普通的石头。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">20 – 28 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">晶脊 · 山脊</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">昆虫与晶屑</span></div>
+          </div>
+          <div class="creature-tags"><span>碎光</span><span>拟态</span><span>胆小</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 110</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鼬</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>晶脊鼬</h3><span class="latin">Mustela crystallina</span></div>
+        </div>
+        <div class="creature-body">
+          <p>脊背上一排短短的水晶棘，跑起来会互相碰撞，发出很轻的铃响。牧人靠这声音判断它有没有走远。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">35 – 45 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">晶脊 · 草坡</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">小型啮齿</span></div>
+          </div>
+          <div class="creature-tags"><span>晶棘</span><span>铃响</span><span>机警</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 111</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蜂</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>石英蜂</h3><span class="latin">Apis quarzina</span></div>
+        </div>
+        <div class="creature-body">
+          <p>腹部是半透明的石英色，飞起来能看到体内的蜜在晃。只在晶簇开花的季节出巢，一年只忙十几天。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">2 – 3 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">晶脊 · 晶簇</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">花蜜</span></div>
+          </div>
+          <div class="creature-tags"><span>石英腹</span><span>短季</span><span>酿晶蜜</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 112</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蛾</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>棱镜蛾</h3><span class="latin">Papilio prismatica</span></div>
+        </div>
+        <div class="creature-body">
+          <p>翅膀像两片薄棱镜，光穿过时会在地上投出一道小彩虹。夜里停在灯下，会把灯的光拆成七份。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">8 – 12 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">城市 · 灯下</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">夜露与光</span></div>
+          </div>
+          <div class="creature-tags"><span>棱镜翼</span><span>夜行</span><span>七彩</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 113</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蚁</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>磁晶蚁</h3><span class="latin">Formica magnetica</span></div>
+        </div>
+        <div class="creature-body">
+          <p>体内含磁晶，永远朝着星球的磁轴排队走。把一只单独放远，它也能自己找回队伍的方向。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">0.8 – 1.2 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">晶脊 · 砂地</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">晶屑与蜜露</span></div>
+          </div>
+          <div class="creature-tags"><span>磁感</span><span>列队</span><span>不迷路</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 114</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">兔</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>冰棱兔</h3><span class="latin">Lepus glacialis</span></div>
+        </div>
+        <div class="creature-body">
+          <p>耳朵是竖起的冰棱，跑动时会滴下极慢的水珠。天暖的时候耳朵会变短——那是它在把冰收回去。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">30 – 38 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">霜港 · 冻原</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">冻草与树皮</span></div>
+          </div>
+          <div class="creature-tags"><span>冰耳</span><span>耐寒</span><span>善跳</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 115</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">甲兽</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>晶甲穿山兽</h3><span class="latin">Fossor armatus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>全身覆着层叠的晶甲，能钻进最硬的岩层。它挖出的洞里常年有微光，是许多小动物过冬的地方。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">60 – 80 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">晶脊 · 岩层</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">岩盐与根茎</span></div>
+          </div>
+          <div class="creature-tags"><span>晶甲</span><span>掘洞</span><span>供洞</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 116</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蜻</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>玻璃翼蜻</h3><span class="latin">Anax vitreus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>四片翅膀薄到几乎看不见，只剩边缘一圈银线。停在芦苇上时，人常常只看到那圈线在动。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">9 – 13 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">蓝河 · 芦苇</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">小飞虫</span></div>
+          </div>
+          <div class="creature-tags"><span>透翼</span><span>悬停</span><span>银边</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 117</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蝎</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>紫晶蝎</h3><span class="latin">Scorpio amethystinus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>尾针是一小截紫水晶，毒很轻，只会让人手麻一会儿。它更多用尾针敲石头，把同类叫过来。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">10 – 14 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">暗河 · 石缝</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">甲虫与晶砂</span></div>
+          </div>
+          <div class="creature-tags"><span>紫晶尾</span><span>轻毒</span><span>敲石</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 118</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">羊</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>晶尘羊</h3><span class="latin">Ovis pulverea</span></div>
+        </div>
+        <div class="creature-body">
+          <p>毛里混着极细的晶尘，夜里走过草地会拖出一条淡淡的光带。剪下来的毛要放三天，光才会慢慢退掉。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">90 – 110 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">荧丘 · 草坡</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">草与晶砂</span></div>
+          </div>
+          <div class="creature-tags"><span>晶尘</span><span>夜光带</span><span>温顺</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 119</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蝠</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>灯脉蝠</h3><span class="latin">Pteropus lucidus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>翼膜下能看见一条条发亮的血管，像提在手里的一盏纸灯。它们成群挂在洞顶时，整个洞会亮起来。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">25 – 32 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">暗河 · 洞穴</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">夜虫与果</span></div>
+          </div>
+          <div class="creature-tags"><span>灯脉</span><span>群栖</span><span>照洞</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 120</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">螺</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>白萤螺</h3><span class="latin">Turbo luminis</span></div>
+        </div>
+        <div class="creature-body">
+          <p>壳内侧涂着一层白萤，退潮后还在慢慢亮。捡起来贴近耳朵，能听到里面很轻的海声。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">4 – 7 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">镜湖 · 潮间带</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">藻类</span></div>
+          </div>
+          <div class="creature-tags"><span>白萤</span><span>海声</span><span>退潮现</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 121</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鼹</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>矿脂鼹</h3><span class="latin">Talpa bituminosa</span></div>
+        </div>
+        <div class="creature-body">
+          <p>皮毛像浸过矿脂一样滑，能在岩缝里挤过去而不受伤。它翻出来的土里常夹着小块可用的矿石。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">15 – 20 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">晶脊 · 地下</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">蠕虫与根</span></div>
+          </div>
+          <div class="creature-tags"><span>滑毛</span><span>钻缝</span><span>翻矿</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 122</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">雀</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>晶砂雀</h3><span class="latin">Passer arenarius</span></div>
+        </div>
+        <div class="creature-body">
+          <p>喙很短，专门啄食砂里的晶粒。嗉囊里存着几十颗小晶体，飞起来会发出细碎的沙沙声。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">10 – 13 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">荧丘 · 砂地</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">晶砂与草籽</span></div>
+          </div>
+          <div class="creature-tags"><span>砂喙</span><span>嗉晶</span><span>沙沙声</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 123</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">螳</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>琥珀螳</h3><span class="latin">Mantis succinea</span></div>
+        </div>
+        <div class="creature-body">
+          <p>前足内壁裹着一层琥珀，捕食时被光一照，猎物会愣住半秒。就靠这半秒，它很少空手。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">12 – 16 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 灌木</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">小虫</span></div>
+          </div>
+          <div class="creature-tags"><span>琥珀臂</span><span>定身</span><span>耐心</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 124</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鹫</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>骨晶鹫</h3><span class="latin">Vultur osseus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>骨骼外露成白色晶体，翼展很大却极轻。它只吃已经风化的残骸，从不碰活的动物。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">翼展 1.8 – 2.2 米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">晶脊 · 高空</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">风化物</span></div>
+          </div>
+          <div class="creature-tags"><span>骨晶</span><span>轻翼</span><span>清道</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 125</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">狐</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>霜棱狐</h3><span class="latin">Vulpes pruina</span></div>
+        </div>
+        <div class="creature-body">
+          <p>尾尖是一小段霜棱，走过夜路会留下几点冷白的光。独自活动，叫声像有人在远处敲冰。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">70 – 85 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">霜港 · 雪原</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">小型兽与鸟蛋</span></div>
+          </div>
+          <div class="creature-tags"><span>霜尾</span><span>独居</span><span>敲冰声</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 126</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">藻兽</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>硅藻兽</h3><span class="latin">Diatoma minor</span></div>
+        </div>
+        <div class="creature-body">
+          <p>体型只有拇指大，外壳是硅质的圆盘，能在水里折射出花纹。水质一变，壳上的花纹就会歪。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">2 – 4 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">镜湖 · 浅水</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">浮游与光</span></div>
+          </div>
+          <div class="creature-tags"><span>硅壳</span><span>花纹</span><span>水质疑</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 127</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蛙</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>晶苔蛙</h3><span class="latin">Rana crystallina</span></div>
+        </div>
+        <div class="creature-body">
+          <p>皮肤上长着一层细晶苔，摸上去凉。下雨时晶苔会吸水膨胀，把它整个包成一颗透明的小球。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">5 – 8 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 溪畔</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">小虫</span></div>
+          </div>
+          <div class="creature-tags"><span>晶苔</span><span>遇雨成球</span><span>凉</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 128</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蛛</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>铁花蛛</h3><span class="latin">Aranea ferrea</span></div>
+        </div>
+        <div class="creature-body">
+          <p>结的网是铁灰色的，风大也不破。网心织成一朵花的形状，用来反光吸引飞虫。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">体长 3 – 5 厘米，展足 12 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">晶脊 · 石缝</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">飞虫</span></div>
+          </div>
+          <div class="creature-tags"><span>铁网</span><span>花心</span><span>耐风</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 129</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">虫</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>石胆虫</h3><span class="latin">Gallio lapidea</span></div>
+        </div>
+        <div class="creature-body">
+          <p>蜷起来像一颗小石胆，硬得能砸开薄壳。它一生大部分时间都在装石头，只在夜里挪几十厘米。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">3 – 6 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">晶脊 · 碎石地</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">腐叶</span></div>
+          </div>
+          <div class="creature-tags"><span>拟石</span><span>极慢</span><span>坚硬</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 130</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蛇</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>银脉蛇</h3><span class="latin">Serpens argenteus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>鳞下透出一条银色的脉络，随呼吸明暗。它不咬人，只在天将亮时沿着石墙慢慢巡一圈。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">1 – 1.4 米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">暗河 · 石墙</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">鼠类与蛙</span></div>
+          </div>
+          <div class="creature-tags"><span>银脉</span><span>温顺</span><span>黎明巡行</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 131</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鹿</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>晶簇鹿</h3><span class="latin">Cervus crystallinus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>角是不断生长的晶簇，每年脱落一次，落在地上的角能当灯用一整夜。鹿群走过时，像一片移动的枝形吊灯。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">体高 1.4 – 1.7 米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 林缘</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">嫩枝与盐</span></div>
+          </div>
+          <div class="creature-tags"><span>晶角</span><span>脱角</span><span>成群落</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 132</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">虾</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>微棱虾</h3><span class="latin">Caris prismatica</span></div>
+        </div>
+        <div class="creature-body">
+          <p>身体透明带着细棱，在浅水里几乎看不见，只在水动时闪一下。渔人把它当作水干净的证据。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">3 – 5 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">镜湖 · 浅滩</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">藻与浮游</span></div>
+          </div>
+          <div class="creature-tags"><span>透体</span><span>易惊</span><span>净水标</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 133</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鼠</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>玉髓鼠</h3><span class="latin">Mus chalcedonius</span></div>
+        </div>
+        <div class="creature-body">
+          <p>背毛像玉髓一样润，跑过的地方会留下细细的划痕。喜欢收集亮的东西，窝里常能翻出人的小物件。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">12 – 16 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">城市 · 巷角</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">谷粒与碎屑</span></div>
+          </div>
+          <div class="creature-tags"><span>玉背</span><span>收集癖</span><span>夜出</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 134</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蜥</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>熔晶蜥</h3><span class="latin">Lacerta fusilis</span></div>
+        </div>
+        <div class="creature-body">
+          <p>体温很高，背上的晶刺会微微发红。冷天里别的动物会挤在它旁边取暖，它从不驱赶。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">25 – 32 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">晶脊 · 熔岩边</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">矿石与虫</span></div>
+          </div>
+          <div class="creature-tags"><span>体温高</span><span>红晶刺</span><span>供暖</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 135</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蝉</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>冷光蝉</h3><span class="latin">Cicada frigida</span></div>
+        </div>
+        <div class="creature-body">
+          <p>鸣声很低，翅膀振动时带出一层冷白的光雾。它一叫，林子里的温度会降一点点。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">6 – 8 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 树冠</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">树汁</span></div>
+          </div>
+          <div class="creature-tags"><span>冷光</span><span>低鸣</span><span>降温</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="晶体">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 136</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">雉</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>晶冠雉</h3><span class="latin">Phasianus cristatus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>头顶一簇直立的小水晶，走路时会轻轻摇晃。求偶时它会站到最高的石头上，让阳光穿过冠子。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">45 – 60 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">荧丘 · 灌丛</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">种子与虫</span></div>
+          </div>
+          <div class="creature-tags"><span>晶冠</span><span>炫耀</span><span>地栖</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 137</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鹿</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>雾角鹿</h3><span class="latin">Cervus nebulae</span></div>
+        </div>
+        <div class="creature-body">
+          <p>角上常挂着一层薄雾，走近才看得清轮廓。它们在长黄昏时成群下到溪边，雾就跟着一起移动。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">体高 1.2 – 1.5 米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 溪谷</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">嫩叶与苔</span></div>
+          </div>
+          <div class="creature-tags"><span>雾角</span><span>群迁</span><span>黄昏出</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 138</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">猴</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>树冠猴</h3><span class="latin">Simia canopea</span></div>
+        </div>
+        <div class="creature-body">
+          <p>一生几乎不下地，在树冠之间搭出一条条走惯的路。它会记住每一根能承重的枝条，从不踩错。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">40 – 55 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 高冠</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">果与嫩芽</span></div>
+          </div>
+          <div class="creature-tags"><span>树居</span><span>记路</span><span>手巧</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 139</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">熊</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>苔背熊</h3><span class="latin">Ursus muscosus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>背上的毛长满苔，趴着时和一块长苔的石头没区别。它移动很慢，但一旦站起来，整片林子都会安静。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">体长 1.6 – 1.9 米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 密林</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">果、根与鱼</span></div>
+          </div>
+          <div class="creature-tags"><span>苔背</span><span>拟石</span><span>力大</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 140</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">貂</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>落叶貂</h3><span class="latin">Martes foliata</span></div>
+        </div>
+        <div class="creature-body">
+          <p>毛色随季节在浅褐与枯黄之间换，永远像一片还没落地的叶子。它扑食时几乎不带声音。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">35 – 48 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 落叶层</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">鼠与鸟蛋</span></div>
+          </div>
+          <div class="creature-tags"><span>变毛</span><span>无声</span><span>敏捷</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 141</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">跳鼠</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>长耳跳鼠</h3><span class="latin">Jaculus longiauris</span></div>
+        </div>
+        <div class="creature-body">
+          <p>耳朵比身体还长，能听见土里虫子翻身的声音。后腿极长，一跳能越过三块石头。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">18 – 24 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">荧丘 · 砂土</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">种子与虫</span></div>
+          </div>
+          <div class="creature-tags"><span>长耳</span><span>善跳</span><span>听土</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 142</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蛙</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>林鼓蛙</h3><span class="latin">Rana tympana</span></div>
+        </div>
+        <div class="creature-body">
+          <p>喉囊鼓起来像一面小鼓，叫声低沉，能传出很远。雨前它们会同时敲起来，林子像在打更。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">6 – 9 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 湿地</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">小虫</span></div>
+          </div>
+          <div class="creature-tags"><span>鼓喉</span><span>雨前鸣</span><span>群唱</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 143</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">猫</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>藤须猫</h3><span class="latin">Felis viticulosa</span></div>
+        </div>
+        <div class="creature-body">
+          <p>胡须末端带着细小的卷须，能感觉藤蔓的震动。它在树上走比在地上稳，落地的样子总有点勉强。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">45 – 60 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 藤架</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">鸟与鼠</span></div>
+          </div>
+          <div class="creature-tags"><span>卷须</span><span>树行</span><span>厌落地</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 144</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">狸</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>木纹狸</h3><span class="latin">Procyon ligneus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>背上的纹路和树皮一模一样，白天贴着树干睡觉几乎发现不了。它偷果子的手法极其熟练。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">50 – 65 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 树干</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">果与小动物</span></div>
+          </div>
+          <div class="creature-tags"><span>木纹拟态</span><span>昼伏</span><span>偷果</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 145</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鸦</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>啄木鸦</h3><span class="latin">Corvus picoides</span></div>
+        </div>
+        <div class="creature-body">
+          <p>喙像凿子，会在枯木上凿出一排整齐的小孔存果。同一棵树它要用好几年。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">28 – 34 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 枯木</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">果与虫</span></div>
+          </div>
+          <div class="creature-tags"><span>凿孔</span><span>存粮</span><span>沿用</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 146</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">刺猬</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>菌伞刺猬</h3><span class="latin">Erinaceus mycetus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>刺间长着小菌伞，走动时会掉下孢子。它走过的地方，第二年常长出一圈新的菌。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">16 – 22 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 落叶层</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">虫与菌</span></div>
+          </div>
+          <div class="creature-tags"><span>菌伞</span><span>落孢</span><span>播种</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 147</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">松鼠</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>星纹松鼠</h3><span class="latin">Sciurus stellatus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>背上有一片星点状的白斑，藏食时会把尾巴竖起当旗。它藏的东西自己也会忘掉一半。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">20 – 26 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 树枝</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">坚果</span></div>
+          </div>
+          <div class="creature-tags"><span>星斑</span><span>藏食</span><span>健忘</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 148</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">树獭</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>夜行树獭</h3><span class="latin">Bradypus noctis</span></div>
+        </div>
+        <div class="creature-body">
+          <p>只在夜里翻身，一晚上大概移动十几米。毛里养着一种小藻，让它在月光下呈淡绿色。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">50 – 62 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 高枝</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">叶</span></div>
+          </div>
+          <div class="creature-tags"><span>极慢</span><span>夜行</span><span>藻毛</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 149</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">雉</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>角雉</h3><span class="latin">Phasianus cornutus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>额上两只小角是软的，打斗时会充血变硬。它在地面筑巢，巢只用落叶，不遮雨。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">55 – 70 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 林下</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">种子与虫</span></div>
+          </div>
+          <div class="creature-tags"><span>软角</span><span>地巢</span><span>好斗</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 150</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鼯</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>蜜袋鼯</h3><span class="latin">Petaurus mellis</span></div>
+        </div>
+        <div class="creature-body">
+          <p>滑翔膜连着前爪与小指，最远能滑四十米。嗜甜，常在蜂巢附近守着，被蜇也不走。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">18 – 24 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 中层</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">蜜与花</span></div>
+          </div>
+          <div class="creature-tags"><span>滑翔</span><span>嗜甜</span><span>守巢</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 151</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">獾</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>林地獾</h3><span class="latin">Meles silvaticus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>挖的洞有好几个出口，代代相传，一个洞能用上几十年。它把不同季节的食物分开存放。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">60 – 75 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 土坡</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">根、虫与果</span></div>
+          </div>
+          <div class="creature-tags"><span>多口洞</span><span>世代相传</span><span>分类储</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 152</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">果蝠</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>果农果蝠</h3><span class="latin">Rousettus agricola</span></div>
+        </div>
+        <div class="creature-body">
+          <p>会挑还没熟的果子咬一口做记号，等熟了再回来。果农恨它，也靠它传粉。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">翼展 45 – 60 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 果园</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">果汁与花蜜</span></div>
+          </div>
+          <div class="creature-tags"><span>做记号</span><span>回访</span><span>传粉</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 153</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">锹甲</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>巨颚锹甲</h3><span class="latin">Lucanus mandibularis</span></div>
+        </div>
+        <div class="creature-body">
+          <p>一对大颚占身体一半，但只用来推，不夹人。夜里被灯吸引，撞在窗上声音很响。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">7 – 10 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 树液处</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">树液</span></div>
+          </div>
+          <div class="creature-tags"><span>巨颚</span><span>趋光</span><span>撞窗</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 154</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">雉</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>尾羽雉</h3><span class="latin">Phasianus caudatus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>尾羽长过身体两倍，走路时拖在地上像一条会动的条纹。它跑得比飞得快。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">体长 60 – 80 厘米，尾羽 1.2 米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 灌丛</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">种子与浆果</span></div>
+          </div>
+          <div class="creature-tags"><span>长尾</span><span>善跑</span><span>地栖</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 155</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">豹</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>影斑豹</h3><span class="latin">Panthera umbra</span></div>
+        </div>
+        <div class="creature-body">
+          <p>斑纹在暗处会加深，站着不动就只剩一团影子。它从不追猎，只在猎物经过的路边等。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">体长 1.3 – 1.6 米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 深林</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">中型兽</span></div>
+          </div>
+          <div class="creature-tags"><span>影斑</span><span>伏击</span><span>极静</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 156</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">熊</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>短腿穴熊</h3><span class="latin">Ursus brevipes</span></div>
+        </div>
+        <div class="creature-body">
+          <p>腿短身圆，几乎不会爬树，但挖洞极快。洞里常收留别的动物过冬，它自己睡在最里面。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">体长 1.1 – 1.4 米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 土坡</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">根、果与虫</span></div>
+          </div>
+          <div class="creature-tags"><span>短腿</span><span>掘洞</span><span>共宿</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 157</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">羚</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>银苔羚</h3><span class="latin">Antilope argentea</span></div>
+        </div>
+        <div class="creature-body">
+          <p>毛是银灰的，背脊一线苔绿。群体行动时总有两只在外围慢慢走，替其他个体挡风。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">体高 80 – 95 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 林缘</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">草与苔</span></div>
+          </div>
+          <div class="creature-tags"><span>银毛</span><span>群护</span><span>耐寒</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 158</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">壁虎</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>树皮壁虎</h3><span class="latin">Gekko corticis</span></div>
+        </div>
+        <div class="creature-body">
+          <p>皮褶和树皮纹理完全一致，贴着树干时连影子都很薄。它只在雨后出来喝水。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">12 – 18 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 树干</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">小虫</span></div>
+          </div>
+          <div class="creature-tags"><span>拟皮</span><span>雨后出</span><span>扁平</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 159</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">狐猴</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>林间狐猴</h3><span class="latin">Lemur silvestris</span></div>
+        </div>
+        <div class="creature-body">
+          <p>眼睛极大，能在几乎无光的林下看清东西。群体睡觉时会互相缠住尾巴。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">35 – 45 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 下层</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">果与虫</span></div>
+          </div>
+          <div class="creature-tags"><span>大眼</span><span>夜视</span><span>缠尾睡</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 160</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">羊</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>绒角羊</h3><span class="latin">Ovis velutina</span></div>
+        </div>
+        <div class="creature-body">
+          <p>角包着一层绒，摸上去像布，其实是角在长。它们沿固定路线迁徙，路线几十年不变。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">体高 70 – 85 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">荧丘 · 草坡</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">草</span></div>
+          </div>
+          <div class="creature-tags"><span>绒角</span><span>固定路线</span><span>群迁</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 161</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蝶</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>枯叶蝶</h3><span class="latin">Kallima sicca</span></div>
+        </div>
+        <div class="creature-body">
+          <p>合翅时就是一片带叶脉的枯叶，连缺口都有。它只在光线斜的时候飞，避免被看清。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">8 – 11 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 灌丛</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">腐果汁</span></div>
+          </div>
+          <div class="creature-tags"><span>拟叶</span><span>斜光飞</span><span>静止</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 162</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鸟</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>钟鸣鸟</h3><span class="latin">Campana avis</span></div>
+        </div>
+        <div class="creature-body">
+          <p>喉部有两个共鸣腔，叫声像远处敲钟，一声能传三公里。清晨第一声响，林子里别的鸟才敢叫。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">22 – 28 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 高冠</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">果与虫</span></div>
+          </div>
+          <div class="creature-tags"><span>钟鸣</span><span>传远</span><span>领唱</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 163</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鼬</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>长尾鼬</h3><span class="latin">Mustela caudata</span></div>
+        </div>
+        <div class="creature-body">
+          <p>尾巴比身体长，跑动时用来平衡，急转弯几乎不失速。它好奇心极重。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">30 – 40 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 石堆</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">鼠与蜥</span></div>
+          </div>
+          <div class="creature-tags"><span>长尾</span><span>急转</span><span>好奇</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 164</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">獐</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>苔原獐</h3><span class="latin">Moschus muscosus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>没有角，靠一对长牙争斗。它常在苔厚的地方卧着，身上会沾满苔，像披了件衣服。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">体高 50 – 60 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 苔原</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">苔与嫩枝</span></div>
+          </div>
+          <div class="creature-tags"><span>无角</span><span>长牙</span><span>沾苔</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 165</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">山羊</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>铁角山羊</h3><span class="latin">Capra ferricornis</span></div>
+        </div>
+        <div class="creature-body">
+          <p>角是深灰色的铁质，撞在岩壁上会出声。它们走在几乎垂直的坡上，蹄底有细纹。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">体高 75 – 90 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">晶脊 · 峭壁</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">草与盐</span></div>
+          </div>
+          <div class="creature-tags"><span>铁角</span><span>陡壁</span><span>蹄纹</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="林地">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 166</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">雀</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>椋羽雀</h3><span class="latin">Sturnus plumbeus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>成群飞行时会整齐地改变方向，像一块会翻面的布。落在树上时叫声很杂，像在开会。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">18 – 22 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">荧丘 · 开阔地</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">虫与果</span></div>
+          </div>
+          <div class="creature-tags"><span>群飞</span><span>翻面</span><span>嘈杂</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 167</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鳗</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>潮纹鳗</h3><span class="latin">Anguilla aestuarii</span></div>
+        </div>
+        <div class="creature-body">
+          <p>身上有一圈圈潮汐状的纹，涨潮时纹路变深。它跟着潮水进出，从不逆着走。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">60 – 90 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">洋流 · 潮沟</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">小鱼与蟹</span></div>
+          </div>
+          <div class="creature-tags"><span>潮纹</span><span>顺潮</span><span>夜出</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 168</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鳐</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>蓝河鳐</h3><span class="latin">Raja caerulea</span></div>
+        </div>
+        <div class="creature-body">
+          <p>扁平的盘状身体贴着河底滑行，背上是河水的蓝色。它偶尔跃出水面，落下的声音像有人拍水。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">翼展 60 – 85 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">蓝河 · 深水</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">贝与底栖鱼</span></div>
+          </div>
+          <div class="creature-tags"><span>贴底</span><span>蓝色</span><span>跃水</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 169</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蟹</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>环礁蟹</h3><span class="latin">Cancer atollensis</span></div>
+        </div>
+        <div class="creature-body">
+          <p>一生待在同一个环礁上，壳上会长出珊瑚。老蟹的壳几乎认不出原样。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">15 – 25 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">洋流 · 环礁</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">藻与碎屑</span></div>
+          </div>
+          <div class="creature-tags"><span>定居</span><span>长珊瑚</span><span>老壳</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 170</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">水母</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>透明水母</h3><span class="latin">Aurelia vitrea</span></div>
+        </div>
+        <div class="creature-body">
+          <p>通体透明，只有边缘一圈会闪。它随洋流漂，成群时整片水面像有呼吸。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">伞径 15 – 30 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">洋流 · 上层</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">浮游</span></div>
+          </div>
+          <div class="creature-tags"><span>透明</span><span>随流</span><span>呼吸状</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 171</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鲶</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>长须鲶</h3><span class="latin">Silurus longibarbus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>须比身体长，能在浑水里找到埋在泥下的食物。它叫起来像小孩哭。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">80 – 120 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">蓝河 · 泥底</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">底栖动物</span></div>
+          </div>
+          <div class="creature-tags"><span>长须</span><span>浑水</span><span>哭声</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 172</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鲀</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>星点鲀</h3><span class="latin">Tetraodon stellatus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>身上布满星状小点，遇险会鼓成一枚发亮的球。鼓起时会发出很轻的电流声。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">12 – 20 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">洋流 · 珊瑚区</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">贝与藻</span></div>
+          </div>
+          <div class="creature-tags"><span>鼓身</span><span>星点</span><span>微电</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 173</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">章</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>石缝章鱼</h3><span class="latin">Octopus petraeus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>能把身体压进只有一指宽的缝里。它收集亮片装饰自己的洞口，像在布置门口。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">臂展 40 – 60 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">蓝河 · 石堤</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">蟹与贝</span></div>
+          </div>
+          <div class="creature-tags"><span>缩身</span><span>收集癖</span><span>洞口装饰</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 174</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鲑</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>银鳞鲑</h3><span class="latin">Salmo argenteus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>产卵季会逆流而上几百公里，鳞片一路磨成银白。回到出生的那条支流，它就停下来。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">45 – 70 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">蓝河 · 上游</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">虫与小鱼</span></div>
+          </div>
+          <div class="creature-tags"><span>洄游</span><span>银鳞</span><span>返出生地</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 175</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鳝</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>潜沙鳝</h3><span class="latin">Ophichthys arenarius</span></div>
+        </div>
+        <div class="creature-body">
+          <p>白天埋在沙里只露眼睛，夜里整条滑出来。它游动时身体几乎不摆，像被水推着走。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">50 – 80 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">洋流 · 沙底</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">小虾</span></div>
+          </div>
+          <div class="creature-tags"><span>埋沙</span><span>夜出</span><span>滑行</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 176</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">海葵</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>潮池海葵</h3><span class="latin">Actinia stagni</span></div>
+        </div>
+        <div class="creature-body">
+          <p>退潮后缩成一团，重新进水时慢慢张开。触手顶端有一点蓝，夜里会亮。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">伞径 8 – 15 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">镜湖 · 潮池</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">浮游与小虾</span></div>
+          </div>
+          <div class="creature-tags"><span>耐干</span><span>复张</span><span>蓝触手</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 177</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鲤</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>逆流鲤</h3><span class="latin">Cyprinus adversus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>总在急流口顶着水游，一天只前进几米。老人说它是在练习不被打走。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">30 – 50 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">蓝河 · 急流</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">藻与虫</span></div>
+          </div>
+          <div class="creature-tags"><span>顶流</span><span>耐心</span><span>硬鳞</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 178</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">虾</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>发光虾</h3><span class="latin">Caris lucens</span></div>
+        </div>
+        <div class="creature-body">
+          <p>腹部有几颗发光点，成群时会同步亮灭。它们用这种方式保持队形，不让同伴走散。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">4 – 7 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">蓝河 · 夜水</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">浮游</span></div>
+          </div>
+          <div class="creature-tags"><span>同步发光</span><span>群体</span><span>夜行</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 179</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">龟</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>甲壳龟</h3><span class="latin">Testudo armata</span></div>
+        </div>
+        <div class="creature-body">
+          <p>背甲上有层层的甲片，能挡住大多数咬击。它一年只下几枚蛋，但每枚都能孵出来。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">背甲 40 – 55 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">蓝河 · 浅滩</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">水草与贝</span></div>
+          </div>
+          <div class="creature-tags"><span>厚甲</span><span>少卵</span><span>长寿</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 180</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鱼</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>双尾鳍鱼</h3><span class="latin">Pisces bicaudatus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>有两条尾鳍，转向极快，几乎能在原地掉头。它们成对活动，一前一后。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">15 – 22 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">洋流 · 礁石</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">小虫</span></div>
+          </div>
+          <div class="creature-tags"><span>双尾</span><span>急转</span><span>成对</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 181</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">水獭</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>蓝河水獭</h3><span class="latin">Lutra caerulea</span></div>
+        </div>
+        <div class="creature-body">
+          <p>毛在湿的时候是深蓝，干了变浅。它喜欢把石头叠起来玩，叠到倒了再重新来。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">55 – 75 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">蓝河 · 河岸</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">鱼与蟹</span></div>
+          </div>
+          <div class="creature-tags"><span>深蓝毛</span><span>叠石</span><span>爱玩</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 182</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">珊瑚</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>珊瑚虫群</h3><span class="latin">Polypus colonius</span></div>
+        </div>
+        <div class="creature-body">
+          <p>一个群体由几千只小虫组成，共用一套骨架。夜里整片会同时张开，像缓慢的烟花。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">群体 20 – 80 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">洋流 · 礁盘</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">浮游与光</span></div>
+          </div>
+          <div class="creature-tags"><span>群体</span><span>夜张</span><span>造礁</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 183</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鲵</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>深潭鲵</h3><span class="latin">Salamandra profunda</span></div>
+        </div>
+        <div class="creature-body">
+          <p>生活在没有光的深潭，眼睛很小，靠侧线感觉水动。它一生只上岸一次，去产卵。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">40 – 60 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">暗河 · 深潭</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">小虾与虫</span></div>
+          </div>
+          <div class="creature-tags"><span>无光</span><span>侧线</span><span>一生一上岸</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 184</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鹭</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>湿地鹭</h3><span class="latin">Ardea palustris</span></div>
+        </div>
+        <div class="creature-body">
+          <p>腿极长，站在浅水里能一动不动半小时。它捕鱼前会先用脚搅动泥，把鱼赶出来。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">体高 80 – 100 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">蓝河 · 湿地</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">鱼与蛙</span></div>
+          </div>
+          <div class="creature-tags"><span>静立</span><span>搅泥</span><span>耐心</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 185</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蛙</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>浮萍蛙</h3><span class="latin">Rana lemnina</span></div>
+        </div>
+        <div class="creature-body">
+          <p>背上有浮萍状的花纹，蹲在浮萍上几乎看不出来。它的叫声很短，像水滴。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">4 – 6 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">镜湖 · 静水</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">小虫</span></div>
+          </div>
+          <div class="creature-tags"><span>浮萍拟态</span><span>短鸣</span><span>轻</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 186</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">螺</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>贝壳螺</h3><span class="latin">Conus testaceus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>壳上的纹路每年增加一圈，可以读出它的年龄。它移动极慢，一天只走几米。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">6 – 12 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">洋流 · 沙底</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">腐肉</span></div>
+          </div>
+          <div class="creature-tags"><span>年轮壳</span><span>极慢</span><span>清道</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 187</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鳟</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>冰水鳟</h3><span class="latin">Salmo frigidus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>只活在常年低温的水里，水温一升就会往下游退。它身上的斑点在冷水里更清楚。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">30 – 45 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">霜港 · 冰溪</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">虫与水藻</span></div>
+          </div>
+          <div class="creature-tags"><span>低温</span><span>退避</span><span>冷斑</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="水域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 188</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">海星</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>触须海星</h3><span class="latin">Asterias tentaculata</span></div>
+        </div>
+        <div class="creature-body">
+          <p>五条腕上满是细触须，能把贝壳慢慢拉开。被切断一条腕，两个月能长回来。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">20 – 35 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">洋流 · 礁石</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">贝类</span></div>
+          </div>
+          <div class="creature-tags"><span>触须</span><span>再生</span><span>慢开壳</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="空域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 189</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">燕</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>高空燕</h3><span class="latin">Hirundo alta</span></div>
+        </div>
+        <div class="creature-body">
+          <p>一生大部分时间在飞，连睡觉也在气流里。它只在暴雨前落地，抓一把湿泥。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">体长 14 – 18 厘米，翼展 34 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">环星 · 高空</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">飞虫</span></div>
+          </div>
+          <div class="creature-tags"><span>长飞</span><span>气流睡</span><span>雨前落</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="空域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 190</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鸢</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>云隙鸢</h3><span class="latin">Milvus rimosus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>只在云层缝隙里盘旋，云一合就落下去。它看得极远，常比气象站更早发现风暴。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">翼展 1.1 – 1.3 米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">白河 · 云海</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">鱼与小型鸟</span></div>
+          </div>
+          <div class="creature-tags"><span>云隙</span><span>远视</span><span>预判风</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="空域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 191</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鹭</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>双翼鹭</h3><span class="latin">Ardea bialata</span></div>
+        </div>
+        <div class="creature-body">
+          <p>背上多出一对短翼，用来在上升气流里稳定身体。飞起来像被两只手托着。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">体高 70 – 90 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">白河 · 浮岛</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">鱼与蛙</span></div>
+          </div>
+          <div class="creature-tags"><span>四翼</span><span>稳定</span><span>滑翔</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="空域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 192</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鸟</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>风铃鸟</h3><span class="latin">Campanula avis</span></div>
+        </div>
+        <div class="creature-body">
+          <p>尾羽是一串薄片，飞行时互相碰撞，声音像风铃。它们成群飞过时整片天空都在响。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">20 – 26 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">荧丘 · 上空</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">种子与虫</span></div>
+          </div>
+          <div class="creature-tags"><span>尾铃</span><span>群响</span><span>轻</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="空域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 193</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">雁</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>长鸣雁</h3><span class="latin">Anser longiclamans</span></div>
+        </div>
+        <div class="creature-body">
+          <p>叫声拖得很长，一群能连着叫一整夜。迁徙时排成一条不断开的线。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">翼展 1.2 – 1.5 米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">环星 · 迁徙线</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">水草与谷</span></div>
+          </div>
+          <div class="creature-tags"><span>长鸣</span><span>编队</span><span>夜迁</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="空域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 194</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蜥</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>滑翔蜥</h3><span class="latin">Draco labilis</span></div>
+        </div>
+        <div class="creature-body">
+          <p>张开肋间的膜能在树间滑行百米。它落地时总要滚一圈，据说是为了卸力。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">体长 20 – 28 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 高冠</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">虫</span></div>
+          </div>
+          <div class="creature-tags"><span>滑翔</span><span>滚落</span><span>树间</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="空域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 195</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">虫</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>气球虫</h3><span class="latin">Vesicula volans</span></div>
+        </div>
+        <div class="creature-body">
+          <p>体内能充气，飘起来就随风吹。它没法自己控制方向，只能决定什么时候放气落下。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">2 – 4 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">白河 · 云下</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">花粉</span></div>
+          </div>
+          <div class="creature-tags"><span>充气</span><span>随风</span><span>放气落</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="空域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 196</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鼯</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>飞鼯</h3><span class="latin">Petaurista volans</span></div>
+        </div>
+        <div class="creature-body">
+          <p>滑翔膜边缘有一圈硬毛，能在空中微调方向。它夜里从高处滑下，落地几乎没有声。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">35 – 45 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 高枝</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">果与嫩芽</span></div>
+          </div>
+          <div class="creature-tags"><span>微调</span><span>无声落</span><span>夜滑</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="空域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 197</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">隼</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>高塔隼</h3><span class="latin">Falco turricola</span></div>
+        </div>
+        <div class="creature-body">
+          <p>巢筑在最高的白塔顶上，俯冲时几乎垂直。它认塔不认人，塔在就一直在。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">翼展 70 – 85 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">白河 · 塔顶</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">鸟</span></div>
+          </div>
+          <div class="creature-tags"><span>塔巢</span><span>俯冲</span><span>恋塔</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="空域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 198</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鸮</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>夜巡鸮</h3><span class="latin">Strix noctivaga</span></div>
+        </div>
+        <div class="creature-body">
+          <p>翅缘有细齿，飞行时完全无声。它巡的是固定的几条线，一夜走完一圈。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">翼展 90 – 110 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 夜林</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">鼠与虫</span></div>
+          </div>
+          <div class="creature-tags"><span>无声翼</span><span>固定巡线</span><span>夜</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="空域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 199</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鹫</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>白尾鹫</h3><span class="latin">Vultur albicauda</span></div>
+        </div>
+        <div class="creature-body">
+          <p>尾羽全白，是高空最容易认出的标记。它一天只飞几小时，其余时间停在崖上晒翅。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">翼展 2.2 – 2.6 米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">晶脊 · 崖壁</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">风化物</span></div>
+          </div>
+          <div class="creature-tags"><span>白尾</span><span>晒翅</span><span>省力</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="空域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 200</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">雀</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>晶羽雀</h3><span class="latin">Passer cristatus</span></div>
+        </div>
+        <div class="creature-body">
+          <p>羽毛末端结着极细的晶粒，阳光下会闪。它们用闪光互相确认位置。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">9 – 12 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">晶脊 · 上空</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">晶砂与籽</span></div>
+          </div>
+          <div class="creature-tags"><span>晶羽</span><span>闪光</span><span>群飞</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="空域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 201</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蝶</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>云母蝶</h3><span class="latin">Papilio micae</span></div>
+        </div>
+        <div class="creature-body">
+          <p>翅膀薄如云母片，层层叠叠能折射出不同的色。它们只在正午飞，光最好。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">10 – 14 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">白河 · 花坡</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">花蜜</span></div>
+          </div>
+          <div class="creature-tags"><span>云母翼</span><span>正午</span><span>折光</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="空域">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 202</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">鳐</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>气流鳐</h3><span class="latin">Raja ventosa</span></div>
+        </div>
+        <div class="creature-body">
+          <p>像一张会飞的毯子，靠上升气流悬浮。它几乎不拍动，只是不断调整迎风的角。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">翼展 1 – 1.4 米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">环星 · 气流带</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">空中浮游生物</span></div>
+          </div>
+          <div class="creature-tags"><span>悬浮</span><span>少动</span><span>调角</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="微光">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 203</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">虫</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>灯芯虫</h3><span class="latin">Lucernaria minima</span></div>
+        </div>
+        <div class="creature-body">
+          <p>常聚在路灯的灯罩里，靠灯的热活着。灯一灭，它们就慢慢散开去找下一盏。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">0.6 – 1 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">城市 · 灯罩</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">灯热与微尘</span></div>
+          </div>
+          <div class="creature-tags"><span>趋灯</span><span>聚群</span><span>随灯迁</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="微光">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 204</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蚤</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>夜光蚤</h3><span class="latin">Pulex luminis</span></div>
+        </div>
+        <div class="creature-body">
+          <p>跳一次亮一下，亮度随心情变。它们成群在草叶上跳，远看像地面在闪。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">0.3 – 0.5 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">荧丘 · 草丛</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">有机碎屑</span></div>
+          </div>
+          <div class="creature-tags"><span>跳跃发光</span><span>群闪</span><span>轻</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="微光">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 205</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">螟</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>星尘螟</h3><span class="latin">Tinea stellata</span></div>
+        </div>
+        <div class="creature-body">
+          <p>翅膀上撒着星尘一样的细粉，飞过会留下极短的尾迹。它们只在无月的夜里出现。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">2 – 3 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">荧丘 · 夜野</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">花粉与露</span></div>
+          </div>
+          <div class="creature-tags"><span>星尘</span><span>短尾迹</span><span>无月夜</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="微光">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 206</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蜉</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>微光蜉</h3><span class="latin">Ephemera lucida</span></div>
+        </div>
+        <div class="creature-body">
+          <p>成虫只活一天，从水面升起时全身发亮。那天傍晚，整条河上都是它们的光。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">1.5 – 2.5 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">蓝河 · 河面</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">不食</span></div>
+          </div>
+          <div class="creature-tags"><span>一日生</span><span>浮光</span><span>群飞</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="微光">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 207</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蛛</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>荧点蛛</h3><span class="latin">Aranea lucida</span></div>
+        </div>
+        <div class="creature-body">
+          <p>网上的露珠被它点成一串光点，用来吸引飞虫。网破了它会一颗颗重新点上。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">体长 0.8 – 1.5 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 枝间</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">小飞虫</span></div>
+          </div>
+          <div class="creature-tags"><span>点露</span><span>重织</span><span>夜亮</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="微光">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 208</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">萤</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>幽蓝萤</h3><span class="latin">Lampyris caerulea</span></div>
+        </div>
+        <div class="creature-body">
+          <p>光是幽蓝的，比常见的萤火虫冷。它们在地上排成一条线，像给夜路画了边。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">1 – 1.6 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 草坡</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">蜗与蚯蚓</span></div>
+          </div>
+          <div class="creature-tags"><span>幽蓝光</span><span>排队</span><span>冷光</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="微光">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 209</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蜗</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>磷光蜗</h3><span class="latin">Helix phosphorea</span></div>
+        </div>
+        <div class="creature-body">
+          <p>爬过的地方留一条能亮很久的痕迹。别的蜗跟着这条痕迹走，形成固定的路。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">3 – 5 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">林星 · 湿墙</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">藻与腐叶</span></div>
+          </div>
+          <div class="creature-tags"><span>亮痕</span><span>循迹</span><span>慢</span></div>
+        </div>
+      </article>
+
+      <article class="creature reveal" data-group="微光">
+        <div class="creature-media plate">
+          <span class="creature-no">NO. 210</span>
+          <div class="plate-ring" aria-hidden="true"></div>
+          <span class="glyph" aria-hidden="true">蛾</span>
+          <span class="plate-note">档案示意图</span>
+          <div class="creature-head"><h3>晨昏蛾</h3><span class="latin">Creatina crepuscula</span></div>
+        </div>
+        <div class="creature-body">
+          <p>只在长黄昏最后一段飞，翅膀边缘的光会随天色变淡。天色一暗，它们就全部消失。</p>
+          <div class="creature-specs">
+            <div class="spec"><span class="k">体长</span><span class="v">6 – 9 厘米</span></div>
+            <div class="spec"><span class="k">栖息地</span><span class="v">白河 · 黄昏</span></div>
+            <div class="spec"><span class="k">食性</span><span class="v">花蜜</span></div>
+          </div>
+          <div class="creature-tags"><span>限时飞</span><span>光随天色</span><span>群消失</span></div>
         </div>
       </article>
 
@@ -3257,7 +5332,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span><b>kalxcv</b> · 星球档案 · 第 2.95.2 版 · 公开纪念版</span>
+    <span><b>kalxcv</b> · 星球档案 · 第 3.0 版</span>
     <span>全部内容为虚构设定 · 由 <b>璀璨喵</b> 创作</span>
   </div>
 </footer>
@@ -3540,8 +5615,24 @@
 
     function open(card) {
       var img = card.querySelector('img');
-      mImg.src = img ? img.getAttribute('src') : '';
-      mImg.alt = img ? img.getAttribute('alt') : '';
+      var mWrap = mImg.parentNode;
+      var old = mWrap.querySelector('.glyph');
+      if (old) old.parentNode.removeChild(old);
+      if (img) {
+        mWrap.classList.remove('plate');
+        mImg.style.display = '';
+        mImg.src = img.getAttribute('src');
+        mImg.alt = img.getAttribute('alt');
+      } else {
+        mWrap.classList.add('plate');
+        mImg.style.display = 'none';
+        mImg.removeAttribute('src');
+        var sp = document.createElement('span');
+        sp.className = 'glyph';
+        var gsrc = card.querySelector('.glyph');
+        sp.textContent = gsrc ? gsrc.textContent : '';
+        mWrap.appendChild(sp);
+      }
       mNo.textContent = card.querySelector('.creature-no').textContent.trim();
       mName.textContent = card.querySelector('.creature-head h3').textContent.trim();
       mLatin.textContent = card.querySelector('.creature-head .latin').textContent.trim();
@@ -4079,50 +6170,6 @@ var S = {
   }
   tick();
   var timer = setInterval(tick, 1000);
-})();
-</script>
-<script>
-/* 开服公告弹窗：2026-12-16 当天每次访问都会弹出（不记忆、不抑制）；
-   ?bday=1 当天外强制预览；?nonotice=1 不弹（自测用） */
-(function () {
-  var mask = document.getElementById('noticeMask');
-  if (!mask) return;
-  var DAY = '2026-12-16';
-  var q = location.search;
-  var force = /(?:^|[?&])bday=1(?:&|$)/.test(q);
-  var skip = /(?:^|[?&])nonotice=1(?:&|$)/.test(q);
-  var d = new Date();
-  var today = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-  var isDay = (today === DAY);
-  var lastFocus = null;
-
-  function open() {
-    lastFocus = document.activeElement;
-    mask.classList.add('on');
-    mask.setAttribute('aria-hidden', 'false');
-    document.documentElement.style.overflow = 'hidden';
-    var b = document.getElementById('noticeClose');
-    if (b) setTimeout(function () { b.focus(); }, 60);
-  }
-  function close() {
-    mask.classList.remove('on');
-    mask.setAttribute('aria-hidden', 'true');
-    document.documentElement.style.overflow = '';
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-
-  document.getElementById('noticeClose').addEventListener('click', close);
-  document.getElementById('noticeGo').addEventListener('click', close);
-  mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mask.classList.contains('on')) close(); });
-  var navBtn = document.getElementById('navNotice');
-  if (navBtn) navBtn.addEventListener('click', function (e) { e.preventDefault(); open(); });
-
-  if (skip) return;
-  if (force || isDay) {
-    if (document.readyState === 'complete') setTimeout(open, 900);
-    else window.addEventListener('load', function () { setTimeout(open, 900); }, { once: true });
-  }
 })();
 </script>
 </body>
