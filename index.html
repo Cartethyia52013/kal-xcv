@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="v323">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -942,8 +942,310 @@
 
 
 </style>
+<style id="v323skin">
+/* ============================================================
+   kalxcv 3.23 · 沉浸式界面重制层（覆盖 3.23 皮肤）
+   ============================================================ */
+:root{
+  --cy:#7ee0ff; --cy-d:#2b8fd0; --gold:#ffd57a; --gold-d:#e0a23c;
+  --ink0:#03050a; --ink1:#060b14; --glass:rgba(10,20,36,.42);
+  --hair:rgba(126,224,255,.12);
+}
+html.v323{scroll-behavior:smooth}
+.v323 body{background:#03050a;}
+.v323 ::selection{background:rgba(126,224,255,.24);color:#fff}
+
+/* ---------- 顶部导航：无底框，只有一道流光 ---------- */
+.v323 .nav{
+  border-bottom:0; background:linear-gradient(180deg,#03050a 0%,#03050a 78%,rgba(3,5,10,.92));
+  backdrop-filter:blur(16px) saturate(120%); -webkit-backdrop-filter:blur(16px) saturate(120%);
+}
+.v323 .nav::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(126,224,255,.42),rgba(255,213,122,.24),rgba(126,224,255,.42),transparent);
+  opacity:.55;
+}
+.v323 .nav-links a{position:relative;transition:color .35s,letter-spacing .35s}
+.v323 .nav-links a::before{
+  content:"";position:absolute;left:50%;right:50%;bottom:-9px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cy),transparent);
+  transition:left .4s cubic-bezier(.2,.8,.2,1),right .4s cubic-bezier(.2,.8,.2,1);opacity:.9;
+}
+.v323 .nav-links a:hover::before,.v323 .nav-links a.is-on::before{left:0;right:0}
+.v323 .brand-dot{box-shadow:0 0 18px rgba(126,224,255,.9),0 0 46px rgba(126,224,255,.45)}
+
+/* ---------- 首屏 ---------- */
+.v323 .hero{min-height:100svh}
+.v323 .hero-title{letter-spacing:.015em;line-height:1.24}
+.v323 .hero-title::after{
+  content:"";display:block;width:52%;height:1px;margin-top:26px;
+  background:linear-gradient(90deg,rgba(126,224,255,.85),rgba(126,224,255,0));
+}
+.v323 .hero-lead{max-width:34em}
+.v323 .hero-video{filter:saturate(112%) contrast(104%)}
+
+/* ---------- 区块标题：加一个巨大的幽灵编号 ---------- */
+.v323 .sec-head{position:relative;padding-top:10px}
+.v323 .sec-index{
+  letter-spacing:.42em;font-size:11px;color:rgba(126,224,255,.72);
+  display:inline-flex;align-items:center;gap:12px;
+}
+.v323 .sec-index::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,rgba(126,224,255,.9),transparent)}
+.v323 .sec-title{text-shadow:0 0 42px rgba(126,224,255,.18)}
+
+/* ---------- 去掉方框感：所有卡片换成「光边 + 玻璃」 ---------- */
+.v323 .plate,.v323 .product-card,.v323 .creature,.v323 .town,.v323 .chip,
+.v323 .mx-input,.v323 .mx-btn,.v323 .link,.v323 .play-btn,.v323 .modal-panel{
+  border-color:transparent !important;
+  box-shadow:inset 0 0 0 1px rgba(126,224,255,.10), 0 24px 60px -38px rgba(0,0,0,.9);
+}
+.v323 .plate:hover,.v323 .product-card:hover,.v323 .creature:hover{
+  box-shadow:inset 0 0 0 1px rgba(126,224,255,.30), 0 30px 70px -34px rgba(16,72,116,.85);
+}
+.v323 .chip{border-radius:999px;background:rgba(9,18,32,.6)}
+.v323 .mx-input{background:rgba(6,13,24,.66);box-shadow:inset 0 0 0 1px rgba(126,224,255,.14)}
+.v323 .mx-btn{background:linear-gradient(120deg,rgba(20,58,92,.9),rgba(12,32,54,.9));box-shadow:inset 0 0 0 1px rgba(126,224,255,.28),0 0 34px -12px rgba(126,224,255,.6)}
+
+/* ---------- 七座大城：3D 场景卡 ---------- */
+.v3-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,3.4vw,44px);margin-top:clamp(30px,4vw,56px);perspective:1400px}
+.v3-city{
+  position:relative;grid-column:span 1;cursor:pointer;outline:none;
+  transform-style:preserve-3d;will-change:transform;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.v3-city.wide{grid-column:span 2}
+.v3-par{
+  position:relative;overflow:hidden;border-radius:2px;
+  aspect-ratio:16/10;transform-style:preserve-3d;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .5s;
+  filter:saturate(88%) brightness(.82);
+}
+.v3-city:hover .v3-par{filter:saturate(108%) brightness(1.02)}
+.v3-par img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.v3-city:hover .v3-par img{transform:scale(1.13)}
+.v3-veil{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(3,6,12,.12) 0%,rgba(3,6,12,.24) 46%,rgba(3,6,12,.88) 100%),
+             radial-gradient(120% 90% at 50% 120%,rgba(10,40,70,.55),transparent 62%);
+}
+.v3-glow{
+  position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s;
+  background:radial-gradient(60% 55% at var(--mx,50%) var(--my,50%),rgba(126,224,255,.30),transparent 68%);
+  mix-blend-mode:screen;
+}
+.v3-city:hover .v3-glow{opacity:1}
+.v3-meta{position:absolute;left:0;right:0;bottom:0;padding:clamp(16px,2vw,28px);display:flex;align-items:flex-end;gap:14px;pointer-events:none}
+.v3-no{
+  font-family:var(--serif);font-size:clamp(30px,4.4vw,54px);line-height:.88;
+  color:transparent;-webkit-text-stroke:1px rgba(126,224,255,.55);opacity:.9;
+  transform:translateY(2px);
+}
+.v3-txt h3{
+  font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.4vw,30px);color:#fff;
+  letter-spacing:.04em;margin:0;text-shadow:0 2px 30px rgba(0,0,0,.8);
+}
+.v3-txt h3 b{color:var(--cy);font-weight:500}
+.v3-en{display:block;margin-top:6px;font-size:10.5px;letter-spacing:.36em;color:rgba(214,236,255,.62)}
+.v3-hit{
+  margin-left:auto;font-size:11px;letter-spacing:.22em;color:rgba(126,224,255,0);white-space:nowrap;
+  transition:color .45s,transform .45s;transform:translateX(-6px);
+}
+.v3-city:hover .v3-hit{color:rgba(126,224,255,.92);transform:translateX(0)}
+.v3-line{
+  position:absolute;left:0;right:0;bottom:0;padding:0 clamp(16px,2vw,28px) calc(clamp(16px,2vw,28px) + 74px);
+  margin:0;font-size:13px;line-height:1.9;color:rgba(226,240,255,.82);max-width:36em;
+  opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;pointer-events:none;
+}
+@media (hover:hover){.v3-city:hover .v3-line{opacity:1;transform:translateY(0)}}
+.v3-city:focus-visible .v3-par{box-shadow:inset 0 0 0 1px rgba(126,224,255,.8),0 0 40px -10px rgba(126,224,255,.6)}
+
+/* 小城：纤薄胶片条，无框 */
+.v323 .towns{margin-top:clamp(26px,4vw,52px)}
+.v323 .town{border-radius:2px;overflow:hidden;cursor:pointer;position:relative;background:rgba(8,16,28,.5)}
+.v323 .town img{filter:brightness(.78) saturate(.9);transition:filter .5s,transform .8s}
+.v323 .town:hover img{filter:brightness(1.02) saturate(1.05);transform:scale(1.06)}
+.v323 .town-body{background:linear-gradient(180deg,transparent,rgba(3,6,12,.86))}
+
+/* ---------- 城市详情：全屏 3D 展开 ---------- */
+.v3-detail{
+  position:fixed;inset:0;z-index:120;display:none;background:radial-gradient(120% 80% at 50% 0%,#07131f,#03060b 62%);
+  opacity:0;transition:opacity .45s;
+}
+.v3-detail.on{display:block}
+.v3-detail.in{opacity:1}
+.v3-detail-inner{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.v3-hero{position:relative;height:min(64svh,620px);overflow:hidden}
+.v3-hero img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);filter:saturate(105%) brightness(.92)}
+.v3-hero-fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,6,12,.1) 0%,rgba(3,6,12,.18) 40%,#03060b 98%)}
+.v3-hero-title{position:absolute;left:0;right:0;bottom:clamp(18px,4vw,48px);padding:0 clamp(20px,5vw,72px);max-width:1180px;margin:0 auto}
+.v3-dno{font-size:11px;letter-spacing:.44em;color:rgba(126,224,255,.8)}
+.v3-hero-title h2{
+  font-family:var(--serif);font-weight:600;color:#fff;margin:12px 0 0;
+  font-size:clamp(30px,6vw,64px);line-height:1.18;letter-spacing:.02em;text-shadow:0 6px 50px rgba(0,0,0,.7);
+}
+.v3-hero-title h2 b{color:var(--cy);font-weight:500}
+.v3-sub{display:block;margin-top:10px;font-size:12px;letter-spacing:.3em;color:rgba(210,232,255,.6)}
+.v3-body{max-width:920px;margin:0 auto;padding:clamp(24px,4vw,56px) clamp(20px,5vw,40px) 120px}
+.v3-lead{font-family:var(--serif);font-size:clamp(16px,1.6vw,20px);line-height:2.05;color:#dfeaf7;letter-spacing:.01em}
+.v3-specs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:34px 0 40px;background:linear-gradient(90deg,transparent,rgba(126,224,255,.18),transparent)}
+.v3-specs div{background:#03060b;padding:16px 12px}
+.v3-specs span{display:block;font-size:10px;letter-spacing:.28em;color:rgba(126,224,255,.62);margin-bottom:8px}
+.v3-specs b{font-weight:400;font-size:13.5px;color:#e8f2ff;line-height:1.6}
+.v3-para{position:relative;padding-left:22px;margin:0 0 26px;color:rgba(205,222,240,.86);font-size:14.5px;line-height:2.1}
+.v3-para::before{content:"";position:absolute;left:0;top:12px;width:1px;height:calc(100% - 24px);background:linear-gradient(180deg,rgba(126,224,255,.55),rgba(126,224,255,0))}
+.v3-next{display:flex;align-items:center;gap:18px;margin-top:52px;padding-top:26px;background:linear-gradient(180deg,rgba(126,224,255,.16),transparent) no-repeat top/100% 1px}
+.v3-next span{font-size:11px;letter-spacing:.3em;color:rgba(126,224,255,.6)}
+.v3-next button{
+  margin-left:auto;background:none;border:0;color:#e8f2ff;font-family:var(--serif);font-size:clamp(15px,1.6vw,19px);
+  letter-spacing:.06em;cursor:pointer;padding:8px 0;position:relative;
+}
+.v3-next button::after{content:"→";margin-left:12px;color:var(--cy);transition:transform .4s}
+.v3-next button:hover::after{display:inline-block;transform:translateX(6px)}
+.v3-close{
+  position:fixed;top:20px;right:20px;z-index:130;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(6,13,24,.7);color:#dcecff;font-size:16px;backdrop-filter:blur(10px);
+  box-shadow:inset 0 0 0 1px rgba(126,224,255,.22);transition:transform .4s,background .4s;
+}
+.v3-close:hover{transform:rotate(90deg);background:rgba(16,38,64,.9)}
+#v3Fx{position:fixed;inset:0;z-index:133;pointer-events:none;display:none}
+
+/* ---------- 开场 ---------- */
+#intro{
+  position:fixed;inset:0;z-index:200;background:#000;overflow:hidden;
+  transition:opacity 1.1s ease, filter 1.1s ease;
+}
+#intro.gone{opacity:0;filter:blur(6px);pointer-events:none}
+#introCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.intro-ui{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.intro-tip{
+  font-family:var(--serif);font-size:clamp(15px,1.7vw,19px);letter-spacing:.5em;color:rgba(214,236,255,.74);
+  text-indent:.5em;transition:opacity .8s,transform .8s;
+}
+.intro-tip small{display:block;margin-top:16px;font-family:var(--sans);font-size:11px;letter-spacing:.34em;color:rgba(160,196,225,.42);text-indent:.34em}
+.intro-tip.pulse{animation:tipPulse 3.6s ease-in-out infinite}
+@keyframes tipPulse{0%,100%{opacity:.55}50%{opacity:1}}
+.intro-choice{display:flex;gap:clamp(14px,3vw,26px);align-items:center;opacity:0;transform:translateY(14px);transition:opacity .9s,transform .9s;pointer-events:none;margin-top:clamp(150px,26vh,260px)}
+.intro-choice.on{opacity:1;transform:translateY(0);pointer-events:auto}
+.intro-choice button{
+  border:0;cursor:pointer;font-family:var(--sans);font-size:13px;letter-spacing:.22em;padding:15px 30px;border-radius:999px;
+  background:rgba(8,18,32,.55);color:#e6f3ff;backdrop-filter:blur(8px);
+  box-shadow:inset 0 0 0 1px rgba(126,224,255,.25),0 0 40px -16px rgba(126,224,255,.8);
+  transition:transform .4s,box-shadow .4s,background .4s;
+}
+.intro-choice button:hover{transform:translateY(-3px);background:rgba(16,40,66,.7);box-shadow:inset 0 0 0 1px rgba(126,224,255,.6),0 0 50px -10px rgba(126,224,255,.9)}
+.intro-choice button.ghost{background:transparent;color:rgba(206,226,246,.66);box-shadow:inset 0 0 0 1px rgba(150,190,220,.18)}
+.intro-q{position:absolute;left:0;right:0;top:calc(50% - 20px);font-family:var(--serif);font-size:clamp(17px,2vw,22px);letter-spacing:.28em;color:rgba(226,240,255,.9);opacity:0;transition:opacity 1s;text-indent:.28em}
+.intro-q.on{opacity:1}
+.intro-enter{position:absolute;left:0;right:0;bottom:4vh;text-align:center;opacity:0;transition:opacity .9s;pointer-events:none}
+.intro-enter.on{opacity:1}
+.intro-enter b{display:block;font-family:var(--serif);font-size:13px;letter-spacing:.4em;color:rgba(216,236,255,.8);font-weight:400;text-indent:.4em}
+.intro-enter i{display:block;width:1px;height:44px;margin:16px auto 0;background:linear-gradient(180deg,rgba(126,224,255,.9),transparent);animation:enterDrop 2.2s ease-in-out infinite}
+@keyframes enterDrop{0%{transform:scaleY(.2);transform-origin:top;opacity:.2}50%{transform:scaleY(1);opacity:1}100%{transform:scaleY(.2);transform-origin:top;opacity:.2}}
+.v3-cat{position:absolute;width:clamp(96px,15vw,190px);height:auto;opacity:0;transform:translateY(14px) scale(.7);
+  filter:drop-shadow(0 0 26px rgba(126,224,255,.55)) drop-shadow(0 18px 30px rgba(0,0,0,.6));
+  transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1);pointer-events:none;user-select:none}
+.v3-cat.on{opacity:1;transform:translateY(0) scale(1)}
+.v3-cat.blue{filter:drop-shadow(0 0 30px rgba(110,206,255,.75)) drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.v3-cat.white{filter:drop-shadow(0 0 30px rgba(226,244,255,.7)) drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.v3-cat.breathe{animation:catBreathe 5.4s ease-in-out infinite}
+@keyframes catBreathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.012)}}
+
+/* 开完之后左下角的小双星灯塔 */
+#duo{position:fixed;left:10px;bottom:8px;z-index:40;display:flex;align-items:flex-end;gap:2px;pointer-events:none;opacity:0;transition:opacity 1.4s ease;will-change:transform}
+#duo.on{opacity:.92}
+#duo img{width:clamp(48px,5.4vw,68px);height:auto;filter:drop-shadow(0 0 18px rgba(126,224,255,.5))}
+#duo img.w{filter:drop-shadow(0 0 18px rgba(226,244,255,.45))}
+#duo span{font-size:8px;letter-spacing:.18em;color:rgba(170,205,235,.42);margin-left:2px;margin-bottom:4px;white-space:nowrap;writing-mode:horizontal-tb}
+
+/* 鼠标光晕 */
+#v3Cursor{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:2;
+  background:radial-gradient(circle,rgba(96,190,255,.085),transparent 62%);opacity:0;transition:opacity .8s;mix-blend-mode:screen}
+#v3Cursor.on{opacity:1}
+
+/* ---------- 移动端 ---------- */
+@media (max-width:820px){
+  .v3-grid{grid-template-columns:1fr;gap:22px}
+  .v3-city.wide{grid-column:span 1}
+  .v3-par{aspect-ratio:4/3}
+  .v3-line{display:none}
+  .v3-hit{display:none}
+  .v3-specs{grid-template-columns:repeat(2,1fr)}
+  .v3-hero{height:52svh}
+  #duo img{width:52px}
+  .v3-detail-inner{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media (prefers-reduced-motion:reduce){
+  .v3-par img,.v3-city,.intro-tip.pulse,.v3-cat.breathe,.intro-enter i{animation:none!important;transition:none!important}
+}
+
+/* ---------- 记忆星河等内页去掉方框 ---------- */
+.v323 .mx-stage{
+  border:0 !important;border-radius:0 !important;background:transparent !important;
+  box-shadow:none !important;
+}
+.v323 .mx-stage::before{
+  content:"";position:absolute;inset:-8% -6%;pointer-events:none;z-index:0;
+  background:radial-gradient(58% 52% at 50% 46%,rgba(28,70,120,.34),rgba(10,24,44,.12) 55%,transparent 72%);
+}
+.v323 .page-back{
+  border:0 !important;background:none !important;box-shadow:none !important;
+  padding-left:0 !important;letter-spacing:.16em;color:rgba(198,222,244,.72);
+}
+.v323 .page-back:hover{color:#fff}
+.v323 .mx-hud{opacity:.62}
+.v323 .mx-meta{color:rgba(206,228,248,.78);letter-spacing:.04em}
+.v323 .mx-list .mx-item,.v323 .mx-item{
+  border:0 !important;background:rgba(8,16,28,.42) !important;
+  box-shadow:inset 0 0 0 1px rgba(126,224,255,.08) !important;
+}
+
+</style>
 </head>
 <body>
+
+<!-- ===== 3.23 开场：黑场水波 · 三星升空 · 坠水 · 猫形态 ===== -->
+<div id="intro" aria-label="开场">
+  <canvas id="introCanvas"></canvas>
+  <div class="intro-ui">
+    <div class="intro-tip pulse" id="introTip">轻触水面<small>TOUCH THE WATER</small></div>
+    <div class="intro-q" id="introQ">把一颗星留在记忆星河？</div>
+    <img class="v3-cat blue" id="catB" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CQrbbcTcxoXHHmxq3y7ctACLnmg" alt="蓝璀璨的猫形态" draggable="false" />
+    <img class="v3-cat white" id="catW" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MjHvbJIw0oNgSJxM5aHcxD3TnEc" alt="白星河的猫形态" draggable="false" />
+    <div class="intro-choice" id="introChoice">
+      <button type="button" id="introWrite">留一句话</button>
+      <button type="button" class="ghost" id="introSkip">先跳过</button>
+    </div>
+    <div class="intro-enter" id="introEnter"><b>下滑，进入 kalxcv</b><i></i></div>
+  </div>
+</div>
+
+<!-- ===== 城市详情（全屏） ===== -->
+<div class="v3-detail" id="v3Detail" role="dialog" aria-modal="true" aria-label="城市详情">
+  <div class="v3-detail-inner">
+    <div class="v3-hero">
+      <img id="v3HeroImg" src="" alt="" />
+      <div class="v3-hero-fade"></div>
+      <div class="v3-hero-title">
+        <span class="v3-dno" id="v3DNo"></span>
+        <h2 id="v3Title"></h2>
+        <span class="v3-sub" id="v3Sub"></span>
+      </div>
+    </div>
+    <div class="v3-body">
+      <p class="v3-lead" id="v3Lead"></p>
+      <div class="v3-specs" id="v3Specs"></div>
+      <div id="v3Bodies"></div>
+      <div class="v3-next"><span>NEXT CITY</span><button type="button" id="v3Next"></button></div>
+    </div>
+  </div>
+  <button type="button" class="v3-close" id="v3Close" aria-label="关闭">✕</button>
+</div>
+<canvas id="v3Fx"></canvas>
+<div id="v3Cursor" aria-hidden="true"></div>
+<div id="duo" aria-hidden="true">
+  <img class="b" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CQrbbcTcxoXHHmxq3y7ctACLnmg" alt="" /><img class="w" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MjHvbJIw0oNgSJxM5aHcxD3TnEc" alt="" /><span>蓝璀璨 · 白星河 在水边</span>
+</div>
+
 
 <!-- ===== 动态星海背景 ===== -->
 <canvas id="bg"></canvas>
@@ -1121,89 +1423,118 @@
       <p class="sec-desc">七座大城是这颗星球的科技与技术核心：决策、能源、气象、海洋、轨道、共居、森林，各管一头。</p>
     </div>
 
-    <div class="cities">
-      <article class="city reveal" data-scene="c1">
-        <div class="city-img">
-          <span class="city-no">CITY 01</span>
-          <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QN0MbdJc4oe2QgxbTrRcMnOcnwc" alt="核心之城蓝璨：塔群林立、上空悬着多层环路的蓝色未来都市" />
-          <div class="city-name"><h3>核心之城<b>【蓝璨】</b></h3><span>CAPITAL · 蓝璨</span></div>
+    <div class="cities v3-grid" id="v3Cities">
+      <article class="v3-city wide" data-city="c1" tabindex="0" role="button" aria-label="打开核心之城蓝璨的城市详情">
+        <div class="v3-par">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QN0MbdJc4oe2QgxbTrRcMnOcnwc" alt="核心之城蓝璨：塔群林立、上空悬着多层环路的蓝色未来都市" loading="lazy" decoding="async" />
+          <div class="v3-veil"></div>
+          <div class="v3-glow"></div>
         </div>
-        <div class="city-body">
-          <p>星球的中枢。城市上空悬着多层环路与穿梭航道，塔群之间以光桥相连；全星球的数据、航线与决策都在这里汇总，妖精的正式档案也登记在这座城的档案馆。</p>
-          <div class="row"><span>行政中枢</span><span>科研总院</span><span>档案馆</span></div>
+        <div class="v3-meta">
+          <span class="v3-no">01</span>
+          <div class="v3-txt">
+            <h3>核心之城 <b>【蓝璨】</b></h3>
+            <span class="v3-en">CAPITAL · 蓝璨</span>
+          </div>
+          <span class="v3-hit">碎裂查看 →</span>
         </div>
+        <p class="v3-line">星球的中枢。三层悬空环路从塔群之间穿过，全星球的数据、航线与决策都在这里汇总。</p>
       </article>
-
-      <article class="city reveal" data-scene="c2">
-        <div class="city-img">
-          <span class="city-no">CITY 02</span>
-          <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OhTPbh82io4w5wx0ymOch0kinoh" alt="底下之城暗河：终年人工降雨、霓虹与管线交叠的地下城区" />
-          <div class="city-name"><h3>底下之城<b>【暗河】</b></h3><span>UNDERGROUND · 暗河</span></div>
+      <article class="v3-city" data-city="c2" tabindex="0" role="button" aria-label="打开底下之城暗河的城市详情">
+        <div class="v3-par">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OhTPbh82io4w5wx0ymOch0kinoh" alt="底下之城暗河：终年人工降雨、霓虹与管线交叠的地下城区" loading="lazy" decoding="async" />
+          <div class="v3-veil"></div>
+          <div class="v3-glow"></div>
         </div>
-        <div class="city-body">
-          <p>建在地壳深处、终年不见天光的城区。人工雨一年下到头，霓虹和管线一起亮在湿漉漉的街面上；星球的重工、材料与能源大半出自这里，暗河从城底穿过。</p>
-          <div class="row"><span>重工业</span><span>能源</span><span>材料</span></div>
+        <div class="v3-meta">
+          <span class="v3-no">02</span>
+          <div class="v3-txt">
+            <h3>底下之城 <b>【暗河】</b></h3>
+            <span class="v3-en">UNDERGROUND · 暗河</span>
+          </div>
+          <span class="v3-hit">碎裂查看 →</span>
         </div>
+        <p class="v3-line">建在地壳深处、终年不见天光的城区。人工雨一年下到头，霓虹在湿漉漉的街面上铺开两层。</p>
       </article>
-
-      <article class="city reveal" data-scene="c3">
-        <div class="city-img">
-          <span class="city-no">CITY 03</span>
-          <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YpxTbLbesofVbmxTPILc7Yegn5c" alt="天空之城白河：漂浮在云海之上的白色悬浮城市" />
-          <div class="city-name"><h3>天空之城<b>【白河】</b></h3><span>SKY · 白河</span></div>
+      <article class="v3-city" data-city="c3" tabindex="0" role="button" aria-label="打开天空之城白河的城市详情">
+        <div class="v3-par">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YpxTbLbesofVbmxTPILc7Yegn5c" alt="天空之城白河：漂浮在云海之上的白色悬浮城市" loading="lazy" decoding="async" />
+          <div class="v3-veil"></div>
+          <div class="v3-glow"></div>
         </div>
-        <div class="city-body">
-          <p>几座悬浮岛拼起来的城市，浮在云海之上。管气象、管飞行器，也管与轨道之间的通讯——它离天最近，说话最快。</p>
-          <div class="row"><span>气象</span><span>航空</span><span>轨道通讯</span></div>
+        <div class="v3-meta">
+          <span class="v3-no">03</span>
+          <div class="v3-txt">
+            <h3>天空之城 <b>【白河】</b></h3>
+            <span class="v3-en">SKY · 白河</span>
+          </div>
+          <span class="v3-hit">碎裂查看 →</span>
         </div>
+        <p class="v3-line">七座悬浮岛拼成的城市，浮在云海之上。它管气象、管飞行器，也管与轨道之间的通讯。</p>
       </article>
-
-      <article class="city reveal" data-scene="c4">
-        <div class="city-img">
-          <span class="city-no">CITY 04</span>
-          <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SAptbbXwjopDRcxrw45cZ8UMnsh" alt="海洋之城洋流：海面上的环形浮岛城市与发光潮汐涡轮" />
-          <div class="city-name"><h3>海洋之城<b>【洋流】</b></h3><span>OCEAN · 洋流</span></div>
+      <article class="v3-city wide" data-city="c4" tabindex="0" role="button" aria-label="打开海洋之城洋流的城市详情">
+        <div class="v3-par">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SAptbbXwjopDRcxrw45cZ8UMnsh" alt="海洋之城洋流：海面上的环形浮岛城市与发光潮汐涡轮" loading="lazy" decoding="async" />
+          <div class="v3-veil"></div>
+          <div class="v3-glow"></div>
         </div>
-        <div class="city-body">
-          <p>一座环形浮城，靠潮汐发电，也靠海活着。海洋生物研究、海水养殖与气候观测都设在这里，五餐里的两餐离不开它。</p>
-          <div class="row"><span>潮汐能源</span><span>海洋研究</span><span>养殖</span></div>
+        <div class="v3-meta">
+          <span class="v3-no">04</span>
+          <div class="v3-txt">
+            <h3>海洋之城 <b>【洋流】</b></h3>
+            <span class="v3-en">OCEAN · 洋流</span>
+          </div>
+          <span class="v3-hit">碎裂查看 →</span>
         </div>
+        <p class="v3-line">一座环形浮城，靠潮汐发电，也靠海活着。城里没有一条直路，全是弧。</p>
       </article>
-
-      <article class="city reveal" data-scene="c5">
-        <div class="city-img">
-          <span class="city-no">CITY 05</span>
-          <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GLjtb8ajuohlfnxx1WScZGpCnDg" alt="太空之城环星：环绕行星的巨型环形空间站与船坞" />
-          <div class="city-name"><h3>太空之城<b>【环星】</b></h3><span>ORBIT · 环星</span></div>
+      <article class="v3-city" data-city="c5" tabindex="0" role="button" aria-label="打开太空之城环星的城市详情">
+        <div class="v3-par">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GLjtb8ajuohlfnxx1WScZGpCnDg" alt="太空之城环星：悬在行星轨道上的巨大环带城市" loading="lazy" decoding="async" />
+          <div class="v3-veil"></div>
+          <div class="v3-glow"></div>
         </div>
-        <div class="city-body">
-          <p>直接长在轨道上的城市，也是这颗星球唯一的对外港口。船坞、升降站、轨道维修都在这里，夜里从地面看，它就是那条光河上最亮的一段。</p>
-          <div class="row"><span>轨道港</span><span>船坞</span><span>升降站</span></div>
+        <div class="v3-meta">
+          <span class="v3-no">05</span>
+          <div class="v3-txt">
+            <h3>太空之城 <b>【环星】</b></h3>
+            <span class="v3-en">ORBIT · 环星</span>
+          </div>
+          <span class="v3-hit">碎裂查看 →</span>
         </div>
+        <p class="v3-line">建在轨道环上的城市带。它绕行一周只要二十六小时，所以每天都会从你头顶超过去一次。</p>
       </article>
-
-      <article class="city reveal" data-scene="c6">
-        <div class="city-img">
-          <span class="city-no">CITY 06</span>
-          <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XGoMb1NpJogTXVxQhQZcxfdmnMh" alt="共存之城蓝河：人与动物、发光妖精共同生活的城市街区" />
-          <div class="city-name"><h3>共存之城<b>【蓝河】</b></h3><span>COEXIST · 蓝河</span></div>
+      <article class="v3-city" data-city="c6" tabindex="0" role="button" aria-label="打开共存之城蓝河的城市详情">
+        <div class="v3-par">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XGoMb1NpJogTXVxQhQZcxfdmnMh" alt="共存之城蓝河：蓝色河流两岸的人与妖精混居城市" loading="lazy" decoding="async" />
+          <div class="v3-veil"></div>
+          <div class="v3-glow"></div>
         </div>
-        <div class="city-body">
-          <p>人类、动物、妖精一起生活的样板城。街道为小动物留了通道，为妖精留了灯；妖精观测总站设在这里，不过两位当事妖精如今都住在森林之城【林星】。</p>
-          <div class="row"><span>共居实验</span><span>妖精观测总站</span></div>
+        <div class="v3-meta">
+          <span class="v3-no">06</span>
+          <div class="v3-txt">
+            <h3>共存之城 <b>【蓝河】</b></h3>
+            <span class="v3-en">COEXIST · 蓝河</span>
+          </div>
+          <span class="v3-hit">碎裂查看 →</span>
         </div>
+        <p class="v3-line">妖精与人类混居的城，建在一条发蓝光的河两岸。这里的作息是双时区的。</p>
       </article>
-
-      <article class="city wide reveal" data-scene="c7">
-        <div class="city-img">
-          <span class="city-no">CITY 07</span>
-          <img decoding="async" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SXhubf9lno8ez4xqgHYcuY3lnpe" alt="森林之城林星：白色未来建筑嵌在巨大古森林里，树冠间架着光桥" />
-          <div class="city-name"><h3>森林之城<b>【林星】</b></h3><span>FOREST · 林星</span></div>
+      <article class="v3-city wide" data-city="c7" tabindex="0" role="button" aria-label="打开森林之城林星的城市详情">
+        <div class="v3-par">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SXhubf9lno8ez4xqgHYcuY3lnpe" alt="森林之城林星：巨树之间由绳桥连接的森林城市" loading="lazy" decoding="async" />
+          <div class="v3-veil"></div>
+          <div class="v3-glow"></div>
         </div>
-        <div class="city-body">
-          <p>整座城市被一片原始森林包围，白色建筑从树冠之间穿出来，光桥架在树与树之间，脚下是苔藓和雾。人类在这里设了生物研究所和妖精观测站——蓝璀璨和白星河，都是在这座城的边上被发现的。</p>
-          <div class="row"><span>森林科技</span><span>生物研究所</span><span>妖精观测站</span><span>两位妖精的居所</span></div>
+        <div class="v3-meta">
+          <span class="v3-no">07</span>
+          <div class="v3-txt">
+            <h3>森林之城 <b>【林星】</b></h3>
+            <span class="v3-en">FOREST · 林星</span>
+          </div>
+          <span class="v3-hit">碎裂查看 →</span>
         </div>
+        <p class="v3-line">建在巨树之间的城，房子挂在树干上。全城禁止硬质路面，夜里只有生物光。</p>
       </article>
     </div>
 
@@ -5308,7 +5639,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span><b>kalxcv</b> · 星球档案 · 第 3.22 版</span>
+    <span><b>kalxcv</b> · 星球档案 · 第 3.23 版</span>
     <span>全部内容为虚构设定 · 由 <b>璀璨喵</b> 创作</span>
   </div>
 </footer>
@@ -6665,6 +6996,749 @@ var S = {
   });
   if (location.hash === '#memory') start();
 })();
+</script>
+<script>window.V3DATA={"cities": [{"id": "c1", "no": "CITY 01", "name": "核心之城", "bi": "蓝璨", "en": "CAPITAL · 蓝璨", "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QN0MbdJc4oe2QgxbTrRcMnOcnwc", "alt": "核心之城蓝璨：塔群林立、上空悬着多层环路的蓝色未来都市", "line": "星球的中枢。三层悬空环路从塔群之间穿过，全星球的数据、航线与决策都在这里汇总。", "lead": "蓝璨是这颗星球的心脏。它不靠面积取胜，靠的是密度——每一平方公里上叠着四层城市，最上面一层是给轨道电梯留的接口。", "paras": ["蓝璨建在北半球的一片高原上，七座塔基座相连，围成一个直径九公里的环。环内是行政与科研区，环外是居住带。城市向天上长：三层悬空环路层层错开，最下层走地面交通，中层走货运与管线，最上层空着，只等轨道电梯合拢的那一天。塔与塔之间用光桥连起来，光桥会跟着人流呼吸，早班时亮得像血管，深夜只剩一条细线。", "这颗星球的一天有四十二小时，蓝璨把其中二十小时切成四个工作班。所以这座城从来没有真正的“下班”——总有一批人在上班，一批人在黄昏。每到两小时的黄昏，全城灯带会从冷白慢慢转成金色，那是蓝璨最出名的两小时，很多人专程飞过来，就为了站在观星台上看城市换色。", "所有妖精的正式档案都登记在蓝璨的档案馆里，包括蓝璀璨和白星河。档案馆的地板是记忆合金，踩上去会留下三秒钟的脚印，然后慢慢抚平——管理员说这是为了让每个来过的人，都能被这座城记住三秒。", "如果你只来一次蓝璨，本地人会让你去白塔观星台。那里能看到最上层环路的全貌，也能看到轨道环在黄昏时切过天空的那一条金线。看完再回头，城市已经换了一套颜色。"], "specs": [["所属", "北境高原 · 中央环"], ["职能", "行政中枢 · 科研总院 · 妖精档案馆"], ["常驻", "约 900 万人"], ["地标", "三层环路 · 白塔观星台"]]}, {"id": "c2", "no": "CITY 02", "name": "底下之城", "bi": "暗河", "en": "UNDERGROUND · 暗河", "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OhTPbh82io4w5wx0ymOch0kinoh", "alt": "底下之城暗河：终年人工降雨、霓虹与管线交叠的地下城区", "line": "建在地壳深处、终年不见天光的城区。人工雨一年下到头，霓虹在湿漉漉的街面上铺开两层。", "lead": "暗河没有天空，所以它自己造了一个：头顶是十四平方公里的穹顶屏，按上层时间播放天气，雨是真的，云是假的。", "paras": ["暗河沿着一条地下暗河展开，像一条被凿进岩层里的长街，从头到尾三百公里。城市分三层：最下层是暗河本身与泵站，中层是厂房与熔炉，上层才是住人的地方。层与层之间靠升降井和斜向的货运轨道连接，站在井口往下看，能看见几十层灯火一直落到底。", "这里一年下到头的人工雨，是为了压住熔炉的粉尘，也为了让岩层保持稳定。于是暗河的街面永远是湿的，灯光在积水里被拉长成两倍。本地人说，暗河的城市有两层：上面一层给眼睛，下面一层给倒影。", "星球上百分之六十八的合金出自这里。七号熔炉是全星球最大的单体工业设施，炉口的光能把整条街照成橘色，夜里从远处看像一颗埋在地底的太阳。矿料从砂铃运来，成品从这里发往蓝璨和环星。", "暗河没有昼夜，只有班次。所以这里的钟都是双针的：一根指上层时间，一根指本班进度。工人下班时不问“几点了”，问“还剩几格”。第一次来的人常会觉得压抑，住久了的人反而受不了地面上的天亮——太亮了，也太安静了。"], "specs": [["深度", "地下 1.2–3.4 公里"], ["职能", "重工业 · 能源 · 材料"], ["常驻", "约 1200 万人"], ["地标", "暗河大桥 · 七号熔炉"]]}, {"id": "c3", "no": "CITY 03", "name": "天空之城", "bi": "白河", "en": "SKY · 白河", "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YpxTbLbesofVbmxTPILc7Yegn5c", "alt": "天空之城白河：漂浮在云海之上的白色悬浮城市", "line": "七座悬浮岛拼成的城市，浮在云海之上。它管气象、管飞行器，也管与轨道之间的通讯。", "lead": "白河离天最近，所以它说话最快——全星球的天气预报、航线许可、轨道窗口，都从这几座浮岛上发出去。", "paras": ["白河由七座悬浮岛组成，岛底嵌着反重力浮石，靠气流维持高度。主岛海拔六千四百米，是常驻区；其余六岛按功能分开：气象、航空、通讯、医疗、学校，还有一座专门用来放风的空岛——上面什么都没有，只有草地和风。", "这里管着全星球的天气。不是预测，是排班：什么时候下雨、下在哪片农田、下多久，都在白河的气象厅里定好，再交给各地的播云船执行。所以这颗星球的农民看天气不看云，看白河发布的时刻表。", "白河与环星之间每天有十一次通讯窗口，每次十九分钟。窗口开启时，全岛的 antenna 会一起转向，像一片白色的向日葵。这段时间里，岛上的电梯会停，因为供电要优先给通讯。", "白河的房子都很轻：壳体、气囊、可拆的骨架。搬一次家只要放掉一部分气，让房子自己飘到新位置再充回去。所以这里的地址不是门牌号，是高度和风向。第一次来的人容易迷路，本地人会告诉你：抬头找那座空岛，它永远在最高处。"], "specs": [["海拔", "4200–6400 米"], ["职能", "气象 · 航空 · 轨道通讯"], ["常驻", "约 210 万人"], ["地标", "主浮岛 · 云梯"]]}, {"id": "c4", "no": "CITY 04", "name": "海洋之城", "bi": "洋流", "en": "OCEAN · 洋流", "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SAptbbXwjopDRcxrw45cZ8UMnsh", "alt": "海洋之城洋流：海面上的环形浮岛城市与发光潮汐涡轮", "line": "一座环形浮城，靠潮汐发电，也靠海活着。城里没有一条直路，全是弧。", "lead": "洋流是一座会走的城市：它不固定在任何一块海面上，而是顺着洋流慢慢漂，一年绕海一圈。", "paras": ["洋流是环形的，直径十四公里，中间留着一片开阔的海。环形结构让潮水每天两次从城下穿过，涡轮就装在环底，全星球百分之二十一的电力从这里出来。入夜以后涡轮会发光，从高空看，像一枚浮在海上的蓝色指环。", "这座城没有直路。所有街道都是弧线，所有门牌都带一个角度值——本地人约见面不说“几号”，说“第几弧、第几层”。外来的人第一周基本都在绕圈，第二周开始觉得直路才是奇怪的。", "海洋生物研究和海水养殖都在这里，一天五顿饭里的两顿离不开洋流。深蓝观测井是全星球最深的人工竖井，一直通到海底热泉，井壁上贴着几代研究员的观测记录，最早的一批字迹已经被水汽泡花了。", "洋流的人对时间的感觉和别人不一样：他们按潮汐算日子。涨潮上班，退潮收工，两班之间有一段什么都不干的“平潮”，全城会安静下来，只剩下水声。有人说，那是这颗星球最像休息的时刻。"], "specs": [["直径", "14 公里 · 随洋流漂移"], ["职能", "潮汐能源 · 海洋研究 · 养殖"], ["常驻", "约 480 万人"], ["地标", "潮汐环 · 深蓝观测井"]]}, {"id": "c5", "no": "CITY 05", "name": "太空之城", "bi": "环星", "en": "ORBIT · 环星", "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GLjtb8ajuohlfnxx1WScZGpCnDg", "alt": "太空之城环星：悬在行星轨道上的巨大环带城市", "line": "建在轨道环上的城市带。它绕行一周只要二十六小时，所以每天都会从你头顶超过去一次。", "lead": "环星不在星球上，它悬在三千八百公里的高处，是这颗星球伸向外面的一只手。", "paras": ["轨道环原本只是一条货运轨道，后来在上面挂满了舱段，慢慢长成了一座带状城市。环星的自转比星球略快，绕一圈二十六小时——所以站在地面上的人，每天都能看见它从头顶超过去一次，像一条被拉直的金线。", "这里是全星球的造船厂和观测站。零号船坞能同时容纳四艘远航船，船壳在无重力环境里成型，再沿着轨道慢慢降下来。观测区常年锁着几台深空望远镜，它们盯着那两颗不会自己发光的邻星——一颗蓝，一颗白。", "环星也是出发港。去邻星的船都从这里起飞，起飞前要在环上绕三圈加速。送行的人会站在环星外侧的观景廊里，看着船一点点变小，最后融进星海里。据说那里是全星球最适合告别的地方。", "环星常驻人口不到百万，但每天有几十万人上来又下去。这里没有“居民”这个概念，只有“在环上的人”。他们习惯把地面叫作“下面”，说得像下面才是远方。"], "specs": [["轨道高度", "3800 公里"], ["职能", "造船 · 深空观测 · 出发港"], ["常驻", "约 90 万人"], ["地标", "环带主环 · 零号船坞"]]}, {"id": "c6", "no": "CITY 06", "name": "共存之城", "bi": "蓝河", "en": "COEXIST · 蓝河", "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XGoMb1NpJogTXVxQhQZcxfdmnMh", "alt": "共存之城蓝河：蓝色河流两岸的人与妖精混居城市", "line": "妖精与人类混居的城，建在一条发蓝光的河两岸。这里的作息是双时区的。", "lead": "蓝河是全星球唯一一座需要两套时钟的城市：人类按四十二小时作息，妖精按夜。", "paras": ["蓝河从北向南穿城而过，河水在夜里发蓝光，是河底的一种藻。城市沿河两岸铺开，桥特别多——因为两边的人习惯不一样：人类喜欢在白天过河办事，妖精喜欢在夜里沿河散步，桥就修得又宽又低，谁都能走。", "妖精在夜里更活跃，所以这座城市运行在双时区：白天是人类的主场，市场、学校、行政厅开门；入夜之后，河岸的灯换成低处的暖光，妖精的市集才摆出来。两拨人交错使用同一座城，像两班人共用一间屋子。", "蓝河管着全星球的妖精事务，也管语言。这里的翻译行会整理人类语言与妖精鸣叫之间的对照，最厚的一本词典有七千多页，至今每年还在增补。跨物种学校也设在这里，人类孩子和妖精幼体在同一间教室里上课，老师要同时用嗓子说话和用翅膜振动。", "走在蓝河的街上，你会听见人说话的声音和妖精的鸣叫混在一起，分不清谁在说什么。本地人管这叫“河的底噪”，说没有这个声音就睡不着。"], "specs": [["位置", "蓝河流域 · 南北贯穿"], ["职能", "妖精事务 · 教育 · 翻译"], ["常驻", "约 340 万人"], ["地标", "蓝河桥 · 双声广场"]]}, {"id": "c7", "no": "CITY 07", "name": "森林之城", "bi": "林星", "en": "FOREST · 林星", "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SXhubf9lno8ez4xqgHYcuY3lnpe", "alt": "森林之城林星：巨树之间由绳桥连接的森林城市", "line": "建在巨树之间的城，房子挂在树干上。全城禁止硬质路面，夜里只有生物光。", "lead": "林星没有一条铺出来的路。人要走路，就得走绳桥；要走绳桥，就得先学会跟着树的晃动走。", "paras": ["林星建在赤道雨林的一片巨树群里。母树高一百二十米，是整座城的中心，其余的房子都挂在周围的树干上，靠绳桥和升降笼连接。房子不落地，是为了不压住树根，也为了避开每年两次的洪季。", "这里管着全星球的生态研究与动物保护。动物档案里记录的二百一十种动物，有一百四十八种首次记录于林星——记录者大多是驻在林下的观察员，他们一住就是几年，把编号、习性、叫声一笔一笔写进册子。", "全城禁止硬质路面。夜里没有路灯，只有生物光：发光的菌丝沿着绳桥爬，光虫在低处聚成一条条细带。走夜路的人不用带灯，跟着菌丝走就不会迷路。", "林星的人对“打扰”这件事格外小心。他们不追动物，不喂动物，也不把动物关起来给人看。观察站建在离地八米的地方，窗子朝下开，人躲在里面看外面，动物不知道有人在看。有人说这才是林星最了不起的技术。"], "specs": [["位置", "赤道雨林 · 巨树群"], ["职能", "生态研究 · 动物保护 · 药材"], ["常驻", "约 260 万人"], ["地标", "母树 · 绳桥网"]]}], "towns": [["萤丘", "夏夜山坡上的萤光聚落", "萤丘在半山腰，夏天整片坡上都是萤光虫。小城以捕光为业——不抓虫，只在坡上挂网，收集萤光做成冷光灯管，供全星球的夜路使用。每年萤季结束，全城会熄灯一晚，把光还给虫。"], ["霜港", "北岸渔港与冷库", "霜港是北岸唯一的深水港，海面常年浮着一层薄霜。这里管着冷水鱼的捕捞与冷藏，码头边的冷库比城还大。渔船出港前要在港口的石柱上摸一下，那是本地人的老规矩。"], ["镜湖", "盐湖观测站", "镜湖建在一片盐湖边上，湖面平得能照出星空。观测站只有两百多人，管着大气与星象的长期记录。湖水盐度太高，人下去会浮起来，本地人拿它当最简单的泳池。"], ["砂铃", "沙漠边缘的矿石集散地", "砂铃是矿料出沙漠的第一站。起重机与传送带昼夜不停，把矿石装上货运列车，一路送进暗河的熔炉。风大的时候，砂粒打在铃形的卸料斗上，会发出连续的低响——城名就是这么来的。"], ["灯塔角", "海上导航与救援", "灯塔角在海边的岩上，光束每十二秒扫过一次海面。这里驻着全星球的救援队，一年出勤不到二十次，但每次都是最要紧的那种。灯塔下面有一间小屋，墙上贴着所有被救回来的人留下的名字。"], ["灰岩", "采石场与建材", "灰岩是层叠岩壁中的采石场，出产全星球最好的建筑石材——蓝璨的塔基、白河的地基，用的都是这里的石头。城不大，粉尘大，工人下班第一件事是去公共浴室。"], ["风车原", "风力发电农场", "风车原是草原上的一片风力农场，几千台白色风机排到地平线。这里的电送往蓝璨和暗河，冬天风大的时候，整片草原会发出一种低频的嗡鸣，像有人在很远的地方唱歌。"], ["月桂湾", "疗养与度假", "月桂湾是海湾边的一片白色建筑，栈道一直伸到水里。这里是全星球最好的疗养地，也是唯一一个鼓励人什么都不做的地方。医生开的处方常常只有一行字：去湾上坐三天。"], ["铁砧", "零件制造与维修", "铁砧是夜里的城。白天安静，入夜之后焊光一片，维修车间全都开着门。这里修一切会动的东西：车、船、飞行器、升降笼。老师傅带徒弟只看一件事——能不能听出机器哪一颗螺丝松了。"], ["回声谷", "声学研究所", "回声谷在山谷里，谷壁会把声音送回原位，所以这里建了声学研究所。全星球的通讯校准、乐器定音、妖精鸣叫的录音都在这里做。谷里禁止喧哗，唯一允许的声音是每天傍晚的一次长音测试。"]]};</script>
+<script>
+/* ============================================================
+   kalxcv 3.23 · 碎裂交互 / 城市详情 / 3D 视差 / 双星灯塔
+   ============================================================ */
+(function () {
+  var DATA = window.V3DATA || { cities: [], towns: [] };
+  var byId = {};
+  DATA.cities.forEach(function (c, i) { c.i = i; byId[c.id] = c; });
+
+  var detail = document.getElementById('v3Detail');
+  var fx = document.getElementById('v3Fx');
+  var heroImg = document.getElementById('v3HeroImg');
+  var dNo = document.getElementById('v3DNo');
+  var dTitle = document.getElementById('v3Title');
+  var dSub = document.getElementById('v3Sub');
+  var dLead = document.getElementById('v3Lead');
+  var dSpecs = document.getElementById('v3Specs');
+  var dBodies = document.getElementById('v3Bodies');
+  var dNext = document.getElementById('v3Next');
+  var cur = null;
+  var openedAt = 0;
+
+  /* ---------- 3D 悬浮 ---------- */
+  var fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  document.querySelectorAll('.v3-city').forEach(function (el) {
+    var par = el.querySelector('.v3-par');
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      el.style.setProperty('--mx', (px * 100) + '%');
+      el.style.setProperty('--my', (py * 100) + '%');
+      if (!fine) return;
+      par.style.transform = 'rotateY(' + ((px - 0.5) * 9).toFixed(2) + 'deg) rotateX(' + ((0.5 - py) * 8).toFixed(2) + 'deg) translateZ(18px)';
+      var img = par.querySelector('img');
+      if (img) img.style.transform = 'scale(1.12) translate(' + ((px - 0.5) * -14).toFixed(1) + 'px,' + ((py - 0.5) * -10).toFixed(1) + 'px)';
+    });
+    el.addEventListener('pointerleave', function () {
+      par.style.transform = '';
+      var img = par.querySelector('img'); if (img) img.style.transform = '';
+    });
+    el.addEventListener('click', function () { shatter(el, byId[el.getAttribute('data-city')]); });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); shatter(el, byId[el.getAttribute('data-city')]); }
+    });
+  });
+
+  /* ---------- 碎裂 ---------- */
+  function coverRect(img, rect) {
+    var iw = img.naturalWidth || 1600, ih = img.naturalHeight || 900;
+    var scale = Math.max(rect.width / iw, rect.height / ih);
+    var w = iw * scale, h = ih * scale;
+    return { x: (rect.width - w) / 2, y: (rect.height - h) / 2, w: w, h: h, iw: iw, ih: ih, scale: scale };
+  }
+
+  function shatter(el, city) {
+    if (!city) return;
+    var par = el.querySelector('.v3-par');
+    var img = par.querySelector('img');
+    var rect = par.getBoundingClientRect();
+    var W = window.innerWidth, H = window.innerHeight;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    fx.width = Math.round(W * dpr); fx.height = Math.round(H * dpr);
+    fx.style.display = 'block';
+    var c = fx.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, W, H);
+
+    var cols = 9, rows = 6, tw = rect.width / cols, th = rect.height / rows;
+    var cr = coverRect(img, rect);
+    var tiles = [];
+    for (var y = 0; y < rows; y++) {
+      for (var x = 0; x < cols; x++) {
+        var tcx = rect.left + x * tw + tw / 2, tcy = rect.top + y * th + th / 2;
+        var dx = tcx - (rect.left + rect.width / 2), dy = tcy - (rect.top + rect.height / 2);
+        var len = Math.max(1, Math.hypot(dx, dy));
+        var spread = 90 + Math.random() * 160;
+        var sx = (x * tw - cr.x) / cr.scale;
+        var sy = (y * th - cr.y) / cr.scale;
+        tiles.push({
+          x: tcx, y: tcy,
+          sx: Math.max(0, Math.min(cr.iw - 1, sx)),
+          sy: Math.max(0, Math.min(cr.ih - 1, sy)),
+          sw: Math.max(1, Math.min(cr.iw - Math.max(0, Math.min(cr.iw - 1, sx)), tw / cr.scale)),
+          sh: Math.max(1, Math.min(cr.ih - Math.max(0, Math.min(cr.ih - 1, sy)), th / cr.scale)),
+          vx: (dx / len) * spread + (Math.random() - 0.5) * 40,
+          vy: (dy / len) * spread * 0.8 + (Math.random() - 0.5) * 60 + 40,
+          rot: (Math.random() - 0.5) * 1.4,
+          d: Math.random() * 90
+        });
+      }
+    }
+
+    var t0 = performance.now(), dur = 900;
+    function step(ts) {
+      var p = Math.min(1, (ts - t0) / dur);
+      c.clearRect(0, 0, W, H);
+      var e = Math.pow(p, 1.5);
+      for (var k = 0; k < tiles.length; k++) {
+        var t = tiles[k];
+        var lp = Math.max(0, (p - t.d / dur) / (1 - t.d / dur));
+        if (lp <= 0) continue;
+        var ee = Math.pow(lp, 1.5);
+        c.save();
+        c.globalAlpha = 1 - Math.pow(lp, 1.4);
+        c.translate(t.x + t.vx * ee, t.y + t.vy * ee + 60 * ee * ee);
+        c.rotate(t.rot * ee);
+        var sc = 1 - 0.35 * ee;
+        c.scale(sc, sc);
+        c.drawImage(img, t.sx, t.sy, t.sw, t.sh, -tw / 2, -th / 2, tw, th);
+        c.restore();
+      }
+      if (p < 1) requestAnimationFrame(step);
+      else { fx.style.display = 'none'; c.clearRect(0, 0, W, H); }
+    }
+    requestAnimationFrame(step);
+
+    el.style.transition = 'opacity .5s, filter .5s';
+    el.style.filter = 'blur(3px)';
+    el.style.opacity = '0';
+    setTimeout(function () {
+      el.style.filter = ''; el.style.opacity = '';
+      if (openedAt && performance.now() - openedAt < 400) return;
+      openCity(city);
+    }, 330);
+  }
+
+  /* ---------- 详情 ---------- */
+  function openCity(city) {
+    if (!city) return;
+    cur = city;
+    openedAt = performance.now();
+    heroImg.src = city.img;
+    heroImg.alt = city.alt || (city.name + city.bi);
+    dNo.textContent = city.no;
+    dTitle.innerHTML = city.name + ' <b>【' + city.bi + '】</b>';
+    dSub.textContent = city.en;
+    dLead.textContent = city.lead;
+    dSpecs.innerHTML = city.specs.map(function (s) {
+      return '<div><span>' + s[0] + '</span><b>' + s[1] + '</b></div>';
+    }).join('');
+    dBodies.innerHTML = city.paras.map(function (p) { return '<p class="v3-para">' + p + '</p>'; }).join('');
+    var next = DATA.cities[(city.i + 1) % DATA.cities.length];
+    dNext.innerHTML = next.name + '【' + next.bi + '】';
+    dNext.setAttribute('data-next', next.id);
+
+    detail.classList.add('on');
+    detail.querySelector('.v3-detail-inner').scrollTop = 0;
+    requestAnimationFrame(function () { detail.classList.add('in'); });
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDetail() {
+    detail.classList.remove('in');
+    document.body.style.overflow = '';
+    setTimeout(function () { detail.classList.remove('on'); }, 420);
+    cur = null;
+  }
+
+  var closeBtn = document.getElementById('v3Close');
+  if (closeBtn) closeBtn.addEventListener('click', closeDetail);
+  detail.addEventListener('click', function (e) {
+    if (e.target === detail || e.target.classList.contains('v3-detail-inner')) closeDetail();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && detail.classList.contains('on')) closeDetail();
+  });
+  dNext.addEventListener('click', function () {
+    var id = dNext.getAttribute('data-next');
+    var c = byId[id];
+    if (c) openCity(c);
+  });
+
+  /* ---------- 小城详情 ---------- */
+  document.querySelectorAll('.town').forEach(function (el) {
+    var img = el.querySelector('img');
+    var nm = el.querySelector('.town-body b');
+    var ds = el.querySelector('.town-body span');
+    var t = DATA.towns.filter(function (x) { return x[0] === (nm ? nm.textContent.trim() : ''); })[0];
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+    el.addEventListener('click', function () {
+      openCity({
+        id: 'town-' + (t ? t[0] : 'x'), no: 'TOWN', name: t ? t[0] : (nm ? nm.textContent : '小城'),
+        bi: t ? t[1] : (ds ? ds.textContent : ''), en: 'SMALL CITY · 小城',
+        img: img ? img.src : '', alt: img ? img.alt : '',
+        lead: t ? t[2] : (ds ? ds.textContent : ''),
+        paras: t ? [t[2]] : [],
+        specs: [['类型', '小城'], ['归属', 'kalxcv 星球'], ['规模', '常住数千至数万'], ['说明', '七座大城之外的居民点']],
+        i: -1
+      });
+      var next = DATA.cities[0];
+      dNext.innerHTML = next.name + '【' + next.bi + '】';
+      dNext.setAttribute('data-next', next.id);
+    });
+  });
+
+  /* ---------- 滚动浮现 ---------- */
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) {
+      if (en.isIntersecting) {
+        en.target.style.opacity = '1';
+        en.target.style.transform = 'none';
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12 }) : null;
+  document.querySelectorAll('.v3-city').forEach(function (el) {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(34px)';
+    el.style.transition = 'opacity 1s ease, transform 1.1s cubic-bezier(.2,.8,.2,1)';
+    if (io) io.observe(el); else { el.style.opacity = '1'; el.style.transform = 'none'; }
+  });
+
+  /* ---------- 鼠标光晕 ---------- */
+  var cur2 = document.getElementById('v3Cursor');
+  if (cur2 && fine) {
+    var cx = 0, cy = 0, tx = 0, ty = 0, on = false;
+    window.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (!on) { on = true; cur2.classList.add('on'); }
+    }, { passive: true });
+    (function loop() {
+      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+      cur2.style.transform = 'translate(' + cx + 'px,' + cy + 'px)';
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ---------- 左下双星灯塔：下滑时往下走 ---------- */
+  var duo = document.getElementById('duo');
+  if (duo) {
+    var last = 0;
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY || window.pageYOffset || 0;
+      if (Math.abs(y - last) < 2) return;
+      last = y;
+      var k = Math.min(1, y / (window.innerHeight * 1.5));
+      duo.style.transform = 'translateY(' + (k * 90) + 'px)';
+      duo.style.opacity = String(Math.max(0, 0.92 - k * 0.95));
+    }, { passive: true });
+  }
+
+  /* ---------- 重播开场 ---------- */
+  var replay = document.getElementById('v3Replay');
+  if (replay) replay.addEventListener('click', function () {
+    try { sessionStorage.removeItem('kx_intro_323'); } catch (e) {}
+    location.reload();
+  });
+})();
+
+</script>
+<script>
+/* ============================================================
+   kalxcv 3.23 · 开场：黑场 → 水波 → 三星升空 → 星河 → 坠水 → 猫形态
+   ============================================================ */
+(function () {
+  var intro = document.getElementById('intro');
+  if (!intro) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seen = false;
+  try { seen = sessionStorage.getItem('kx_intro_323') === '1'; } catch (e) {}
+  if (seen || reduce) { intro.parentNode.removeChild(intro); document.body.classList.add('intro-ok'); return; }
+
+  var cv = document.getElementById('introCanvas');
+  var ctx = cv.getContext('2d', { alpha: false });
+  var W = 0, H = 0, dpr = 1;
+  var now = performance.now();
+  var state = 'idle', st = now;
+  var ripples = [], bubbles = [], motes = [];
+  var stars = [
+    { key: 'gold', c: [255, 214, 130], r: 1.35, born: 0 },
+    { key: 'blue', c: [126, 200, 255], r: 0.82, born: 120 },
+    { key: 'white', c: [236, 246, 255], r: 0.82, born: 240 }
+  ];
+  var galaxy = [];
+  var catB = document.getElementById('catB');
+  var catW = document.getElementById('catW');
+  var tip = document.getElementById('introTip');
+  var q = document.getElementById('introQ');
+  var choice = document.getElementById('introChoice');
+  var enter = document.getElementById('introEnter');
+  var waterY = 0, gcx = 0, gcy = 0, gR = 0;
+  var slots = [];
+  var sinkAt = 0, splashDone = false, catAt = 0;
+  var raf = 0, alive = true;
+  var lastFrame = now;
+  var idleNext = 0;
+
+  document.body.style.overflow = 'hidden';
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = intro.clientWidth; H = intro.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    waterY = H * 0.78;
+    gcx = W * 0.5; gcy = H * 0.33;
+    gR = Math.min(W * 0.42, H * 0.235);
+    slots = [-2.35, 0.45, 2.55].map(function (a, i) {
+      var rr = gR * 0.6;
+      return { x: gcx + Math.cos(a) * rr, y: gcy + Math.sin(a) * rr * 0.42, i: i };
+    });
+    if (catB) {
+      var cw = Math.max(84, Math.min(190, W * 0.15));
+      var off = Math.min(W * 0.33, W * 0.5 - cw - 12, 300);
+      catB.style.width = cw + 'px';
+      catW.style.width = cw + 'px';
+      var hB = cw * 666 / 760, hW = cw * 736 / 760;
+      catB.style.left = (W * 0.5 - off) + 'px';
+      catB.style.top = (waterY - hB * 0.88) + 'px';
+      catW.style.left = (W * 0.5 + off) + 'px';
+      catW.style.top = (waterY - hW * 0.88) + 'px';
+    }
+  }
+
+  /* ---------- 预生成银河 ---------- */
+  (function buildGalaxy() {
+    for (var i = 0; i < 1500; i++) {
+      var arm = i % 3;
+      var r = Math.pow(Math.random(), 0.62);
+      var ang = arm * 2.094 + r * 3.9 + (Math.random() - 0.5) * 0.5;
+      galaxy.push({
+        x: Math.cos(ang) * r,
+        y: Math.sin(ang) * r * 0.4,
+        s: 0.35 + Math.random() * 1.25,
+        a: 0.18 + Math.random() * 0.72,
+        tw: 0.6 + Math.random() * 2.4
+      });
+    }
+    for (var k = 0; k < 90; k++) motes.push({ a: Math.random() * 6.283, r: Math.random(), v: 0.2 + Math.random() * 0.6, s: 0.5 + Math.random() });
+  })();
+
+  /* ---------- 光点精灵 ---------- */
+  var spriteCache = {};
+  function sprite(rgb) {
+    var key = rgb.join(',');
+    if (spriteCache[key]) return spriteCache[key];
+    var c = document.createElement('canvas'); c.width = c.height = 128;
+    var g = c.getContext('2d');
+    var gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gr.addColorStop(0, 'rgba(255,255,255,1)');
+    gr.addColorStop(0.16, 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',0.95)');
+    gr.addColorStop(0.42, 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',0.30)');
+    gr.addColorStop(1, 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    spriteCache[key] = c; return c;
+  }
+  function glow(x, y, r, rgb, alpha) {
+    var sp = sprite(rgb);
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(sp, x - r, y - r, r * 2, r * 2);
+    ctx.globalAlpha = 1;
+  }
+  function ease(p) { return 1 - Math.pow(1 - p, 3); }
+  function inOut(p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
+  function accel(p) { return p * p * p; }
+
+  /* ---------- 水面 ---------- */
+  function drawWater(t) {
+    var g = ctx.createLinearGradient(0, waterY - 30, 0, H);
+    g.addColorStop(0, 'rgba(6,20,36,0)');
+    g.addColorStop(0.18, 'rgba(5,16,30,.55)');
+    g.addColorStop(1, 'rgba(2,6,14,.96)');
+    ctx.fillStyle = g; ctx.fillRect(0, waterY - 30, W, H - waterY + 30);
+
+    // 水面高光
+    var lg = ctx.createLinearGradient(0, waterY - 1, 0, waterY + 10);
+    lg.addColorStop(0, 'rgba(140,215,255,.16)');
+    lg.addColorStop(1, 'rgba(140,215,255,0)');
+    ctx.fillStyle = lg; ctx.fillRect(0, waterY - 1, W, 12);
+
+    // 波纹线
+    ctx.save();
+    for (var i = 0; i < 26; i++) {
+      var yy = waterY + 8 + i * ((H - waterY - 8) / 26);
+      var k = (i / 26);
+      var amp = 3 + k * 9;
+      var alpha = (0.16 - k * 0.11) * (0.5 + 0.5 * Math.sin(t * 0.0011 + i * 0.7));
+      ctx.beginPath();
+      for (var x = -20; x < W + 20; x += 14) {
+        var y = yy + Math.sin((x * 0.012) + t * 0.00075 + i * 0.55) * amp;
+        if (x === -20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = 'rgba(150,215,255,' + Math.max(0, alpha) + ')';
+      ctx.lineWidth = 1; ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /* ---------- 涟漪 ---------- */
+  function ripple(x, y, maxR, strength) {
+    ripples.push({ x: x, y: y, r: 0, max: maxR || Math.min(W, H) * 0.34, life: 1, sp: (strength || 1) * 0.55 });
+  }
+  function drawRipples(dt) {
+    for (var i = ripples.length - 1; i >= 0; i--) {
+      var r = ripples[i];
+      r.r += (r.max - r.r) * 0.035 + r.sp * dt * 0.06;
+      r.life -= dt * 0.00042;
+      if (r.life <= 0) { ripples.splice(i, 1); continue; }
+      for (var k = 0; k < 2; k++) {
+        var rad = r.r * (1 - k * 0.42);
+        if (rad < 1) continue;
+        ctx.beginPath();
+        ctx.ellipse(r.x, r.y, rad, rad * 0.34, 0, 0, 6.2832);
+        ctx.strokeStyle = 'rgba(150,224,255,' + (0.20 * r.life * (1 - k * 0.6)) + ')';
+        ctx.lineWidth = 1.1 - k * 0.4; ctx.stroke();
+      }
+      // 中心微光
+      glow(r.x, r.y, r.r * 0.5, [120, 200, 255], 0.06 * r.life);
+    }
+  }
+
+  /* ---------- 星 ---------- */
+  function drawStar(x, y, r, rgb, alpha, flame) {
+    glow(x, y, r * 5.2, rgb, 0.20 * alpha);
+    glow(x, y, r * 2.2, rgb, 0.55 * alpha);
+    glow(x, y, r * 0.95, [255, 255, 255], 0.95 * alpha);
+    if (flame) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(now * 0.00018);
+      for (var i = 0; i < 6; i++) {
+        ctx.rotate(1.047);
+        var lg = ctx.createLinearGradient(0, 0, r * 7, 0);
+        lg.addColorStop(0, 'rgba(255,236,190,' + (0.5 * alpha) + ')');
+        lg.addColorStop(1, 'rgba(255,200,110,0)');
+        ctx.strokeStyle = lg; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(r * 1.2, 0); ctx.lineTo(r * 7.4, 0); ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
+  function starState(s, i, t) {
+    var out = { x: 0, y: 0, r: 0, a: 1, trail: true };
+    var gold = i === 0;
+    if (state === 'rise') {
+      var p = Math.min(1, (t - st) / 3200);
+      var e = ease(p);
+      var baseY = H * 1.14 - e * H * 0.70;
+      var baseX = W * 0.5;
+      var ang = t * 0.0019 + i * 2.09;
+      var rad = (gold ? 0 : 74) * (1 - p * 0.15);
+      var px = gold ? 0 : Math.cos(ang) * rad;
+      var pz = gold ? 0 : Math.sin(ang) * rad;
+      var py = gold ? 0 : Math.sin(ang) * rad * 0.4;
+      var sc = 900 / (900 + pz);
+      out.x = baseX + px * sc;
+      out.y = baseY + py * sc;
+      out.r = (gold ? 15 : 9) * s.r * (0.55 + 0.45 * e) * (0.72 + 0.28 * sc);
+      out.a = Math.min(1, p * 3.2);
+      out.flame = gold && p > 0.15;
+    } else if (state === 'into') {
+      var p2 = Math.min(1, (t - st) / 1900);
+      var k = inOut(p2);
+      var sl = slots[i];
+      var from = { x: W * 0.5 + (i === 0 ? 0 : (i === 1 ? -60 : 60)), y: H * 0.44 };
+      if (state === 'into') {
+        out.x = from.x + (sl.x - from.x) * k + Math.sin(p2 * 7 + i) * 52 * (1 - k);
+        out.y = from.y + (sl.y - from.y) * k + Math.cos(p2 * 7 + i) * 30 * (1 - k);
+      }
+      out.r = (gold ? 15 : 9) * s.r * (1 - k * 0.45);
+      out.a = 1 - k * 0.15;
+      out.flame = gold && k < 0.4;
+    } else if (state === 'ask') {
+      var sl2 = slots[i];
+      out.x = sl2.x; out.y = sl2.y;
+      out.r = (gold ? 8.6 : 5.6) * (1 + 0.08 * Math.sin(t * 0.003 + i));
+      out.a = 0.95;
+    } else if (state === 'descend' || state === 'ready') {
+      var p3 = Math.min(1, (t - st) / (gold ? 1400 : 1900));
+      var e3 = accel(p3);
+      var sl3 = slots[i];
+      var tx = W * 0.5 + (i === 0 ? 0 : (i === 1 ? -1 : 1) * Math.min(W * 0.33, 300));
+      var ty = waterY - 4;
+      out.x = sl3.x + (tx - sl3.x) * e3 + Math.sin(p3 * 9 + i) * 18 * (1 - p3);
+      out.y = sl3.y + (ty - sl3.y) * e3;
+      out.r = (gold ? 15 : 9) * s.r * (0.92 - e3 * 0.12);
+      out.a = p3 >= 1 ? (i === 0 ? 1 : 0) : 1;
+      out.flame = gold;
+      // 主星沉水
+      if (i === 0 && sinkAt) {
+        var sp = Math.min(1, (t - sinkAt) / 4200);
+        out.y = ty + sp * H * 0.17;
+        out.r = 15 * s.r * (1 - sp * 0.45);
+        out.a = 1 - sp * 0.88;
+        out.flame = sp < 0.25;
+      }
+      // 小星落水后融进猫的形态
+      if (i > 0 && catAt) {
+        var cp = Math.min(1, (t - catAt) / 900);
+        out.a = (1 - cp) * 0.9;
+      }
+    }
+    return out;
+  }
+
+  /* ---------- 银河 ---------- */
+  function drawGalaxy(t, alpha, scale) {
+    if (alpha <= 0.001) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.translate(gcx, gcy);
+    ctx.scale(scale, scale);
+    // 核心（矩形渐变 + 椭圆压缩，避免硬边）
+    ctx.save();
+    ctx.scale(1, 0.44);
+    var cg = ctx.createRadialGradient(0, 0, 0, 0, 0, gR * 1.15);
+    cg.addColorStop(0, 'rgba(214,240,255,' + (0.30 * alpha) + ')');
+    cg.addColorStop(0.18, 'rgba(140,200,255,' + (0.14 * alpha) + ')');
+    cg.addColorStop(0.45, 'rgba(70,130,195,' + (0.05 * alpha) + ')');
+    cg.addColorStop(0.72, 'rgba(30,70,120,0.012)');
+    cg.addColorStop(1, 'rgba(20,50,90,0)');
+    ctx.fillStyle = cg;
+    ctx.fillRect(-gR * 1.2, -gR * 1.2, gR * 2.4, gR * 2.4);
+    var core = ctx.createRadialGradient(0, 0, 0, 0, 0, gR * 0.26);
+    core.addColorStop(0, 'rgba(255,255,255,' + (0.55 * alpha) + ')');
+    core.addColorStop(0.35, 'rgba(206,236,255,' + (0.22 * alpha) + ')');
+    core.addColorStop(1, 'rgba(150,200,255,0)');
+    ctx.fillStyle = core;
+    ctx.beginPath(); ctx.arc(0, 0, gR * 0.26, 0, 6.2832); ctx.fill();
+    ctx.restore();
+
+    for (var i = 0; i < galaxy.length; i++) {
+      var d = galaxy[i];
+      var tw = 0.6 + 0.4 * Math.sin(t * 0.0016 * d.tw + d.x * 12);
+      ctx.globalAlpha = d.a * alpha * tw * 0.9;
+      ctx.fillStyle = i % 11 === 0 ? '#ffe3b0' : '#cfe9ff';
+      var px = d.x * gR, py = d.y * gR;
+      ctx.fillRect(px, py, d.s, d.s);
+    }
+    ctx.globalAlpha = 1;
+    // 尘
+    for (var m = 0; m < motes.length; m++) {
+      var mo = motes[m];
+      var ang = mo.a + t * 0.00012 * mo.v;
+      var rr = mo.r * gR * 1.05;
+      ctx.globalAlpha = alpha * 0.35;
+      ctx.fillStyle = '#dff1ff';
+      ctx.fillRect(Math.cos(ang) * rr, Math.sin(ang) * rr * 0.42, mo.s, mo.s);
+    }
+    ctx.globalAlpha = 1;
+    ctx.restore();
+  }
+
+  /* ---------- 主循环 ---------- */
+  function frame(ts) {
+    if (!alive) return;
+    var dt = Math.min(64, ts - lastFrame); lastFrame = ts;
+    now = ts;
+
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+
+    var galaxyAlpha = 0, galaxyScale = 0.2;
+    if (state === 'into') {
+      var p = Math.min(1, (ts - st) / 1900);
+      galaxyAlpha = ease(p); galaxyScale = 0.25 + ease(p) * 0.75;
+    } else if (state !== 'idle' && state !== 'rise') {
+      galaxyAlpha = 1; galaxyScale = 1;
+    }
+    if (state === 'idle') {
+      // 黑场：只有极淡的水与中心呼吸
+      ctx.globalAlpha = 0.5;
+      drawWater(ts);
+      ctx.globalAlpha = 1;
+      var br = (Math.sin(ts * 0.0011) * 0.5 + 0.5);
+      glow(W * 0.5, H * 0.5, 60 + br * 26, [90, 170, 255], 0.10 + br * 0.06);
+      if (!idleNext) idleNext = ts + 900;
+      if (ts > idleNext) { ripple(W * 0.5, H * 0.5, Math.min(W, H) * 0.20, 0.6); idleNext = ts + 3000; }
+      drawRipples(dt);
+    } else {
+      drawWater(ts);
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      drawGalaxy(ts, galaxyAlpha, galaxyScale);
+      ctx.restore();
+      if (state === 'descend' || state === 'ready' || state === 'ask') drawRipples(dt);
+
+      // 星尾
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (var i = 2; i >= 0; i--) {
+        var s = stars[i];
+        var p2 = starState(s, i, ts);
+        if (s.trail) {
+          for (var k = 0; k < s.trail.length; k++) {
+            var tp = s.trail[k];
+            var age = (k + 1) / s.trail.length;
+            glow(tp.x, tp.y, p2.r * 1.5 * age, s.c, 0.16 * age * p2.a);
+          }
+        }
+        if (p2.a > 0.01) drawStar(p2.x, p2.y, Math.max(1, p2.r), s.c, p2.a, p2.flame && state !== 'ask');
+        s._x = p2.x; s._y = p2.y;
+      }
+      ctx.restore();
+
+      if (sinkAt) {
+        var gp = Math.min(1, (ts - sinkAt) / 3000);
+        ctx.save();
+        ctx.filter = 'blur(9px)';
+        var gg = ctx.createLinearGradient(W * 0.5, waterY - 6, W * 0.5, waterY + 150);
+        gg.addColorStop(0, 'rgba(255,214,150,' + (0.40 * (1 - gp)) + ')');
+        gg.addColorStop(0.45, 'rgba(255,196,120,' + (0.20 * (1 - gp)) + ')');
+        gg.addColorStop(1, 'rgba(255,170,90,0)');
+        ctx.fillStyle = gg;
+        ctx.fillRect(W * 0.5 - 26, waterY - 6, 52, 156);
+        ctx.restore();
+      }
+
+      if (sinkAt) {
+        var sp2 = Math.min(1, (ts - sinkAt) / 4200);
+        glow(W * 0.5, waterY + 4, 46 - sp2 * 18, [255, 198, 120], 0.30 * (1 - sp2 * 0.72));
+      }
+
+      // 气泡
+      for (var b = bubbles.length - 1; b >= 0; b--) {
+        var bb = bubbles[b];
+        bb.y -= bb.v * dt * 0.045; bb.x += Math.sin(ts * 0.002 + bb.p) * 0.25;
+        bb.life -= dt * 0.00055;
+        if (bb.life <= 0) { bubbles.splice(b, 1); continue; }
+        ctx.beginPath();
+        ctx.arc(bb.x, bb.y, bb.r, 0, 6.2832);
+        ctx.strokeStyle = 'rgba(180,230,255,' + (0.5 * bb.life) + ')';
+        ctx.lineWidth = 0.9; ctx.stroke();
+      }
+    }
+
+    // 记录轨迹
+    if (state === 'rise' || state === 'into' || state === 'descend') {
+      for (var j = 0; j < 3; j++) {
+        var sj = stars[j];
+        if (!sj.trail) sj.trail = [];
+        if (ts % 2 < 1.2 && sj._x) {
+          sj.trail.push({ x: sj._x, y: sj._y });
+          if (sj.trail.length > 18) sj.trail.shift();
+        }
+      }
+    }
+
+    // 状态推进
+    if (state === 'rise' && ts - st > 3300) { state = 'into'; st = ts; stars.forEach(function (s) { s.trail = []; }); }
+    else if (state === 'into' && ts - st > 1950) {
+      state = 'ask'; st = ts;
+      q.classList.add('on'); choice.classList.add('on');
+    } else if (state === 'descend') {
+      if (!sinkAt && ts - st > 1420) {
+        sinkAt = ts;
+        ripple(W * 0.5, waterY, Math.min(W, H) * 0.26, 1.2);
+        for (var s2 = 0; s2 < 14; s2++) bubbles.push({ x: W * 0.5 + (Math.random() - 0.5) * 26, y: waterY + 10 + Math.random() * 40, r: 1 + Math.random() * 2.4, v: 0.6 + Math.random(), p: Math.random() * 6, life: 1 });
+      }
+      if (!catAt && ts - st > 1900) {
+        catAt = ts;
+        splashDone = true;
+        ripple(W * 0.5 - Math.min(W * 0.33, 300), waterY, Math.min(W, H) * 0.16, 1);
+        ripple(W * 0.5 + Math.min(W * 0.33, 300), waterY, Math.min(W, H) * 0.16, 1);
+      }
+      var cp2 = catAt ? Math.min(1, (ts - catAt) / 700) : 0;
+      if (catB) {
+        catB.classList.toggle('on', cp2 > 0.15);
+        catW.classList.toggle('on', cp2 > 0.15);
+        catB.style.opacity = cp2; catW.style.opacity = cp2;
+      }
+      if (ts - st > 3000 && state !== 'ready') {
+        state = 'ready';
+        enter.classList.add('on');
+        if (catB) { catB.classList.add('breathe'); catW.classList.add('breathe'); }
+      }
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  /* ---------- 交互 ---------- */
+  function startFrom(x, y) {
+    if (state !== 'idle') return;
+    ripple(x, y, Math.min(W, H) * 0.42, 1.6);
+    tip.classList.remove('pulse');
+    tip.style.opacity = '0';
+    tip.style.transform = 'translateY(-10px)';
+    setTimeout(function () { tip.style.display = 'none'; }, 700);
+    setTimeout(function () { state = 'rise'; st = performance.now(); stars.forEach(function (s) { s.trail = []; }); }, 340);
+  }
+
+  intro.addEventListener('pointerdown', function (e) {
+    if (state === 'idle') { startFrom(e.clientX, e.clientY); }
+    else if (state === 'ready') dismiss();
+  }, { passive: true });
+
+  window.addEventListener('keydown', function (e) {
+    if (state === 'idle' && (e.key === 'Enter' || e.key === ' ')) startFrom(W / 2, H / 2);
+    else if (state === 'ready' && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown')) dismiss();
+  });
+
+  function dismiss() {
+    if (dismissed) return; dismissed = true;
+    try { sessionStorage.setItem('kx_intro_323', '1'); } catch (e) {}
+    intro.classList.add('gone');
+    document.body.style.overflow = '';
+    document.body.classList.add('intro-ok');
+    var duo = document.getElementById('duo');
+    if (duo) setTimeout(function () { duo.classList.add('on'); }, 900);
+    setTimeout(function () {
+      alive = false; cancelAnimationFrame(raf);
+      if (intro.parentNode) intro.parentNode.removeChild(intro);
+      window.dispatchEvent(new Event('resize'));
+    }, 1200);
+  }
+  var dismissed = false;
+
+  // 下滑或滚轮 → 进入
+  window.addEventListener('wheel', function (e) { if (state === 'ready' && e.deltaY > 2) dismiss(); }, { passive: true });
+  window.addEventListener('touchmove', function (e) {
+    if (state === 'ready') { var t = e.touches[0]; if (t) { if (!touchY) touchY = t.clientY; else if (touchY - t.clientY > 12) dismiss(); } }
+  }, { passive: true });
+  var touchY = 0;
+
+  var btnWrite = document.getElementById('introWrite');
+  var btnSkip = document.getElementById('introSkip');
+  if (btnWrite) btnWrite.addEventListener('click', function (e) {
+    e.stopPropagation(); e.preventDefault();
+    try { sessionStorage.setItem('kx_intro_write', '1'); } catch (er) {}
+    choice.classList.remove('on'); q.classList.remove('on');
+    dismiss();
+    var name = document.getElementById('mxName');
+    setTimeout(function () {
+      location.hash = '#memory';
+      setTimeout(function () { if (name) { name.focus({ preventScroll: true }); } }, 600);
+    }, 260);
+  });
+  if (btnSkip) btnSkip.addEventListener('click', function (e) {
+    e.stopPropagation(); e.preventDefault();
+    choice.classList.remove('on'); q.classList.remove('on');
+    enter.classList.remove('on');
+    state = 'descend'; st = performance.now(); sinkAt = 0; catAt = 0;
+    stars.forEach(function (s) { s.trail = []; });
+  });
+
+  window.addEventListener('resize', function () { if (alive) resize(); });
+  resize();
+  raf = requestAnimationFrame(frame);
+})();
+
 </script>
 </body>
 </html>
