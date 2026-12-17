@@ -80,6 +80,13 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
 .detail .card{max-width:860px;width:100%;max-height:86vh;overflow:auto;border-radius:4px;padding:clamp(22px,4vw,52px);
   background:linear-gradient(160deg,rgba(10,20,34,.86),rgba(5,11,20,.9));
   box-shadow:inset 0 0 0 1px rgba(127,224,255,.16),0 40px 120px -40px rgba(0,0,0,.9)}
+.detail .dhero{position:relative;margin:-4px 0 26px;border-radius:3px;overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 0 1px rgba(150,200,255,.18) inset}
+.detail .dhero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.detail .dhero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,8,14,.92),rgba(4,8,14,0) 46%),
+  radial-gradient(120% 90% at 50% 0%,rgba(120,190,255,.10),transparent 60%);pointer-events:none}
+.detail .dscan{position:absolute;inset:0;pointer-events:none;opacity:.28;
+  background:repeating-linear-gradient(to bottom,rgba(190,225,255,.10) 0 1px,transparent 1px 3px)}
 .detail .kicker{font-size:10px;letter-spacing:.4em;color:var(--faint);margin-bottom:16px}
 .detail h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.4vw,44px);margin:0 0 20px;letter-spacing:.08em}
 .detail p{font-size:14px;line-height:2.05;color:var(--dim);margin:0 0 14px}
@@ -120,6 +127,16 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
   color:rgba(214,236,255,.92);margin:0 0 12px;font-weight:400}
 .copy.hero p{font-size:11px;letter-spacing:.28em;color:rgba(150,188,220,.55);margin:0}
 
+/* 城市悬停提示 */
+.ctip{position:fixed;left:0;top:0;z-index:40;pointer-events:none;opacity:0;transform:translate(14px,-50%) scale(.96);
+  transition:opacity .22s ease, transform .28s cubic-bezier(.2,.7,.3,1);padding:12px 18px 13px;border-radius:2px;
+  background:linear-gradient(180deg,rgba(10,22,36,.9),rgba(6,14,24,.94));backdrop-filter:blur(10px);
+  box-shadow:0 0 0 1px rgba(140,200,255,.3) inset,0 14px 40px rgba(0,0,0,.5)}
+.ctip.on{opacity:1;transform:translate(14px,-50%) scale(1)}
+.ctip b{display:block;font-family:var(--serif);font-weight:400;font-size:17px;letter-spacing:.16em;color:#eaf6ff;text-shadow:0 0 16px rgba(120,190,255,.75)}
+.ctip i{display:block;font-style:normal;font-size:9px;letter-spacing:.34em;color:rgba(150,195,235,.62);margin-top:5px}
+.ctip em{display:block;font-style:normal;font-size:10px;letter-spacing:.22em;color:rgba(255,217,160,.72);margin-top:9px}
+
 </style>
 </head>
 <body class="lock">
@@ -136,12 +153,14 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
   <b class="on"></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b>
 </div>
 
-<div class="copy center hero" id="c0"><h2>一颗双星系统里的行星</h2><p>七座大城 · 两只妖精 · 一枚绕行整颗星球的轨道环</p></div><div class="copy left" id="c1"><div class="index">01 / PLANET FILE</div><h2>星球档案</h2><p>kalxcv 坐落在双星系统里，外围有一道环绕整个星球的轨道。白天抬头能看见它像一根极细的银线横过天空；到了夜里，整道轨道会额外明亮起来，变成一条横贯天顶的河。轨道上还停着城市——太空之城【环星】就在那里。</p><p>天空里另外还有两颗邻星：一颗蓝、一颗白。蓝的那颗是主星，它们本身不会发光，我们看见的光都是被恒星照到之后反射回来的。</p></div><div class="copy right" id="c2"><div class="index">02 / MEMORY RIVER</div><h2>记忆星河</h2><p>每一个来过的人，都可以在这里留下一颗星。</p><p>星会先落在公共通道上，再由定时的存档把整条星河搬进仓库，所以它不会在十二小时后消失。</p><p style="pointer-events:auto"><button class="btn" id="leaveBtn">留一颗星</button><span style="margin-left:16px;font-size:11px;letter-spacing:.2em;color:rgba(150,188,220,.6)">已存档 <b id="mxCount" style="color:#ffd9a0;font-weight:400">—</b> 颗</span></p></div><div class="copy left" id="c3"><div class="index">03 / STORY</div><h2>故事</h2><p>这颗星球是被一句话写出来的：如果一颗行星有两颗不会发光的邻星，住在上面的人会怎么过夜？</p><p>后来的事情都是围绕这句话长出来的——先有了环轨，再有了七座城，最后才有了两只刚刚被看见的妖精。</p></div><div class="copy right" id="c4"><div class="index">04 / SKY</div><h2>天际</h2><p>星环不是装饰，是交通。所有去往外星的船都要先爬到环上，再顺着环的切线方向出发。</p><p>环上每隔一段就有灯，深夜里从地面往上看，像一串不会断的念珠。</p></div><div class="copy left" id="c5"><div class="index">05 / SEVEN CITIES</div><h2>七大城区</h2><p>七座大城，一座一座立在星球的赤道带上。</p><p>点任意一座碑，可以读完它的来历。</p></div><div class="copy right" id="c6"><div class="index">06 / FAIRIES</div><h2>妖精档案</h2><p>整颗星球只确认过两只妖精。蓝的那只叫蓝璀璨，白的那只叫白星河。</p><p>她们不住在城里，住在林星最老的一棵树上。</p></div><div class="copy left" id="c7"><div class="index">07 / CREATURES</div><h2>动物档案</h2><p>二百一十种动物被记录在案，其中一百零四种只有剪影——它们还没被看清楚过。</p><p>这里的每一粒光，都是一个还没被写完整的名字。</p></div><div class="copy right" id="c8"><div class="index">08 / CREATOR</div><h2>创作者</h2><p>这颗星球由一个叫璀璨喵的人维护。</p><p>她会写代码，也会写这些城市的来历；猫耳是她给自己留的记号。</p></div><div class="copy left" id="c9"><div class="index">09 / PRODUCTS</div><h2>产品推荐</h2><p>星球之外，她还做了一些别的东西。</p><p style="pointer-events:auto"><a class="btn ghost" style="margin:6px 10px 0 0" href="game.html">猫耳娘塔防·梦魇防线</a><a class="btn ghost" style="margin:6px 10px 0 0" href="#">PCL 启动器 2.12.7.3</a><a class="btn ghost" style="margin:6px 10px 0 0" href="#memory">记忆星河 · 永久存档</a></p></div>
+<div class="copy center hero" id="c0"><h2>一颗双星系统里的行星</h2><p>七座大城 · 两只妖精 · 一枚绕行整颗星球的轨道环</p></div><div class="copy left" id="c1"><div class="index">01 / PLANET FILE</div><h2>星球档案</h2><p>kalxcv 坐落在双星系统里，外围有一道环绕整个星球的轨道。白天抬头能看见它像一根极细的银线横过天空；到了夜里，整道轨道会额外明亮起来，变成一条横贯天顶的河。轨道上还停着城市——太空之城【环星】就在那里。</p><p>天空里另外还有两颗邻星：一颗蓝、一颗白。蓝的那颗是主星，它们本身不会发光，我们看见的光都是被恒星照到之后反射回来的。</p></div><div class="copy right" id="c2"><div class="index">02 / MEMORY RIVER</div><h2>记忆星河</h2><p>每一个来过的人，都可以在这里留下一颗星。</p><p>星会先落在公共通道上，再由定时的存档把整条星河搬进仓库，所以它不会在十二小时后消失。</p><p style="pointer-events:auto"><button class="btn" id="leaveBtn">留一颗星</button><span style="margin-left:16px;font-size:11px;letter-spacing:.2em;color:rgba(150,188,220,.6)">已存档 <b id="mxCount" style="color:#ffd9a0;font-weight:400">—</b> 颗</span></p></div><div class="copy left" id="c3"><div class="index">03 / STORY</div><h2>故事</h2><p>这颗星球是被一句话写出来的：如果一颗行星有两颗不会发光的邻星，住在上面的人会怎么过夜？</p><p>后来的事情都是围绕这句话长出来的——先有了环轨，再有了七座城，最后才有了两只刚刚被看见的妖精。</p></div><div class="copy right" id="c4"><div class="index">04 / SKY</div><h2>天际</h2><p>星环不是装饰，是交通。所有去往外星的船都要先爬到环上，再顺着环的切线方向出发。</p><p>环上每隔一段就有灯，深夜里从地面往上看，像一串不会断的念珠。</p></div><div class="copy center" id="c5"><div class="index">05 / SEVEN CITIES</div><h2>七大城区</h2><p>七座大城，一座一座立在星球的赤道带上。</p><p>点任意一座碑，可以读完它的来历。</p></div><div class="copy right" id="c6"><div class="index">06 / FAIRIES</div><h2>妖精档案</h2><p>整颗星球只确认过两只妖精。蓝的那只叫蓝璀璨，白的那只叫白星河。</p><p>她们不住在城里，住在林星最老的一棵树上。</p></div><div class="copy left" id="c7"><div class="index">07 / CREATURES</div><h2>动物档案</h2><p>二百一十种动物被记录在案，其中一百零四种只有剪影——它们还没被看清楚过。</p><p>这里的每一粒光，都是一个还没被写完整的名字。</p></div><div class="copy right" id="c8"><div class="index">08 / CREATOR</div><h2>创作者</h2><p>这颗星球由一个叫璀璨喵的人维护。</p><p>她会写代码，也会写这些城市的来历；猫耳是她给自己留的记号。</p></div><div class="copy left" id="c9"><div class="index">09 / PRODUCTS</div><h2>产品推荐</h2><p>星球之外，她还做了一些别的东西。</p><p style="pointer-events:auto"><a class="btn ghost" style="margin:6px 10px 0 0" href="game.html">猫耳娘塔防·梦魇防线</a><a class="btn ghost" style="margin:6px 10px 0 0" href="#">PCL 启动器 2.12.7.3</a><a class="btn ghost" style="margin:6px 10px 0 0" href="#memory">记忆星河 · 永久存档</a></p></div>
 
 <div class="hint" id="hint">下滑进入<i></i></div>
+<div class="ctip" id="ctip"></div>
 
 <div class="detail" id="detail">
   <div class="card">
+    <div class="dhero"><img id="dImg" alt="" /><span class="dscan"></span></div>
     <div class="kicker" id="dKicker"></div>
     <h3 id="dTitle"></h3>
     <p class="lead" id="dLead" style="font-family:var(--serif);font-size:17px;color:rgba(226,240,255,.88);line-height:1.9"></p>
@@ -168,7 +187,7 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
 <div class="spacer" id="spacer"></div>
 
 <script>
-window.__CITIES__ = [{"i": 0, "n": "蓝璨", "en": "CORE", "region": "核心区", "kind": "能源中枢", "lead": "整颗星球的电力从这里出发，七座城的灯都靠它点亮。", "body": "城心悬着一颗永不熄灭的蓝晶，夜里从环星轨道看下去，是星球表面最亮的一点。城市本身像一圈环抱住蓝晶的钢架，六十四层，越靠近内环越旧。住在这里的人多半是电网的维护工，作息跟着负载走，白天睡觉、深夜上班。蓝晶每三十七年会有一次「呼吸」，那一夜全城停电七分钟，所有人都走到街上抬头看。"}, {"i": 1, "n": "暗河", "en": "UNDER", "region": "裂谷带", "kind": "地热聚落", "lead": "建在裂谷底的城，白天也见不到日光。", "body": "整座城沿着一条地下暗河生长，房子凿在两岸岩壁上，越往下越暖。照明靠萤石灯，街上说话都压得很低，因为声音在峡谷里会来回撞很久。这里的地热供给了整颗星球三成的电。暗河人不太用钟，他们按水温判断时辰——水最凉的时候是凌晨。"}, {"i": 2, "n": "白河", "en": "SKY", "region": "高空层", "kind": "浮空城", "lead": "浮在两千米高空的白色城邦，靠一条看不见的气流托着。", "body": "城墙是半透的，云从廊柱之间穿过去，走一趟城里像走过一场雨。白河人靠气流导航，城会缓慢地在固定航线上漂移，一年绕星球一圈。这里聚集了星球上最好的气象学家和几位专门研究星环的天文观测员。夜里抬头，星环就在头顶横过去，像一条不会落下的河。"}, {"i": 3, "n": "洋流", "en": "SEA", "region": "外海", "kind": "漂流城", "lead": "整座城跟着洋流慢慢漂，房子像船一样拴在一起。", "body": "洋流没有固定的位置，它一年会绕行星球大半圈，靠港的时间表常常不准。城里的房子都用缆绳串成一片，涨潮时整条街会轻轻起伏。这里的人用潮汐记时间，孩子学会看水位比学会看钟早。洋流也是七座城里唯一不设城墙的，谁都能漂进来。"}, {"i": 4, "n": "环星", "en": "ORBIT", "region": "近地轨道", "kind": "港口城", "lead": "停在行星轨道上的港口城，货运和客运都从这里进出。", "body": "环星是唯一不在星球表面的大城，一块长约十一公里的环形结构，慢慢自转以制造重力。舷窗外永远是那道横贯天空的星环，很多人第一次来会站在观测廊里发很久的呆。所有去往外星的船都从这里的三个泊位出发，候船大厅的灯二十四小时不灭。"}, {"i": 5, "n": "蓝河", "en": "MIX", "region": "中部平原", "kind": "三种居民共居", "lead": "人类、动物、妖精混住的地方，也是唯一承认三种居民平等的城。", "body": "街角既有面包房，也有给妖精留的小门——只有手掌高，门上挂着铃。蓝河的议会由三方各出五名代表组成，吵架是日常，但一百多年没打过仗。这里的图书馆收藏了整颗星球最全的动物档案，二百一十种，每一种都有一页手写的记录。"}, {"i": 6, "n": "林星", "en": "FOREST", "region": "巨木林", "kind": "树冠城", "lead": "树比楼高的城，房子都长在树干上。", "body": "林星没有真正的地面街道，人在离地四十米的栈道上走，脚下是终年不散的雾。两只妖精住在这里最老的一棵树上，白天几乎见不到她们，只有夜里能看见树冠深处透出一点蓝光和一点白光。这里的树会记得人，砍过的枝桠第二年会长成别的形状。"}];
+window.__CITIES__ = [{"i": 0, "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DuhdbqGXaopj8QxcIxEc1jUbnbg", "n": "蓝璨", "en": "CORE", "region": "核心区", "kind": "能源中枢", "lead": "整颗星球的电力从这里出发，七座城的灯都靠它点亮。", "body": "城心悬着一颗永不熄灭的蓝晶，夜里从环星轨道看下去，是星球表面最亮的一点。城市本身像一圈环抱住蓝晶的钢架，六十四层，越靠近内环越旧。住在这里的人多半是电网的维护工，作息跟着负载走，白天睡觉、深夜上班。蓝晶每三十七年会有一次「呼吸」，那一夜全城停电七分钟，所有人都走到街上抬头看。"}, {"i": 1, "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PPM3brI3Wo116jxd65OcreCPn5e", "n": "暗河", "en": "UNDER", "region": "裂谷带", "kind": "地热聚落", "lead": "建在裂谷底的城，白天也见不到日光。", "body": "整座城沿着一条地下暗河生长，房子凿在两岸岩壁上，越往下越暖。照明靠萤石灯，街上说话都压得很低，因为声音在峡谷里会来回撞很久。这里的地热供给了整颗星球三成的电。暗河人不太用钟，他们按水温判断时辰——水最凉的时候是凌晨。"}, {"i": 2, "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UpzubAyJDo3ihcxkr3jcBETrnGh", "n": "白河", "en": "SKY", "region": "高空层", "kind": "浮空城", "lead": "浮在两千米高空的白色城邦，靠一条看不见的气流托着。", "body": "城墙是半透的，云从廊柱之间穿过去，走一趟城里像走过一场雨。白河人靠气流导航，城会缓慢地在固定航线上漂移，一年绕星球一圈。这里聚集了星球上最好的气象学家和几位专门研究星环的天文观测员。夜里抬头，星环就在头顶横过去，像一条不会落下的河。"}, {"i": 3, "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V1uqby0jvoCYoaxHn0Zcvy67nId", "n": "洋流", "en": "SEA", "region": "外海", "kind": "漂流城", "lead": "整座城跟着洋流慢慢漂，房子像船一样拴在一起。", "body": "洋流没有固定的位置，它一年会绕行星球大半圈，靠港的时间表常常不准。城里的房子都用缆绳串成一片，涨潮时整条街会轻轻起伏。这里的人用潮汐记时间，孩子学会看水位比学会看钟早。洋流也是七座城里唯一不设城墙的，谁都能漂进来。"}, {"i": 4, "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O4ehbOXGtowcTJxMbHhck8XFnAD", "n": "环星", "en": "ORBIT", "region": "近地轨道", "kind": "港口城", "lead": "停在行星轨道上的港口城，货运和客运都从这里进出。", "body": "环星是唯一不在星球表面的大城，一块长约十一公里的环形结构，慢慢自转以制造重力。舷窗外永远是那道横贯天空的星环，很多人第一次来会站在观测廊里发很久的呆。所有去往外星的船都从这里的三个泊位出发，候船大厅的灯二十四小时不灭。"}, {"i": 5, "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IvhRb2r5PouAIlxg3mkc3TEXnqe", "n": "蓝河", "en": "MIX", "region": "中部平原", "kind": "三种居民共居", "lead": "人类、动物、妖精混住的地方，也是唯一承认三种居民平等的城。", "body": "街角既有面包房，也有给妖精留的小门——只有手掌高，门上挂着铃。蓝河的议会由三方各出五名代表组成，吵架是日常，但一百多年没打过仗。这里的图书馆收藏了整颗星球最全的动物档案，二百一十种，每一种都有一页手写的记录。"}, {"i": 6, "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DK9HbSJRqoGB8KxNJr2co2CxnCl", "n": "林星", "en": "FOREST", "region": "巨木林", "kind": "树冠城", "lead": "树比楼高的城，房子都长在树干上。", "body": "林星没有真正的地面街道，人在离地四十米的栈道上走，脚下是终年不散的雾。两只妖精住在这里最老的一棵树上，白天几乎见不到她们，只有夜里能看见树冠深处透出一点蓝光和一点白光。这里的树会记得人，砍过的枝桠第二年会长成别的形状。"}];
 window.__PRODUCTS__ = [{"tag": "GAME / 2026", "title": "猫耳娘塔防·梦魇防线", "desc": "五十关塔防，猫耳娘守夜。手机与电脑同档，支持触屏与键鼠。", "cta": "进入游戏 →", "href": "game.html"}, {"tag": "TOOL / LAUNCHER", "title": "PCL 启动器 2.12.7.3", "desc": "整合包管理与版本切换，一键装好，Windows 双平台可用。", "cta": "下载 zip →", "href": "#"}, {"tag": "ARCHIVE / MEMORY", "title": "记忆星河 · 永久存档", "desc": "访客留下的每一颗星，都写进 GitHub 的 stars.json，不会过期。", "cta": "去留一颗 →", "href": "#memory"}];
 </script>
 <script type="module">
@@ -402,67 +421,97 @@ const RIVER = { base: new THREE.Vector3(-19, 1.5, -8) };
   // 港口站：环 + 主体 + 光
   const station = new THREE.Group();
   const bodyM = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1.5, 20, 1, true),
-    new THREE.MeshStandardMaterial({ color: 0x9fb6cc, metalness: 0.95, roughness: 0.28, emissive: 0x2a6fb8, emissiveIntensity: 0.35, side: THREE.DoubleSide }));
+    new THREE.MeshStandardMaterial({ color: 0x9fb6cc, metalness: 0.95, roughness: 0.28, emissive: 0x14334d, emissiveIntensity: 0.22, side: THREE.DoubleSide }));
   bodyM.rotation.z = Math.PI / 2;
   const haloM = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.07, 10, 80),
-    new THREE.MeshStandardMaterial({ color: 0xbfd6ea, metalness: 1, roughness: 0.2, emissive: 0x4f9fe0, emissiveIntensity: 0.6 }));
+    new THREE.MeshStandardMaterial({ color: 0xbfd6ea, metalness: 1, roughness: 0.2, emissive: 0x2b6f9e, emissiveIntensity: 0.45 }));
   haloM.rotation.y = 0.5;
   const glowM = new THREE.Sprite(new THREE.SpriteMaterial({ map: TEX.glow, color: 0x8fd0ff, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending }));
   glowM.scale.setScalar(5.5);
   station.add(bodyM, haloM, glowM);
-  station.position.set(0, 0, 0);
+  station.position.set(-4.2, -0.8, 0);
+  station.scale.setScalar(0.9);
   g.add(station);
   groups.station = station; groups.stationHalo = haloM;
 }
 
-/* 3) 七大城区：七座碑 */
+/* 3) 七大城区：七座悬浮光影画框 */
 const CITIES = window.__CITIES__ || [];
+const loader = new THREE.TextureLoader();
+loader.setCrossOrigin('anonymous');
 {
-  const g = new THREE.Group(); g.position.set(0, -1.5, -28); scene.add(g); groups.cities = g;
-  const R = 9.4;
-  groups.shards = [];
+  const g = new THREE.Group(); scene.add(g); groups.cities = g;
+  const C = new THREE.Vector3(0, 0.55, -34), R = 16, STEP = 0.138;
+  groups.shards = []; groups.frames = [];
+  const PW = 4.5, PH = PW * 9 / 16;
+
   CITIES.forEach((c, i) => {
-    const a = (i / CITIES.length) * Math.PI * 2 - Math.PI / 2;
-    const h = 3.2 + (i % 3) * 1.1;
-    const geo = new THREE.BoxGeometry(1.15, h, 1.15, 1, 1, 1);
-    const mat = new THREE.MeshStandardMaterial({
-      color: 0x0d1c30, emissive: new THREE.Color(i === 3 ? 0x2a6fb8 : 0x2b5f9a), emissiveIntensity: 0.55,
-      metalness: 0.9, roughness: 0.22, transparent: true, opacity: 0.95
-    });
-    const m = new THREE.Mesh(geo, mat);
-    m.position.set(Math.cos(a) * R, h / 2 - 1.2, Math.sin(a) * R);
-    m.lookAt(new THREE.Vector3(0, h / 2 - 1.2, 0));
-    m.userData.city = c; m.userData.i = i; m.userData.h = h;
-    g.add(m); groups.shards.push(m);
+    const holder = new THREE.Group();
+    g.add(holder);
 
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo),
-      new THREE.LineBasicMaterial({ color: 0x9fdcff, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending }));
-    edges.position.copy(m.position); edges.rotation.copy(m.rotation);
-    edges.userData.follow = m; g.add(edges);
+    // 图面
+    let tex = null;
+    tex = loader.load(c.img || '', (t) => { t.needsUpdate = true; img.userData.loaded = true; });
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    const imgMat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.0, depthWrite: false });
+    const img = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), imgMat);
+    img.userData.city = c; img.userData.i = i; img.userData.tex = tex;
+    holder.add(img); groups.shards.push(img);
 
-    const beam = new THREE.Sprite(new THREE.SpriteMaterial({ map: TEX.glow, color: 0x86c8ff, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending }));
-    beam.scale.set(1.1, h * 1.1, 1); beam.position.copy(m.position); beam.position.y = h * 0.5 - 0.4;
-    g.add(beam); m.userData.beam = beam;
+    // 背光板（有厚度）
+    const backMat = new THREE.MeshBasicMaterial({ color: 0x0a1a2c, transparent: true, opacity: 0.0, side: THREE.DoubleSide });
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(PW * 1.02, PH * 1.02), backMat);
+    back.position.z = -0.06; holder.add(back);
 
-    // 碑底光斑
-    const pool = new THREE.Sprite(new THREE.SpriteMaterial({ map: TEX.glow, color: 0x4f9fe0, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending }));
-    pool.scale.set(1.6, 1.6, 1); pool.position.copy(m.position); pool.position.y = -1.1;
-    g.add(pool);
+    // 玻璃反光斜带
+    const sheenMat = new THREE.MeshBasicMaterial({ color: 0xcfe8ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+    const sheen = new THREE.Mesh(new THREE.PlaneGeometry(PW * 1.02, PH * 0.42), sheenMat);
+    sheen.position.set(0, PH * 0.28, 0.01); sheen.rotation.z = -0.16; holder.add(sheen);
 
-    // 名字（3D 精灵文字）
-    const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeLabel(c.n), transparent: true, depthWrite: false, opacity: 0.85 }));
-    label.scale.set(3.6, 0.9, 1);
-    label.position.copy(m.position); label.position.y = h - 0.6;
-    g.add(label); m.userData.label = label;
+    // 描边（四根细线）
+    const frameMat = new THREE.LineBasicMaterial({ color: 0x9fd8ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending });
+    const fg = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(-PW/2, -PH/2, 0), new THREE.Vector3(PW/2, -PH/2, 0),
+      new THREE.Vector3(PW/2, -PH/2, 0), new THREE.Vector3(PW/2, PH/2, 0),
+      new THREE.Vector3(PW/2, PH/2, 0), new THREE.Vector3(-PW/2, PH/2, 0),
+      new THREE.Vector3(-PW/2, PH/2, 0), new THREE.Vector3(-PW/2, -PH/2, 0)
+    ]);
+    holder.add(new THREE.LineSegments(fg, frameMat));
+
+    // 背后光晕
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: TEX.glow, color: 0x5aa8ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+    halo.scale.set(PW * 1.7, PW * 1.15, 1); halo.position.z = -0.4; holder.add(halo);
+
+    // 名字
+    const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeLabel(c.n), transparent: true, depthWrite: false, opacity: 0 }));
+    label.scale.set(2.8, 0.7, 1); label.position.set(0, PH / 2 + 0.5, 0.05);
+    holder.add(label);
+
+    holder.userData = { faceY: 0, img, back, sheen, frame: frameMat, halo, label, base: holder.position.clone(), hv: 0, city: c, i, ph: Math.random() * 6.28 };
+    groups.frames.push(holder);
   });
-  // 中心核心
-  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.9, 1),
-    new THREE.MeshBasicMaterial({ color: 0xffd9a0, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending }));
-  core.position.y = 0.4; g.add(core); groups.cityCore = core;
-  const coreGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: TEX.gold, transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending }));
-  coreGlow.scale.setScalar(7); coreGlow.position.y = 0.4; g.add(coreGlow);
-}
 
+  groups.layoutCities = (port) => {
+    g.position.y = port ? 1.05 : 0;
+    groups.frames.forEach((h, i) => {
+      if (port) {
+        h.position.set(i % 2 ? 0.92 : -0.92, 4.7 - i * 0.95, -18 - (i % 3) * 0.5);
+        h.rotation.set(0, i % 2 ? -0.26 : 0.26, 0);
+        h.userData.s0 = 0.36;
+      } else {
+        const a = (i - 3) * 0.132, R = 22;
+        h.position.set(Math.sin(a) * R, 1.15 + (i % 2 ? 0.62 : -0.28), -46 + Math.cos(a) * R);
+        h.lookAt(0, 1.2, 0);
+        h.userData.s0 = 1;
+      }
+      h.userData.base.copy(h.position);
+      h.userData.faceY = h.rotation.y;
+      h.scale.setScalar(h.userData.s0);
+    });
+  };
+  groups.layoutCities(portrait);
+}
 function makeLabel(text) {
   const c = document.createElement('canvas'); c.width = 512; c.height = 128;
   const g = c.getContext('2d');
@@ -674,7 +723,7 @@ const CHAPTERS = [
   { pos: [-12.4, 2.6, 2.0], look: [-19, 1.2, -8], copy: 'c2' },
   { pos: [-2.5, -2.2, 10.5], look: [0, -0.8, 0], copy: 'c3' },
   { pos: [11.5, 6.6, -3.0], look: [17, 5, -12], copy: 'c4' },
-  { pos: [0, 7.6, -0.5], look: [0, -1.0, -28], copy: 'c5' },
+  { pos: [0, 1.6, -8.2], look: [0, 0.6, -22], posM: [0, 1.1, -9.2], lookM: [0, 0.9, -20], copy: 'c5' },
   { pos: [-14.2, -2.0, -30], look: [-19, -4, -38], copy: 'c6' },
   { pos: [14.2, -2.0, -30], look: [19, -4, -38], copy: 'c7' },
   { pos: [0, -5.4, -42], look: [0, -8, -50], copy: 'c8' },
@@ -689,6 +738,7 @@ addEventListener('scroll', () => {
 
 /* 鼠标 / 拖拽视差 */
 let mx = 0, my = 0, tmx = 0, tmy = 0;
+const pointerNdc = { x: 0, y: 0 };
 let dragX = 0, dragY = 0, dragging = false, lastPX = 0, lastPY = 0;
 addEventListener('pointermove', (e) => {
   tmx = (e.clientX / W - 0.5) * 2;
@@ -713,7 +763,9 @@ function resize() {
   W = innerWidth; H = innerHeight;
   renderer.setSize(W, H, false);
   camera.aspect = W / H;
+  const wasPortrait = portrait;
   portrait = W / H < 0.95;
+  if (groups.layoutCities && wasPortrait !== portrait) groups.layoutCities(portrait);
   camera.fov = portrait ? 62 : 48;
   camera.updateProjectionMatrix();
   if (typeMesh) {
@@ -740,11 +792,21 @@ addEventListener('pointerup', (e) => {
   const nx = (e.clientX / W) * 2 - 1, ny = -(e.clientY / H) * 2 + 1;
   ray.setFromCamera(new THREE.Vector2(nx, ny), camera);
   const hits = ray.intersectObjects(groups.shards || [], false);
-  if (hits.length) { openCity(hits[0].object.userData.city); return; }
+  if (hits.length) {
+    const obj = hits[0].object, city = obj.userData.city;
+    shatter(obj);
+    document.getElementById('ctip')?.classList.remove('on');
+    setTimeout(() => openCity(city), 560);
+    return;
+  }
   const ph = ray.intersectObjects(groups.productMeshes || [], false);
   if (ph.length) { const u = ph[0].object.userData; if (u && u.href) location.href = u.href; }
 });
-addEventListener('pointermove', () => {}, { passive: true });
+addEventListener('pointermove', (e) => {
+  pointerNdc.x = (e.clientX / W) * 2 - 1; pointerNdc.y = -(e.clientY / H) * 2 + 1;
+  const tip = document.getElementById('ctip');
+  if (tip && tip.classList.contains('on')) { tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; }
+}, { passive: true });
 
 function updateHover() {
   ndc.x = (mx * 0.5); ndc.y = -(my * 0.5);
@@ -752,11 +814,48 @@ function updateHover() {
   const hits = ray.intersectObjects(groups.shards || [], false);
   const hit = hits.length ? hits[0].object : null;
   if (hit !== hovered) {
-    if (hovered) { hovered.scale.setScalar(1); hovered.material.emissiveIntensity = 0.55; }
     hovered = hit;
-    if (hovered) { hovered.scale.setScalar(1.16); hovered.material.emissiveIntensity = 1.5; }
     document.body.style.cursor = hovered ? 'pointer' : '';
+    const tip = document.getElementById('ctip');
+    if (tip) {
+      if (hovered && !portrait) {
+        const c = hovered.userData.city;
+        tip.innerHTML = '<b>' + c.n + '</b><i>' + (c.en || '') + '</i><em>点击查看详情</em>';
+        tip.classList.add('on');
+      } else tip.classList.remove('on');
+    }
   }
+}
+
+/* ---------- 碎裂 ---------- */
+groups.tiles = [];
+function shatter(img) {
+  const h = img.parent; if (!h || h.userData.dead) return;
+  h.userData.dead = true;
+  const tex = img.userData.tex;
+  const NX = 9, NY = 6, w = 4.5 / NX, hh = (4.5 * 9 / 16) / NY;
+  const basePos = new THREE.Vector3(); h.getWorldPosition(basePos);
+  const baseQ = new THREE.Quaternion(); h.getWorldQuaternion(baseQ);
+  for (let x = 0; x < NX; x++) for (let y = 0; y < NY; y++) {
+    const t = tex.clone(); t.needsUpdate = true;
+    t.repeat.set(1 / NX, 1 / NY);
+    t.offset.set(x / NX, y / NY);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, hh),
+      new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide }));
+    m.position.copy(basePos).add(new THREE.Vector3((x - NX / 2) * w, (y - NY / 2) * hh, 0).applyQuaternion(baseQ));
+    m.quaternion.copy(baseQ);
+    scene.add(m);
+    groups.tiles.push({
+      m, v: new THREE.Vector3((x - NX / 2) * 0.9 + (Math.random() - 0.5) * 1.2, (y - NY / 2) * 0.7 + Math.random() * 1.6, 2.2 + Math.random() * 3.2),
+      r: new THREE.Vector3((Math.random() - 0.5) * 3, (Math.random() - 0.5) * 3, (Math.random() - 0.5) * 2), life: 1
+    });
+  }
+  // 主框淡出
+  const fade = () => { h.children.forEach(o => { if (o.material && o.material.opacity !== undefined) o.material.opacity *= 0.82; }); };
+  let n = 0; const iv = setInterval(() => { fade(); if (++n > 24) clearInterval(iv); }, 40);
+  setTimeout(() => { h.visible = false; h.userData.dead = false; h.visible = true; }, 1500);
+  h.visible = false;
+  setTimeout(() => { h.visible = true; h.userData.dead = false; }, 1600);
 }
 
 /* ---------- 城市详情 ---------- */
@@ -764,6 +863,7 @@ function openCity(c) {
   if (!c) return;
   $('#dKicker').textContent = `CITY ${String(c.i + 1).padStart(2, '0')} / ${c.en || 'DISTRICT'}`;
   $('#dTitle').textContent = c.n;
+  const im = $('#dImg'); if (im) { im.src = c.img || ''; im.alt = c.n; }
   $('#dLead').textContent = c.lead;
   $('#dBody').textContent = c.body;
   $('#dMeta').innerHTML = `<span>所属<b>${c.region || 'kalxcv'}</b></span><span>类型<b>${c.kind}</b></span><span>编号<b>NO.${String(c.i + 1).padStart(2, '0')}</b></span>`;
@@ -865,17 +965,19 @@ function frame() {
   const f = scrollPS - i0;
   const e = f * f * (3 - 2 * f);
   const A = CHAPTERS[i0], B = CHAPTERS[i1];
+  const aP = (portrait && A.posM) ? A.posM : A.pos, bP = (portrait && B.posM) ? B.posM : B.pos;
+  const aL = (portrait && A.lookM) ? A.lookM : A.look, bL = (portrait && B.lookM) ? B.lookM : B.look;
   tmpPos.set(
-    A.pos[0] + (B.pos[0] - A.pos[0]) * e,
-    A.pos[1] + (B.pos[1] - A.pos[1]) * e,
-    A.pos[2] + (B.pos[2] - A.pos[2]) * e
+    aP[0] + (bP[0] - aP[0]) * e,
+    aP[1] + (bP[1] - aP[1]) * e,
+    aP[2] + (bP[2] - aP[2]) * e
   );
   tmpLook.set(
-    A.look[0] + (B.look[0] - A.look[0]) * e,
-    A.look[1] + (B.look[1] - A.look[1]) * e,
-    A.look[2] + (B.look[2] - A.look[2]) * e
+    aL[0] + (bL[0] - aL[0]) * e,
+    aL[1] + (bL[1] - aL[1]) * e,
+    aL[2] + (bL[2] - aL[2]) * e
   );
-  if (portrait) {
+  if (portrait && !A.posM && !B.posM) {
     tmpPos.sub(tmpLook).multiplyScalar(1.42).add(tmpLook);
     tmpPos.y += 0.6;
   }
@@ -905,27 +1007,51 @@ function frame() {
   typeRule.material.opacity = 0.3 + Math.sin(t * 1.2) * 0.12;
 
   if (groups.riverPts) groups.riverPts.rotation.y = Math.sin(t * 0.06) * 0.05;
-  starSprites.forEach((sp, i) => { sp.material.opacity = 0.6 + 0.4 * Math.sin(t * 1.4 + sp.userData.ph); });
+  const starFade = Math.max(0, 1 - Math.max(0, Math.abs(scrollPS - 5) - 0.25) / 0.5);
+  starSprites.forEach((sp, i) => { sp.material.opacity = (0.6 + 0.4 * Math.sin(t * 1.4 + sp.userData.ph)) * starFade; });
   if (groups.skyRigs) groups.skyRigs.forEach((s, i) => {
     s.userData.t = (s.userData.t + s.userData.sp * 0.004) % 1;
     const p = s.userData.curve.getPointAt(s.userData.t);
     s.position.copy(p);
   });
+  if (typeof atmo !== 'undefined' && atmo) {
+    const heroFade = Math.max(0, 1 - Math.abs(scrollPS - 0.25) / 0.85);
+    atmo.material.opacity = 0.55 * heroFade;
+  }
   if (groups.station) { groups.station.rotation.y = t * 0.12; }
   if (groups.stationHalo) { groups.stationHalo.rotation.z = t * 0.35; }
   if (groups.cityCore) {
     groups.cityCore.rotation.y = t * 0.6; groups.cityCore.rotation.x = t * 0.4;
     groups.cityCore.scale.setScalar(1 + Math.sin(t * 2) * 0.06);
   }
-  if (groups.shards) groups.shards.forEach((m, i) => {
-    m.position.y = (m.userData.h / 2 - 1.2) + Math.sin(t * 0.8 + i) * 0.06;
-    if (m !== hovered) m.rotation.y = Math.sin(t * 0.2 + i) * 0.05;
-    if (m.userData.label) m.userData.label.position.y = m.position.y + m.userData.h / 2 + 0.5;
-    if (m.userData.beam) m.userData.beam.position.y = m.position.y;
-    groups.cities.children.forEach((o) => {
-      if (o.userData && o.userData.follow === m) { o.position.copy(m.position); o.rotation.copy(m.rotation); }
-    });
+  if (groups.frames) groups.frames.forEach((h, i) => {
+    const u = h.userData;
+    const target = (hovered && hovered.userData.i === u.i) ? 1 : 0;
+    u.hv += (target - u.hv) * 0.12;
+    const lift = u.hv * 1.05;
+    h.position.set(u.base.x, u.base.y + Math.sin(t * 0.7 + u.ph) * 0.07 + u.hv * 0.16, u.base.z + lift);
+    h.rotation.z = Math.sin(t * 0.5 + u.ph) * 0.006 - u.hv * pointerNdc.x * 0.055;
+    h.rotation.y = h.userData.faceY + u.hv * pointerNdc.x * 0.16;
+    h.rotation.x = u.hv * -pointerNdc.y * 0.12;
+    h.scale.setScalar(u.s0 * (1 + u.hv * 0.07));
+    u.img.material.opacity = u.img.userData.loaded ? 0.94 + u.hv * 0.06 : 0;
+    u.back.material.opacity = 0.6 + u.hv * 0.3;
+    u.sheen.material.opacity = 0.05 + u.hv * 0.16;
+    u.frame.opacity = 0.22 + u.hv * 0.7;
+    u.halo.material.opacity = 0.16 + u.hv * 0.34;
+    u.label.material.opacity = u.hv * 0.95;
   });
+  if (groups.tiles && groups.tiles.length) {
+    for (let i = groups.tiles.length - 1; i >= 0; i--) {
+      const o = groups.tiles[i];
+      o.m.position.addScaledVector(o.v, 0.016);
+      o.v.y -= 0.14;
+      o.m.rotation.x += o.r.x * 0.016; o.m.rotation.y += o.r.y * 0.016; o.m.rotation.z += o.r.z * 0.016;
+      o.life -= 0.014;
+      o.m.material.opacity = Math.max(0, o.life) * 0.95;
+      if (o.life <= 0) { scene.remove(o.m); o.m.geometry.dispose(); o.m.material.dispose(); groups.tiles.splice(i, 1); }
+    }
+  }
   if (groups.animalPts) groups.animalPts.rotation.y = t * 0.08;
   if (groups.creatorOrb) groups.creatorOrb.rotation.y = t * 0.2;
   if (groups.creatorRing) groups.creatorRing.rotation.z = t * 0.3;
@@ -970,7 +1096,8 @@ if (spacer) spacer.style.height = (CHAPTERS.length * 100) + 'vh';
 
 frame();
 window.__site3dReady = true;
-window.__proj = (i) => { const o = groups.shards[i]; const v = new THREE.Vector3(); o.getWorldPosition(v); v.project(camera); return [(v.x*0.5+0.5)*W, (-v.y*0.5+0.5)*H]; };
+window.__g = groups;
+window.__proj = (i) => { const o = groups.frames[i]; const v = new THREE.Vector3(); o.getWorldPosition(v); v.project(camera); return [(v.x*0.5+0.5)*W, (-v.y*0.5+0.5)*H]; };
 window.__setP = (v) => {
   scrollP = v; scrollPS = v;
   const i0 = Math.floor(v), i1 = Math.min(CHAPTERS.length - 1, i0 + 1), f = v - i0;
