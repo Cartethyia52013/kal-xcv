@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN" class="v323">
 <head>
+<link rel="modulepreload" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js" crossorigin="anonymous">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>kalxcv 星球 · 璀璨喵</title>
@@ -944,7 +945,7 @@
 </style>
 <style id="v323skin">
 /* ============================================================
-   kalxcv 3.23 · 沉浸式界面重制层（覆盖 3.23 皮肤）
+   kalxcv 3.23 · 沉浸式界面重制层（覆盖 3.24 皮肤）
    ============================================================ */
 :root{
   --cy:#7ee0ff; --cy-d:#2b8fd0; --gold:#ffd57a; --gold-d:#e0a23c;
@@ -1124,7 +1125,7 @@ html.v323{scroll-behavior:smooth}
 .intro-tip small{display:block;margin-top:16px;font-family:var(--sans);font-size:11px;letter-spacing:.34em;color:rgba(160,196,225,.42);text-indent:.34em}
 .intro-tip.pulse{animation:tipPulse 3.6s ease-in-out infinite}
 @keyframes tipPulse{0%,100%{opacity:.55}50%{opacity:1}}
-.intro-choice{display:flex;gap:clamp(14px,3vw,26px);align-items:center;opacity:0;transform:translateY(14px);transition:opacity .9s,transform .9s;pointer-events:none;margin-top:clamp(150px,26vh,260px)}
+.intro-choice{position:absolute;left:0;right:0;top:calc(50% + 152px);display:flex;justify-content:center;gap:clamp(14px,3vw,26px);align-items:center;opacity:0;transform:translateY(14px);transition:opacity .9s,transform .9s;pointer-events:none}
 .intro-choice.on{opacity:1;transform:translateY(0);pointer-events:auto}
 .intro-choice button{
   border:0;cursor:pointer;font-family:var(--sans);font-size:13px;letter-spacing:.22em;padding:15px 30px;border-radius:999px;
@@ -1134,28 +1135,43 @@ html.v323{scroll-behavior:smooth}
 }
 .intro-choice button:hover{transform:translateY(-3px);background:rgba(16,40,66,.7);box-shadow:inset 0 0 0 1px rgba(126,224,255,.6),0 0 50px -10px rgba(126,224,255,.9)}
 .intro-choice button.ghost{background:transparent;color:rgba(206,226,246,.66);box-shadow:inset 0 0 0 1px rgba(150,190,220,.18)}
-.intro-q{position:absolute;left:0;right:0;top:calc(50% - 20px);font-family:var(--serif);font-size:clamp(17px,2vw,22px);letter-spacing:.28em;color:rgba(226,240,255,.9);opacity:0;transition:opacity 1s;text-indent:.28em}
+.intro-q{position:absolute;left:0;right:0;top:calc(50% + 86px);font-family:var(--serif);font-size:clamp(17px,2vw,22px);letter-spacing:.28em;color:rgba(226,240,255,.9);opacity:0;transition:opacity 1s;text-indent:.28em}
 .intro-q.on{opacity:1}
 .intro-enter{position:absolute;left:0;right:0;bottom:4vh;text-align:center;opacity:0;transition:opacity .9s;pointer-events:none}
 .intro-enter.on{opacity:1}
 .intro-enter b{display:block;font-family:var(--serif);font-size:13px;letter-spacing:.4em;color:rgba(216,236,255,.8);font-weight:400;text-indent:.4em}
 .intro-enter i{display:block;width:1px;height:44px;margin:16px auto 0;background:linear-gradient(180deg,rgba(126,224,255,.9),transparent);animation:enterDrop 2.2s ease-in-out infinite}
 @keyframes enterDrop{0%{transform:scaleY(.2);transform-origin:top;opacity:.2}50%{transform:scaleY(1);opacity:1}100%{transform:scaleY(.2);transform-origin:top;opacity:.2}}
-.v3-cat{position:absolute;width:clamp(96px,15vw,190px);height:auto;opacity:0;transform:translateY(14px) scale(.7);
-  filter:drop-shadow(0 0 26px rgba(126,224,255,.55)) drop-shadow(0 18px 30px rgba(0,0,0,.6));
-  transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1);pointer-events:none;user-select:none}
+.v3-cat{position:absolute;filter:drop-shadow(0 6px 8px rgba(0,8,20,.45));width:clamp(96px,15vw,190px);height:auto;opacity:0;transform:translateY(16px) scale(.72);
+  transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1);pointer-events:none;user-select:none;will-change:transform;
+  filter:drop-shadow(0 0 26px rgba(126,224,255,.5)) drop-shadow(0 18px 30px rgba(0,0,0,.65))}
 .v3-cat.on{opacity:1;transform:translateY(0) scale(1)}
-.v3-cat.blue{filter:drop-shadow(0 0 30px rgba(110,206,255,.75)) drop-shadow(0 18px 30px rgba(0,0,0,.6))}
-.v3-cat.white{filter:drop-shadow(0 0 30px rgba(226,244,255,.7)) drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.v3-cat img{display:block;width:100%}
+.v3-cat img.sit{position:relative}
+.v3-cat img.walk{position:absolute;left:0;bottom:0;opacity:0;transition:opacity .1s linear}
+.v3-cat.walking img.sit{opacity:0}
+.v3-cat.walking img.walk{opacity:1}
+.v3-cat.blue{filter:drop-shadow(0 0 30px rgba(110,206,255,.8)) drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.v3-cat.white{filter:drop-shadow(0 0 30px rgba(226,244,255,.72)) drop-shadow(0 18px 30px rgba(0,0,0,.6))}
 .v3-cat.breathe{animation:catBreathe 5.4s ease-in-out infinite}
 @keyframes catBreathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.012)}}
 
+#introGL{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+#introCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none}
+.intro-ui{z-index:3}
+
+#duo{position:fixed;left:10px;bottom:6px;z-index:40;display:flex;align-items:flex-end;gap:0;pointer-events:none;opacity:0;
+  transition:opacity 1.4s ease;will-change:transform}
+#duo.on{opacity:.94}
+#duo .d-cat{position:relative;width:clamp(48px,5.4vw,72px);filter:drop-shadow(0 0 18px rgba(126,224,255,.55))}
+#duo .d-cat img{display:block;width:100%}
+#duo .d-cat img.walk{position:absolute;left:0;bottom:0;opacity:0;transition:opacity .1s linear}
+#duo .d-cat.walking img.sit{opacity:0}
+#duo .d-cat.walking img.walk{opacity:1}
+#duo .d-cat.w{filter:drop-shadow(0 0 18px rgba(226,244,255,.5))}
+#duo span{font-size:8px;letter-spacing:.18em;color:rgba(170,205,235,.42);margin-left:2px;margin-bottom:6px;white-space:nowrap}
+
 /* 开完之后左下角的小双星灯塔 */
-#duo{position:fixed;left:10px;bottom:8px;z-index:40;display:flex;align-items:flex-end;gap:2px;pointer-events:none;opacity:0;transition:opacity 1.4s ease;will-change:transform}
-#duo.on{opacity:.92}
-#duo img{width:clamp(48px,5.4vw,68px);height:auto;filter:drop-shadow(0 0 18px rgba(126,224,255,.5))}
-#duo img.w{filter:drop-shadow(0 0 18px rgba(226,244,255,.45))}
-#duo span{font-size:8px;letter-spacing:.18em;color:rgba(170,205,235,.42);margin-left:2px;margin-bottom:4px;white-space:nowrap;writing-mode:horizontal-tb}
 
 /* 鼠标光晕 */
 #v3Cursor{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:2;
@@ -1199,23 +1215,29 @@ html.v323{scroll-behavior:smooth}
   box-shadow:inset 0 0 0 1px rgba(126,224,255,.08) !important;
 }
 
+.intro-boot{position:absolute;left:0;right:0;bottom:38px;text-align:center;font-size:10px;letter-spacing:.34em;
+  color:rgba(150,190,220,.42);transition:opacity .6s;z-index:4;text-indent:.34em}
+.intro-boot.off{opacity:0}
+
 </style>
 </head>
 <body>
 
-<!-- ===== 3.23 开场：黑场水波 · 三星升空 · 坠水 · 猫形态 ===== -->
+<!-- ===== 3.24 开场：WebGL 三星 · 落水 · 猫形态 ===== -->
 <div id="intro" aria-label="开场">
+  <canvas id="introGL"></canvas>
   <canvas id="introCanvas"></canvas>
   <div class="intro-ui">
     <div class="intro-tip pulse" id="introTip">轻触水面<small>TOUCH THE WATER</small></div>
     <div class="intro-q" id="introQ">把一颗星留在记忆星河？</div>
-    <img class="v3-cat blue" id="catB" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CQrbbcTcxoXHHmxq3y7ctACLnmg" alt="蓝璀璨的猫形态" draggable="false" />
-    <img class="v3-cat white" id="catW" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MjHvbJIw0oNgSJxM5aHcxD3TnEc" alt="白星河的猫形态" draggable="false" />
+    <div class="v3-cat blue" id="catB"><img class="sit" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CQrbbcTcxoXHHmxq3y7ctACLnmg" alt="蓝璀璨的猫形态" draggable="false" /><img class="walk" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MmeGbQiq4oj93sxA11Qc2I3Gnxd" alt="" aria-hidden="true" draggable="false" /></div>
+    <div class="v3-cat white" id="catW"><img class="sit" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MjHvbJIw0oNgSJxM5aHcxD3TnEc" alt="白星河的猫形态" draggable="false" /><img class="walk" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/C2uabfFt6ossXyxCRFdcvKKXn5e" alt="" aria-hidden="true" draggable="false" /></div>
     <div class="intro-choice" id="introChoice">
       <button type="button" id="introWrite">留一句话</button>
       <button type="button" class="ghost" id="introSkip">先跳过</button>
     </div>
     <div class="intro-enter" id="introEnter"><b>下滑，进入 kalxcv</b><i></i></div>
+    <div class="intro-boot" id="introBoot">星海载入中</div>
   </div>
 </div>
 
@@ -1243,7 +1265,9 @@ html.v323{scroll-behavior:smooth}
 <canvas id="v3Fx"></canvas>
 <div id="v3Cursor" aria-hidden="true"></div>
 <div id="duo" aria-hidden="true">
-  <img class="b" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CQrbbcTcxoXHHmxq3y7ctACLnmg" alt="" /><img class="w" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MjHvbJIw0oNgSJxM5aHcxD3TnEc" alt="" /><span>蓝璀璨 · 白星河 在水边</span>
+  <div class="d-cat b"><img class="sit" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CQrbbcTcxoXHHmxq3y7ctACLnmg" alt="" /><img class="walk" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MmeGbQiq4oj93sxA11Qc2I3Gnxd" alt="" /></div>
+  <div class="d-cat w"><img class="sit" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MjHvbJIw0oNgSJxM5aHcxD3TnEc" alt="" /><img class="walk" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/C2uabfFt6ossXyxCRFdcvKKXn5e" alt="" /></div>
+  <span>蓝璀璨 · 白星河 在水边</span>
 </div>
 
 
@@ -5639,7 +5663,7 @@ html.v323{scroll-behavior:smooth}
 
 <footer>
   <div class="wrap foot">
-    <span><b>kalxcv</b> · 星球档案 · 第 3.23 版</span>
+    <span><b>kalxcv</b> · 星球档案 · 第 3.24 版</span>
     <span>全部内容为虚构设定 · 由 <b>璀璨喵</b> 创作</span>
   </div>
 </footer>
@@ -7226,17 +7250,39 @@ var S = {
     })();
   }
 
-  /* ---------- 左下双星灯塔：下滑时往下走 ---------- */
+  /* ---------- 左下双星：只往下走，跟着光标走，走路帧切换 ---------- */
   var duo = document.getElementById('duo');
   if (duo) {
-    var last = 0;
-    window.addEventListener('scroll', function () {
-      var y = window.scrollY || window.pageYOffset || 0;
-      if (Math.abs(y - last) < 2) return;
-      last = y;
-      var k = Math.min(1, y / (window.innerHeight * 1.5));
-      duo.style.transform = 'translateY(' + (k * 90) + 'px)';
-      duo.style.opacity = String(Math.max(0, 0.92 - k * 0.95));
+    var cats = duo.querySelectorAll('.d-cat');
+    var dWalk = 0, dTimer = null;
+    var startWalk = function () {
+      for (var i = 0; i < cats.length; i++) cats[i].classList.add('walking');
+      clearTimeout(dTimer);
+      dTimer = setTimeout(function () {
+        for (var k = 0; k < cats.length; k++) cats[k].classList.remove('walking');
+      }, 200);
+    };
+    var step = function (dy) {
+      if (dy <= 0) return;                       // 只往下走，不回头
+      dWalk = Math.min(360, dWalk + dy);
+      duo.style.transform = 'translateY(' + dWalk + 'px)';
+      duo.style.opacity = String(Math.max(0, 0.94 - dWalk / 400));
+      startWalk();
+    };
+    var lastY = null;
+    window.addEventListener('pointermove', function (e) {
+      if (lastY === null) { lastY = e.clientY; return; }
+      var dy = e.clientY - lastY; lastY = e.clientY;
+      if (dy > 0) step(dy * 0.32);
+    }, { passive: true });
+    window.addEventListener('touchmove', function (e) {
+      var t = e.touches[0]; if (!t) return;
+      if (lastY === null) { lastY = t.clientY; return; }
+      var dy = t.clientY - lastY; lastY = t.clientY;
+      if (dy > 0) step(dy * 0.32);
+    }, { passive: true });
+    window.addEventListener('wheel', function (e) {
+      if (e.deltaY > 0) step(Math.min(10, e.deltaY * 0.06));
     }, { passive: true });
   }
 
@@ -7249,496 +7295,686 @@ var S = {
 })();
 
 </script>
-<script>
+<script type="module">
 /* ============================================================
-   kalxcv 3.23 · 开场：黑场 → 水波 → 三星升空 → 星河 → 坠水 → 猫形态
+   kalxcv 3.24 · 开场（真 3D / WebGL）
+   黑场 → 水波 → 三星升空 → 坠入记忆星河 → 询问 → 坠水 → 猫形态
    ============================================================ */
-(function () {
-  var intro = document.getElementById('intro');
-  if (!intro) return;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var seen = false;
-  try { seen = sessionStorage.getItem('kx_intro_323') === '1'; } catch (e) {}
-  if (seen || reduce) { intro.parentNode.removeChild(intro); document.body.classList.add('intro-ok'); return; }
+import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js';
 
-  var cv = document.getElementById('introCanvas');
-  var ctx = cv.getContext('2d', { alpha: false });
-  var W = 0, H = 0, dpr = 1;
-  var now = performance.now();
-  var state = 'idle', st = now;
-  var ripples = [], bubbles = [], motes = [];
-  var stars = [
-    { key: 'gold', c: [255, 214, 130], r: 1.35, born: 0 },
-    { key: 'blue', c: [126, 200, 255], r: 0.82, born: 120 },
-    { key: 'white', c: [236, 246, 255], r: 0.82, born: 240 }
-  ];
-  var galaxy = [];
-  var catB = document.getElementById('catB');
-  var catW = document.getElementById('catW');
-  var tip = document.getElementById('introTip');
-  var q = document.getElementById('introQ');
-  var choice = document.getElementById('introChoice');
-  var enter = document.getElementById('introEnter');
-  var waterY = 0, gcx = 0, gcy = 0, gR = 0;
-  var slots = [];
-  var sinkAt = 0, splashDone = false, catAt = 0;
-  var raf = 0, alive = true;
-  var lastFrame = now;
-  var idleNext = 0;
+window.__intro3dReady = true;
+if (window.__introClickAt && Date.now() - window.__introClickAt < 3000) {
+  setTimeout(function () { window.__introBootStart && window.__introBootStart(); }, 0);
+}
+(function () {
+  const intro = document.getElementById('intro');
+  if (!intro) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seen = false;
+  try { seen = sessionStorage.getItem('kx_intro_324') === '1'; } catch (e) {}
+  if (seen || reduce) {
+    intro.remove();
+    document.body.classList.add('intro-ok');
+    document.body.style.overflow = '';
+    return;
+  }
+
+  const glcv = document.getElementById('introGL');
+  const ov = document.getElementById('introCanvas');
+  const octx = ov.getContext('2d');
+  const renderer = new THREE.WebGLRenderer({ canvas: glcv, alpha: true, antialias: true, powerPreference: 'high-performance' });
+  renderer.setClearColor(0x000000, 0);
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 300);
+  camera.position.set(0, 0, 9);
+  const camTarget = new THREE.Vector3(0, 0.4, 0);
+
+  let W = 0, H = 0, dpr = 1, waterY = 0, horizonY = 0, landY = 0, portrait = false;
+
+  /* ---------- 径向光斑贴图 ---------- */
+  function spriteTex(inner, mid) {
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const g = c.getContext('2d');
+    const rg = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    rg.addColorStop(0, 'rgba(255,255,255,1)');
+    rg.addColorStop(0.12, inner);
+    rg.addColorStop(0.36, mid);
+    rg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, 256, 256);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }
+  const TEX = {
+    gold: spriteTex('rgba(255,246,226,1)', 'rgba(255,193,96,0.55)'),
+    blue: spriteTex('rgba(236,250,255,1)', 'rgba(96,186,255,0.55)'),
+    white: spriteTex('rgba(255,255,255,1)', 'rgba(206,232,255,0.5)'),
+    core: spriteTex('rgba(255,255,255,1)', 'rgba(190,228,255,0.4)')
+  };
+
+  function makeStar(kind, haloSize, coreSize) {
+    const g = new THREE.Group();
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: TEX[kind], blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.85
+    }));
+    halo.scale.setScalar(haloSize);
+    const core = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: TEX.core, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.95
+    }));
+    core.scale.setScalar(coreSize);
+    g.add(halo, core);
+    g.userData.halo = halo;
+    g.userData.core = core;
+    g.userData.hs = haloSize;
+    g.userData.cs = coreSize;
+    scene.add(g);
+    return g;
+  }
+
+  const gold = makeStar('gold', 2.15, 0.66);
+  const blue = makeStar('blue', 1.18, 0.36);
+  const white = makeStar('white', 1.18, 0.36);
+
+  /* 拖尾：一串小光点 */
+  function makeTrail(kind, n, size) {
+    const arr = [];
+    for (let i = 0; i < n; i++) {
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: TEX[kind], blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0
+      }));
+      s.scale.setScalar(size * (1 - i / n) * 1.5);
+      scene.add(s);
+      arr.push(s);
+    }
+    return arr;
+  }
+  const trails = {
+    gold: makeTrail('gold', 16, 0.24),
+    blue: makeTrail('blue', 14, 0.19),
+    white: makeTrail('white', 14, 0.19)
+  };
+  const hist = { gold: [], blue: [], white: [] };
+
+  /* ---------- 星尘：给深度感 ---------- */
+  const DUST = 900;
+  const dpos = new Float32Array(DUST * 3);
+  for (let i = 0; i < DUST; i++) {
+    dpos[i * 3] = (Math.random() - 0.5) * 26;
+    dpos[i * 3 + 1] = (Math.random() - 0.5) * 16;
+    dpos[i * 3 + 2] = -14 + Math.random() * 16;
+  }
+  const dgeo = new THREE.BufferGeometry();
+  dgeo.setAttribute('position', new THREE.BufferAttribute(dpos, 3));
+  const dust = new THREE.Points(dgeo, new THREE.PointsMaterial({
+    map: TEX.core, size: 0.07, sizeAttenuation: true, transparent: true,
+    opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending
+  }));
+  scene.add(dust);
+
+
+  /* ---------- 真 3D 水面（着色器波纹） ---------- */
+  const waterUni = {
+    uT: { value: 0 },
+    uGlow: { value: new THREE.Color('#4a86b8') },
+    uGold: { value: new THREE.Color('#ffc46a') },
+    uSpec: { value: 0 }
+  };
+  const water = new THREE.Mesh(
+    new THREE.PlaneGeometry(90, 90, 140, 140),
+    new THREE.ShaderMaterial({
+      uniforms: waterUni,
+      vertexShader: `
+        uniform float uT;
+        varying vec3 vW;
+        void main() {
+          vec3 p = position;
+          float w = sin(p.x * 0.55 + uT * 0.90) * 0.10
+                  + sin(p.y * 0.75 - uT * 0.70) * 0.08
+                  + sin((p.x + p.y) * 0.22 + uT * 0.45) * 0.07;
+          p.z += w;
+          vW = vec3(p.x, p.y, w);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+        }`,
+      fragmentShader: `
+        uniform float uT;
+        uniform vec3 uGlow;
+        uniform vec3 uGold;
+        uniform float uSpec;
+        varying vec3 vW;
+        void main() {
+          float d1 = length(vW.xy - vec2(1.6, -2.4));
+          float d2 = length(vW.xy + vec2(3.2, 4.6));
+          float d = length(vW.xy);
+          float near = smoothstep(66.0, 2.0, d);
+          vec3 col = mix(vec3(0.004, 0.010, 0.024), vec3(0.014, 0.036, 0.068), near * 0.95);
+          float r1 = sin(d1 * 0.62 - uT * 0.80 + vW.z * 5.0) * 0.5 + 0.5;
+          float r2 = sin(d2 * 0.94 + uT * 0.52 + vW.z * 7.0) * 0.5 + 0.5;
+          col += uGlow * pow(r1, 18.0) * 0.20 * near;
+          col += uGlow * pow(r2, 26.0) * 0.13 * near;
+          col += uGlow * 0.055 * smoothstep(40.0, 4.0, d) * (1.0 - near * 0.6);
+          float spec = exp(-abs(vW.x) * 1.45) * smoothstep(-26.0, -1.5, vW.y);
+          col += uGold * spec * 0.16 * uSpec;
+          col = mix(col, vec3(0.012, 0.030, 0.056), smoothstep(24.0, 64.0, d));
+          gl_FragColor = vec4(col, 1.0);
+        }`
+    })
+  );
+  water.rotation.x = -Math.PI / 2;
+  water.position.set(0, -2.2, 0);
+  scene.add(water);
+
+  /* ---------- 记忆星河：真 3D 螺旋 ---------- */
+  const GAL = 12000, GALR = 2.2;
+  const gpos = new Float32Array(GAL * 3), gcol = new Float32Array(GAL * 3);
+  const cA = new THREE.Color('#cfe9ff'), cB = new THREE.Color('#ffd9a0'), cC = new THREE.Color('#8fc4ff');
+  for (let i = 0; i < GAL; i++) {
+    const arm = i % 3;
+    const r = Math.pow(Math.random(), 0.58);
+    const th = arm * 2.0944 + r * 3.6 + (Math.random() - 0.5) * 0.55;
+    const rr = r * GALR;
+    gpos[i * 3] = Math.cos(th) * rr;
+    gpos[i * 3 + 1] = (Math.random() - 0.5) * 0.10 * (1.15 - r) * GALR;
+    gpos[i * 3 + 2] = Math.sin(th) * rr;
+    const c = Math.random() < 0.08 ? cB : (Math.random() < 0.35 ? cC : cA);
+    const k = 0.55 + Math.random() * 0.6;
+    gcol[i * 3] = c.r * k; gcol[i * 3 + 1] = c.g * k; gcol[i * 3 + 2] = c.b * k;
+  }
+  const ggeo = new THREE.BufferGeometry();
+  ggeo.setAttribute('position', new THREE.BufferAttribute(gpos, 3));
+  ggeo.setAttribute('color', new THREE.BufferAttribute(gcol, 3));
+  const galaxy = new THREE.Points(ggeo, new THREE.PointsMaterial({
+    map: TEX.core, size: 0.034, sizeAttenuation: true, vertexColors: true,
+    transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending
+  }));
+  galaxy.position.set(0, 1.02, -1.2);
+  galaxy.rotation.set(-0.92, 0, 0.16);
+  galaxy.scale.setScalar(0.01);
+  scene.add(galaxy);
+
+  /* 星系核心 */
+  const gcore = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: TEX.white, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0
+  }));
+  gcore.scale.setScalar(1.7);
+  gcore.position.copy(galaxy.position);
+  scene.add(gcore);
+
+  /* ---------- 状态 ---------- */
+  let state = 'idle', st = performance.now(), sinkAt = 0, catAt = 0;
+  let walk = 0, lastPtrY = null, walking = false, walkingT = 0, catTick = 0, parX = 0, parY = 0;
+  const catB = document.getElementById('catB');
+  const catW = document.getElementById('catW');
+  const tip = document.getElementById('introTip');
+  const boot = document.getElementById('introBoot');
+  if (boot) setTimeout(() => boot.classList.add('off'), 260);
+  window.__introBootStart = function () { startFrom(W / 2, H / 2); };
+  const q = document.getElementById('introQ');
+  const choice = document.getElementById('introChoice');
+  const enter = document.getElementById('introEnter');
+  let dismissed = false, touchY = 0;
 
   document.body.style.overflow = 'hidden';
 
+  /* ---------- 渲染循环 ---------- */
+  const tmp = new THREE.Vector3();
+  function project(v) {
+    tmp.copy(v).project(camera);
+    return { x: (tmp.x * 0.5 + 0.5) * W, y: (-tmp.y * 0.5 + 0.5) * H };
+  }
+  function worldWaterY() { return -2.2; }
+
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = intro.clientWidth; H = intro.clientHeight;
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    waterY = H * 0.78;
-    gcx = W * 0.5; gcy = H * 0.33;
-    gR = Math.min(W * 0.42, H * 0.235);
-    slots = [-2.35, 0.45, 2.55].map(function (a, i) {
-      var rr = gR * 0.6;
-      return { x: gcx + Math.cos(a) * rr, y: gcy + Math.sin(a) * rr * 0.42, i: i };
-    });
-    if (catB) {
-      var cw = Math.max(84, Math.min(190, W * 0.15));
-      var off = Math.min(W * 0.33, W * 0.5 - cw - 12, 300);
-      catB.style.width = cw + 'px';
-      catW.style.width = cw + 'px';
-      var hB = cw * 666 / 760, hW = cw * 736 / 760;
-      catB.style.left = (W * 0.5 - off) + 'px';
-      catB.style.top = (waterY - hB * 0.88) + 'px';
-      catW.style.left = (W * 0.5 + off) + 'px';
-      catW.style.top = (waterY - hW * 0.88) + 'px';
-    }
+    portrait = W / H < 0.95;
+    camera.fov = portrait ? 60 : 48;
+    camera.updateProjectionMatrix();
+    camera.position.set(0, 0, portrait ? 10.6 : 9);
+    camera.lookAt(camTarget);
+    camera.updateMatrixWorld(true);
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    renderer.setSize(W, H, false);
+    camera.aspect = W / H;
+    camera.updateProjectionMatrix();
+    ov.width = Math.round(W * dpr); ov.height = Math.round(H * dpr);
+    octx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const p = project(new THREE.Vector3(0, worldWaterY(), 0));
+    waterY = isFinite(p.y) ? p.y : H * 0.78;
   }
 
-  /* ---------- 预生成银河 ---------- */
-  (function buildGalaxy() {
-    for (var i = 0; i < 1500; i++) {
-      var arm = i % 3;
-      var r = Math.pow(Math.random(), 0.62);
-      var ang = arm * 2.094 + r * 3.9 + (Math.random() - 0.5) * 0.5;
-      galaxy.push({
-        x: Math.cos(ang) * r,
-        y: Math.sin(ang) * r * 0.4,
-        s: 0.35 + Math.random() * 1.25,
-        a: 0.18 + Math.random() * 0.72,
-        tw: 0.6 + Math.random() * 2.4
-      });
+  const damp = (a, b, k) => a + (b - a) * k;
+
+  function tick(ts) {
+    requestAnimationFrame(tick);
+    const t = ts * 0.001;
+    const dt = Math.min(0.05, (ts - st) / 1000 > 0 ? (ts - (tick.last || ts)) / 1000 : 0.016);
+    tick.last = ts;
+
+    /* 相机呼吸 */
+    camera.position.z = eyesZ();
+    camera.position.y = damp(camera.position.y, eyeY(), 0.05);
+    const wantT = (state === 'descend' || state === 'ready') ? -1.5 : 0.4;
+    camTarget.y = damp(camTarget.y, wantT, 0.045);
+    camera.position.x = damp(camera.position.x, state === 'rise' ? Math.sin(t * 0.6) * 0.16 : 0, 0.04);
+    camera.rotation.z = damp(camera.rotation.z, state === 'rise' ? Math.sin(t * 0.5) * 0.012 : 0, 0.05);
+    if (state === 'descend' || state === 'ready') {
+      camera.position.x = damp(camera.position.x, parX * 0.55, 0.04);
+      camera.position.y = damp(camera.position.y, eyeY() + parY * 0.32, 0.04);
     }
-    for (var k = 0; k < 90; k++) motes.push({ a: Math.random() * 6.283, r: Math.random(), v: 0.2 + Math.random() * 0.6, s: 0.5 + Math.random() });
-  })();
+    camera.lookAt(camTarget);
+    camera.updateMatrixWorld(true);
+    const pf = project(new THREE.Vector3(0, worldWaterY(), -46));
+    const pn = project(new THREE.Vector3(0, worldWaterY(), 3.2));
+    if (isFinite(pf.y)) horizonY = pf.y;
+    if (isFinite(pn.y)) waterY = pn.y;
+    const pl = project(new THREE.Vector3(0, worldWaterY() - 0.05, 0.3));
+    if (isFinite(pl.y)) landY = pl.y;
+    waterUni.uT.value = t;
+    waterUni.uSpec.value = damp(waterUni.uSpec.value, state === 'idle' ? 0 : 1, 0.02);
 
-  /* ---------- 光点精灵 ---------- */
-  var spriteCache = {};
-  function sprite(rgb) {
-    var key = rgb.join(',');
-    if (spriteCache[key]) return spriteCache[key];
-    var c = document.createElement('canvas'); c.width = c.height = 128;
-    var g = c.getContext('2d');
-    var gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-    gr.addColorStop(0, 'rgba(255,255,255,1)');
-    gr.addColorStop(0.16, 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',0.95)');
-    gr.addColorStop(0.42, 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',0.30)');
-    gr.addColorStop(1, 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',0)');
-    g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
-    spriteCache[key] = c; return c;
-  }
-  function glow(x, y, r, rgb, alpha) {
-    var sp = sprite(rgb);
-    ctx.globalAlpha = alpha;
-    ctx.drawImage(sp, x - r, y - r, r * 2, r * 2);
-    ctx.globalAlpha = 1;
-  }
-  function ease(p) { return 1 - Math.pow(1 - p, 3); }
-  function inOut(p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
-  function accel(p) { return p * p * p; }
+    updateStars(ts, t);
+    updateGalaxy(ts);
+    if ((state === 'descend' || state === 'ready') && (++catTick % 3 === 0)) placeCats();
+    updateTrails();
+    dust.rotation.y = t * 0.012;
+    dust.position.y = Math.sin(t * 0.35) * 0.05;
 
-  /* ---------- 水面 ---------- */
-  function drawWater(t) {
-    var g = ctx.createLinearGradient(0, waterY - 30, 0, H);
-    g.addColorStop(0, 'rgba(6,20,36,0)');
-    g.addColorStop(0.18, 'rgba(5,16,30,.55)');
-    g.addColorStop(1, 'rgba(2,6,14,.96)');
-    ctx.fillStyle = g; ctx.fillRect(0, waterY - 30, W, H - waterY + 30);
-
-    // 水面高光
-    var lg = ctx.createLinearGradient(0, waterY - 1, 0, waterY + 10);
-    lg.addColorStop(0, 'rgba(140,215,255,.16)');
-    lg.addColorStop(1, 'rgba(140,215,255,0)');
-    ctx.fillStyle = lg; ctx.fillRect(0, waterY - 1, W, 12);
-
-    // 波纹线
-    ctx.save();
-    for (var i = 0; i < 26; i++) {
-      var yy = waterY + 8 + i * ((H - waterY - 8) / 26);
-      var k = (i / 26);
-      var amp = 3 + k * 9;
-      var alpha = (0.16 - k * 0.11) * (0.5 + 0.5 * Math.sin(t * 0.0011 + i * 0.7));
-      ctx.beginPath();
-      for (var x = -20; x < W + 20; x += 14) {
-        var y = yy + Math.sin((x * 0.012) + t * 0.00075 + i * 0.55) * amp;
-        if (x === -20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = 'rgba(150,215,255,' + Math.max(0, alpha) + ')';
-      ctx.lineWidth = 1; ctx.stroke();
-    }
-    ctx.restore();
+    drawOverlay(ts);
+    renderer.render(scene, camera);
   }
 
-  /* ---------- 涟漪 ---------- */
-  function ripple(x, y, maxR, strength) {
-    ripples.push({ x: x, y: y, r: 0, max: maxR || Math.min(W, H) * 0.34, life: 1, sp: (strength || 1) * 0.55 });
+  function eyesZ() {
+    const base = portrait ? 10.6 : 9;
+    if (state === 'rise') { const p = Math.min(1, (performance.now() - st) / 3200); return base - 0.9 * p; }
+    if (state === 'descend' || state === 'ready') return base - 0.4;
+    return base;
   }
-  function drawRipples(dt) {
-    for (var i = ripples.length - 1; i >= 0; i--) {
-      var r = ripples[i];
-      r.r += (r.max - r.r) * 0.035 + r.sp * dt * 0.06;
-      r.life -= dt * 0.00042;
-      if (r.life <= 0) { ripples.splice(i, 1); continue; }
-      for (var k = 0; k < 2; k++) {
-        var rad = r.r * (1 - k * 0.42);
-        if (rad < 1) continue;
-        ctx.beginPath();
-        ctx.ellipse(r.x, r.y, rad, rad * 0.34, 0, 0, 6.2832);
-        ctx.strokeStyle = 'rgba(150,224,255,' + (0.20 * r.life * (1 - k * 0.6)) + ')';
-        ctx.lineWidth = 1.1 - k * 0.4; ctx.stroke();
-      }
-      // 中心微光
-      glow(r.x, r.y, r.r * 0.5, [120, 200, 255], 0.06 * r.life);
-    }
+  function eyeY() {
+    if (state === 'rise') { const p = Math.min(1, (performance.now() - st) / 3200); return -0.5 + 0.85 * p; }
+    if (state === 'descend' || state === 'ready') return 1.6;
+    return 0;
   }
 
-  /* ---------- 星 ---------- */
-  function drawStar(x, y, r, rgb, alpha, flame) {
-    glow(x, y, r * 5.2, rgb, 0.20 * alpha);
-    glow(x, y, r * 2.2, rgb, 0.55 * alpha);
-    glow(x, y, r * 0.95, [255, 255, 255], 0.95 * alpha);
-    if (flame) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(now * 0.00018);
-      for (var i = 0; i < 6; i++) {
-        ctx.rotate(1.047);
-        var lg = ctx.createLinearGradient(0, 0, r * 7, 0);
-        lg.addColorStop(0, 'rgba(255,236,190,' + (0.5 * alpha) + ')');
-        lg.addColorStop(1, 'rgba(255,200,110,0)');
-        ctx.strokeStyle = lg; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(r * 1.2, 0); ctx.lineTo(r * 7.4, 0); ctx.stroke();
-      }
-      ctx.restore();
-    }
-  }
-
-  function starState(s, i, t) {
-    var out = { x: 0, y: 0, r: 0, a: 1, trail: true };
-    var gold = i === 0;
-    if (state === 'rise') {
-      var p = Math.min(1, (t - st) / 3200);
-      var e = ease(p);
-      var baseY = H * 1.14 - e * H * 0.70;
-      var baseX = W * 0.5;
-      var ang = t * 0.0019 + i * 2.09;
-      var rad = (gold ? 0 : 74) * (1 - p * 0.15);
-      var px = gold ? 0 : Math.cos(ang) * rad;
-      var pz = gold ? 0 : Math.sin(ang) * rad;
-      var py = gold ? 0 : Math.sin(ang) * rad * 0.4;
-      var sc = 900 / (900 + pz);
-      out.x = baseX + px * sc;
-      out.y = baseY + py * sc;
-      out.r = (gold ? 15 : 9) * s.r * (0.55 + 0.45 * e) * (0.72 + 0.28 * sc);
-      out.a = Math.min(1, p * 3.2);
-      out.flame = gold && p > 0.15;
-    } else if (state === 'into') {
-      var p2 = Math.min(1, (t - st) / 1900);
-      var k = inOut(p2);
-      var sl = slots[i];
-      var from = { x: W * 0.5 + (i === 0 ? 0 : (i === 1 ? -60 : 60)), y: H * 0.44 };
-      if (state === 'into') {
-        out.x = from.x + (sl.x - from.x) * k + Math.sin(p2 * 7 + i) * 52 * (1 - k);
-        out.y = from.y + (sl.y - from.y) * k + Math.cos(p2 * 7 + i) * 30 * (1 - k);
-      }
-      out.r = (gold ? 15 : 9) * s.r * (1 - k * 0.45);
-      out.a = 1 - k * 0.15;
-      out.flame = gold && k < 0.4;
-    } else if (state === 'ask') {
-      var sl2 = slots[i];
-      out.x = sl2.x; out.y = sl2.y;
-      out.r = (gold ? 8.6 : 5.6) * (1 + 0.08 * Math.sin(t * 0.003 + i));
-      out.a = 0.95;
-    } else if (state === 'descend' || state === 'ready') {
-      var p3 = Math.min(1, (t - st) / (gold ? 1400 : 1900));
-      var e3 = accel(p3);
-      var sl3 = slots[i];
-      var tx = W * 0.5 + (i === 0 ? 0 : (i === 1 ? -1 : 1) * Math.min(W * 0.33, 300));
-      var ty = waterY - 4;
-      out.x = sl3.x + (tx - sl3.x) * e3 + Math.sin(p3 * 9 + i) * 18 * (1 - p3);
-      out.y = sl3.y + (ty - sl3.y) * e3;
-      out.r = (gold ? 15 : 9) * s.r * (0.92 - e3 * 0.12);
-      out.a = p3 >= 1 ? (i === 0 ? 1 : 0) : 1;
-      out.flame = gold;
-      // 主星沉水
-      if (i === 0 && sinkAt) {
-        var sp = Math.min(1, (t - sinkAt) / 4200);
-        out.y = ty + sp * H * 0.17;
-        out.r = 15 * s.r * (1 - sp * 0.45);
-        out.a = 1 - sp * 0.88;
-        out.flame = sp < 0.25;
-      }
-      // 小星落水后融进猫的形态
-      if (i > 0 && catAt) {
-        var cp = Math.min(1, (t - catAt) / 900);
-        out.a = (1 - cp) * 0.9;
-      }
-    }
-    return out;
-  }
-
-  /* ---------- 银河 ---------- */
-  function drawGalaxy(t, alpha, scale) {
-    if (alpha <= 0.001) return;
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.translate(gcx, gcy);
-    ctx.scale(scale, scale);
-    // 核心（矩形渐变 + 椭圆压缩，避免硬边）
-    ctx.save();
-    ctx.scale(1, 0.44);
-    var cg = ctx.createRadialGradient(0, 0, 0, 0, 0, gR * 1.15);
-    cg.addColorStop(0, 'rgba(214,240,255,' + (0.30 * alpha) + ')');
-    cg.addColorStop(0.18, 'rgba(140,200,255,' + (0.14 * alpha) + ')');
-    cg.addColorStop(0.45, 'rgba(70,130,195,' + (0.05 * alpha) + ')');
-    cg.addColorStop(0.72, 'rgba(30,70,120,0.012)');
-    cg.addColorStop(1, 'rgba(20,50,90,0)');
-    ctx.fillStyle = cg;
-    ctx.fillRect(-gR * 1.2, -gR * 1.2, gR * 2.4, gR * 2.4);
-    var core = ctx.createRadialGradient(0, 0, 0, 0, 0, gR * 0.26);
-    core.addColorStop(0, 'rgba(255,255,255,' + (0.55 * alpha) + ')');
-    core.addColorStop(0.35, 'rgba(206,236,255,' + (0.22 * alpha) + ')');
-    core.addColorStop(1, 'rgba(150,200,255,0)');
-    ctx.fillStyle = core;
-    ctx.beginPath(); ctx.arc(0, 0, gR * 0.26, 0, 6.2832); ctx.fill();
-    ctx.restore();
-
-    for (var i = 0; i < galaxy.length; i++) {
-      var d = galaxy[i];
-      var tw = 0.6 + 0.4 * Math.sin(t * 0.0016 * d.tw + d.x * 12);
-      ctx.globalAlpha = d.a * alpha * tw * 0.9;
-      ctx.fillStyle = i % 11 === 0 ? '#ffe3b0' : '#cfe9ff';
-      var px = d.x * gR, py = d.y * gR;
-      ctx.fillRect(px, py, d.s, d.s);
-    }
-    ctx.globalAlpha = 1;
-    // 尘
-    for (var m = 0; m < motes.length; m++) {
-      var mo = motes[m];
-      var ang = mo.a + t * 0.00012 * mo.v;
-      var rr = mo.r * gR * 1.05;
-      ctx.globalAlpha = alpha * 0.35;
-      ctx.fillStyle = '#dff1ff';
-      ctx.fillRect(Math.cos(ang) * rr, Math.sin(ang) * rr * 0.42, mo.s, mo.s);
-    }
-    ctx.globalAlpha = 1;
-    ctx.restore();
-  }
-
-  /* ---------- 主循环 ---------- */
-  function frame(ts) {
-    if (!alive) return;
-    var dt = Math.min(64, ts - lastFrame); lastFrame = ts;
-    now = ts;
-
-    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-
-    var galaxyAlpha = 0, galaxyScale = 0.2;
-    if (state === 'into') {
-      var p = Math.min(1, (ts - st) / 1900);
-      galaxyAlpha = ease(p); galaxyScale = 0.25 + ease(p) * 0.75;
-    } else if (state !== 'idle' && state !== 'rise') {
-      galaxyAlpha = 1; galaxyScale = 1;
-    }
+  /* ---------- 星的运动 ---------- */
+  function updateStars(ts, t) {
     if (state === 'idle') {
-      // 黑场：只有极淡的水与中心呼吸
-      ctx.globalAlpha = 0.5;
-      drawWater(ts);
-      ctx.globalAlpha = 1;
-      var br = (Math.sin(ts * 0.0011) * 0.5 + 0.5);
-      glow(W * 0.5, H * 0.5, 60 + br * 26, [90, 170, 255], 0.10 + br * 0.06);
-      if (!idleNext) idleNext = ts + 900;
-      if (ts > idleNext) { ripple(W * 0.5, H * 0.5, Math.min(W, H) * 0.20, 0.6); idleNext = ts + 3000; }
-      drawRipples(dt);
-    } else {
-      drawWater(ts);
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      drawGalaxy(ts, galaxyAlpha, galaxyScale);
-      ctx.restore();
-      if (state === 'descend' || state === 'ready' || state === 'ask') drawRipples(dt);
-
-      // 星尾
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      for (var i = 2; i >= 0; i--) {
-        var s = stars[i];
-        var p2 = starState(s, i, ts);
-        if (s.trail) {
-          for (var k = 0; k < s.trail.length; k++) {
-            var tp = s.trail[k];
-            var age = (k + 1) / s.trail.length;
-            glow(tp.x, tp.y, p2.r * 1.5 * age, s.c, 0.16 * age * p2.a);
-          }
-        }
-        if (p2.a > 0.01) drawStar(p2.x, p2.y, Math.max(1, p2.r), s.c, p2.a, p2.flame && state !== 'ask');
-        s._x = p2.x; s._y = p2.y;
-      }
-      ctx.restore();
-
-      if (sinkAt) {
-        var gp = Math.min(1, (ts - sinkAt) / 3000);
-        ctx.save();
-        ctx.filter = 'blur(9px)';
-        var gg = ctx.createLinearGradient(W * 0.5, waterY - 6, W * 0.5, waterY + 150);
-        gg.addColorStop(0, 'rgba(255,214,150,' + (0.40 * (1 - gp)) + ')');
-        gg.addColorStop(0.45, 'rgba(255,196,120,' + (0.20 * (1 - gp)) + ')');
-        gg.addColorStop(1, 'rgba(255,170,90,0)');
-        ctx.fillStyle = gg;
-        ctx.fillRect(W * 0.5 - 26, waterY - 6, 52, 156);
-        ctx.restore();
-      }
-
-      if (sinkAt) {
-        var sp2 = Math.min(1, (ts - sinkAt) / 4200);
-        glow(W * 0.5, waterY + 4, 46 - sp2 * 18, [255, 198, 120], 0.30 * (1 - sp2 * 0.72));
-      }
-
-      // 气泡
-      for (var b = bubbles.length - 1; b >= 0; b--) {
-        var bb = bubbles[b];
-        bb.y -= bb.v * dt * 0.045; bb.x += Math.sin(ts * 0.002 + bb.p) * 0.25;
-        bb.life -= dt * 0.00055;
-        if (bb.life <= 0) { bubbles.splice(b, 1); continue; }
-        ctx.beginPath();
-        ctx.arc(bb.x, bb.y, bb.r, 0, 6.2832);
-        ctx.strokeStyle = 'rgba(180,230,255,' + (0.5 * bb.life) + ')';
-        ctx.lineWidth = 0.9; ctx.stroke();
-      }
+      gold.position.set(0, -9, 0); blue.position.set(-1, -9.4, 0); white.position.set(1, -9.4, 0);
+      setStarScale(gold, 0.001); setStarScale(blue, 0.001); setStarScale(white, 0.001);
+      return;
     }
-
-    // 记录轨迹
-    if (state === 'rise' || state === 'into' || state === 'descend') {
-      for (var j = 0; j < 3; j++) {
-        var sj = stars[j];
-        if (!sj.trail) sj.trail = [];
-        if (ts % 2 < 1.2 && sj._x) {
-          sj.trail.push({ x: sj._x, y: sj._y });
-          if (sj.trail.length > 18) sj.trail.shift();
-        }
+    if (state === 'rise') {
+      const p = Math.min(1, (ts - st) / 3200);
+      const e = 1 - Math.pow(1 - p, 3);
+      const baseY = -5.4 + e * 6.3;
+      const a = t * 1.55;
+      const rad = 1.72 * (1 - p * 0.2);
+      gold.position.set(0, baseY, 0);
+      blue.position.set(Math.cos(a) * rad, baseY + Math.sin(a * 1.0) * 0.34, Math.sin(a) * rad);
+      white.position.set(Math.cos(a + Math.PI) * rad, baseY + Math.sin(a * 1.0 + 2.1) * 0.34, Math.sin(a + Math.PI) * rad);
+      const k = Math.min(1, p * 4);
+      setStarScale(gold, k * (1 + 0.06 * Math.sin(t * 5)));
+      setStarScale(blue, k); setStarScale(white, k);
+    } else if (state === 'into' || state === 'ask') {
+      const slots = galaxySlots();
+      if (state === 'into') {
+        const p = Math.min(1, (ts - st) / 1900);
+        const k = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        const from = { gold: gold.position.clone(), blue: blue.position.clone(), white: white.position.clone() };
+        applySlot(gold, from.gold, slots[0], k, 1.0);
+        applySlot(blue, from.blue, slots[1], k, 0.85);
+        applySlot(white, from.white, slots[2], k, 0.85);
+      } else {
+        gold.position.copy(slots[0]); blue.position.copy(slots[1]); white.position.copy(slots[2]);
+        setStarScale(gold, 0.85 + 0.04 * Math.sin(t * 3));
+        setStarScale(blue, 0.7); setStarScale(white, 0.7);
       }
-    }
-
-    // 状态推进
-    if (state === 'rise' && ts - st > 3300) { state = 'into'; st = ts; stars.forEach(function (s) { s.trail = []; }); }
-    else if (state === 'into' && ts - st > 1950) {
-      state = 'ask'; st = ts;
-      q.classList.add('on'); choice.classList.add('on');
-    } else if (state === 'descend') {
-      if (!sinkAt && ts - st > 1420) {
+    } else if (state === 'descend' || state === 'ready') {
+      const slots = galaxySlots();
+      const wy = worldWaterY();
+      const targets = [
+        new THREE.Vector3(0, wy - 0.05, 0.3),
+        new THREE.Vector3(-1.95, wy - 0.05, 0.3),
+        new THREE.Vector3(1.95, wy - 0.05, 0.3)
+      ];
+      const dur = [1300, 1750, 1750];
+      const arr = [gold, blue, white];
+      for (let i = 0; i < 3; i++) {
+        const p = Math.min(1, (ts - st) / dur[i]);
+        const e = p * p * p;
+        arr[i].position.lerpVectors(slots[i], targets[i], e);
+        arr[i].position.x += Math.sin(p * 29 + i) * 0.1 * (1 - p);
+        setStarScale(arr[i], (i === 0 ? 1 : 0.85) * (1 - e * 0.12));
+      }
+      if (!sinkAt && ts - st > dur[0]) {
         sinkAt = ts;
-        ripple(W * 0.5, waterY, Math.min(W, H) * 0.26, 1.2);
-        for (var s2 = 0; s2 < 14; s2++) bubbles.push({ x: W * 0.5 + (Math.random() - 0.5) * 26, y: waterY + 10 + Math.random() * 40, r: 1 + Math.random() * 2.4, v: 0.6 + Math.random(), p: Math.random() * 6, life: 1 });
+        const s0 = project(targets[0]);
+        ripple(s0.x, isFinite(s0.y) ? s0.y : waterY, Math.min(W, H) * 0.22, 1.2);
+        for (let i = 0; i < 16; i++) bubbles.push({ x: project(targets[0]).x + (Math.random() - 0.5) * 30, y: (isFinite(project(targets[0]).y) ? project(targets[0]).y : waterY) + 8 + Math.random() * 40, r: 1 + Math.random() * 2.6, v: 0.5 + Math.random(), p: Math.random() * 6, life: 1 });
       }
-      if (!catAt && ts - st > 1900) {
+      if (sinkAt) {
+        const sp = Math.min(1, (ts - sinkAt) / 4200);
+        gold.position.y = worldWaterY() - 0.05 - sp * 3.0;
+        setStarScale(gold, 1 - sp * 0.5);
+        gold.userData.halo.material.opacity = 0.9 * (1 - sp * 0.92);
+        gold.userData.core.material.opacity = 1 - sp * 0.95;
+      }
+      if (!catAt && ts - st > 1850) {
         catAt = ts;
-        splashDone = true;
-        ripple(W * 0.5 - Math.min(W * 0.33, 300), waterY, Math.min(W, H) * 0.16, 1);
-        ripple(W * 0.5 + Math.min(W * 0.33, 300), waterY, Math.min(W, H) * 0.16, 1);
+        const pl = project(targets[1]), pr = project(targets[2]);
+        ripple(pl.x, pl.y, Math.min(W, H) * 0.14, 1);
+        ripple(pr.x, pr.y, Math.min(W, H) * 0.14, 1);
+        if (catB) { catB.classList.add('on'); catW.classList.add('on'); }
       }
-      var cp2 = catAt ? Math.min(1, (ts - catAt) / 700) : 0;
-      if (catB) {
-        catB.classList.toggle('on', cp2 > 0.15);
-        catW.classList.toggle('on', cp2 > 0.15);
-        catB.style.opacity = cp2; catW.style.opacity = cp2;
+      if (catAt) {
+        const cp = Math.min(1, (ts - catAt) / 800);
+        if (catB) { catB.style.opacity = cp; catW.style.opacity = cp; }
+        blue.userData.halo.material.opacity = 0.9 * (1 - cp);
+        blue.userData.core.material.opacity = 1 - cp;
+        white.userData.halo.material.opacity = 0.9 * (1 - cp);
+        white.userData.core.material.opacity = 1 - cp;
       }
-      if (ts - st > 3000 && state !== 'ready') {
+      if (ts - st > 2900 && state === 'descend') {
         state = 'ready';
         enter.classList.add('on');
         if (catB) { catB.classList.add('breathe'); catW.classList.add('breathe'); }
       }
     }
-    raf = requestAnimationFrame(frame);
+  }
+
+  function galaxySlots() {
+    const a = [-2.1, 0.35, 2.5];
+    const out = [];
+    for (let i = 0; i < 3; i++) {
+      const rr = GALR * 0.34;
+      const v = new THREE.Vector3(Math.cos(a[i]) * rr, 0, Math.sin(a[i]) * rr);
+      v.applyEuler(galaxy.rotation);
+      v.add(galaxy.position);
+      out.push(v);
+    }
+    return out;
+  }
+  function applySlot(obj, from, to, k, sc) {
+    obj.position.lerpVectors(from, to, k);
+    obj.position.y += Math.sin(k * Math.PI) * 0.9;
+    obj.position.x += Math.sin(k * 6.2) * 0.25 * (1 - k);
+    setStarScale(obj, sc * (1 - 0.15 * k));
+  }
+  function setStarScale(o, s) {
+    o.userData.halo.scale.setScalar(o.userData.hs * s);
+    o.userData.core.scale.setScalar(o.userData.cs * s);
+    o.visible = s > 0.005;
+  }
+
+  /* ---------- 拖尾 ---------- */
+  function updateTrails() {
+    const pairs = [['gold', gold], ['blue', blue], ['white', white]];
+    pairs.forEach(([k, obj]) => {
+      if (state === 'idle') { trails[k].forEach(s => (s.material.opacity = 0)); return; }
+      const h = hist[k];
+      if (!h.length || h[h.length - 1].distanceTo(obj.position) > 0.075) {
+        h.push(obj.position.clone());
+        if (h.length > 18) h.shift();
+      }
+      const arr = trails[k];
+      for (let i = 0; i < arr.length; i++) {
+        const idx = h.length - 1 - Math.floor((i / arr.length) * h.length * 0.86);
+        if (idx < 0) { arr[i].material.opacity = 0; continue; }
+        const p = h[idx];
+        arr[i].position.copy(p);
+        const f = 1 - i / arr.length;
+        arr[i].material.opacity = 0.12 * f * f;
+        arr[i].scale.setScalar(0.052 * f + 0.022);
+      }
+    });
+  }
+
+  /* ---------- 星系生长 ---------- */
+  function updateGalaxy(ts) {
+    if (state === 'idle' || state === 'rise') {
+      galaxy.material.opacity = 0; gcore.material.opacity = 0; return;
+    }
+    if (state === 'into') {
+      const p = Math.min(1, (ts - st) / 1900);
+      const e = 1 - Math.pow(1 - p, 3);
+      galaxy.material.opacity = e * 0.82;
+      galaxy.scale.setScalar(0.12 + e * 0.88);
+      gcore.material.opacity = e * 0.55;
+      gcore.scale.setScalar(1.2 + e * 1.4);
+    } else {
+      galaxy.material.opacity = 0.82;
+      if (state === 'descend' || state === 'ready') galaxy.material.opacity = 0.42;
+      galaxy.scale.setScalar(portrait ? 0.8 : 1);
+      gcore.material.opacity = 0.46 + Math.sin(ts * 0.002) * 0.06;
+      galaxy.rotation.y += 0.0009;
+    }
+  }
+
+  /* ---------- 2D 叠加：水、波纹、光柱、气泡 ---------- */
+  let ripples = [], bubbles = [], idleT = 0;
+  function ripple(x, y, max, power) {
+    ripples.push({ x, y, r: 1, max: max || 200, life: 1, pw: power || 1 });
+  }
+  function drawOverlay(ts) {
+    if (!isFinite(waterY)) return;
+    octx.clearRect(0, 0, W, H);
+    // 水面线（远处）
+    if (state === 'idle') {
+      const cx = W * 0.5, cy = H * 0.615;
+      const base = idleT / 2.8;
+      for (let k = 0; k < 3; k++) {
+        const p2 = (base + k / 3) % 1;
+        const r = 30 + p2 * Math.min(W, H) * 0.30;
+        octx.beginPath();
+        octx.ellipse(cx, cy, r, r * 0.34, 0, 0, 6.2832);
+        octx.strokeStyle = 'rgba(150,214,255,' + (0.30 * (1 - p2) * (0.4 + 0.6 * (1 - p2))) + ')';
+        octx.lineWidth = 1.2; octx.stroke();
+      }
+      const rg2 = octx.createRadialGradient(cx, cy, 0, cx, cy, 34);
+      rg2.addColorStop(0, 'rgba(180,228,255,.30)');
+      rg2.addColorStop(1, 'rgba(120,190,240,0)');
+      octx.fillStyle = rg2;
+      octx.beginPath(); octx.ellipse(cx, cy, 34, 12, 0, 0, 6.2832); octx.fill();
+      idleT += 0.016; if (idleT > 2.8) idleT = 0;
+    }
+    if (state !== 'idle') {
+      const hy = (isFinite(horizonY) && horizonY > 0) ? horizonY : H * 0.62;
+      const lg = octx.createLinearGradient(0, hy - 26, 0, hy + 20);
+      lg.addColorStop(0, 'rgba(120,196,255,0)');
+      lg.addColorStop(0.42, 'rgba(150,220,255,.20)');
+      lg.addColorStop(0.56, 'rgba(120,190,240,.09)');
+      lg.addColorStop(1, 'rgba(120,190,240,0)');
+      octx.globalCompositeOperation = 'lighter';
+      octx.fillStyle = lg; octx.fillRect(0, hy - 26, W, 46);
+      octx.globalCompositeOperation = 'source-over';
+    }
+
+    // 主星沉水光柱
+    if (sinkAt) {
+      const gp = Math.min(1, (ts - sinkAt) / 4200);
+      const anchor = project(new THREE.Vector3(0, worldWaterY() - 0.05, 0.3));
+      const px = isFinite(anchor.x) ? anchor.x : W * 0.5;
+      const py = (isFinite(anchor.y) && anchor.y > 0) ? anchor.y : (isFinite(waterY) && waterY > 0 ? waterY : H * 0.82);
+      if (!isFinite(px) || !isFinite(py)) return;
+      octx.save();
+      octx.filter = 'blur(10px)';
+      const gg = octx.createLinearGradient(px, py - 8, px, py + 150);
+      gg.addColorStop(0, 'rgba(255,214,150,' + (0.42 * (1 - gp)) + ')');
+      gg.addColorStop(0.45, 'rgba(255,196,120,' + (0.2 * (1 - gp)) + ')');
+      gg.addColorStop(1, 'rgba(255,170,90,0)');
+      octx.fillStyle = gg; octx.fillRect(px - 28, py - 8, 56, 158);
+      octx.restore();
+      octx.save();
+      octx.globalCompositeOperation = 'lighter';
+      const rg = octx.createRadialGradient(px, py + 4, 0, px, py + 4, 90 - gp * 40);
+      rg.addColorStop(0, 'rgba(255,206,140,' + (0.16 * (1 - gp)) + ')');
+      rg.addColorStop(1, 'rgba(255,180,100,0)');
+      octx.fillStyle = rg;
+      octx.beginPath(); octx.ellipse(px, py + 4, (90 - gp * 55) * 0.8, (22 - gp * 12) * 0.7, 0, 0, 6.2832); octx.fill();
+      octx.restore();
+    }
+
+    // 波纹
+    octx.save();
+    octx.globalCompositeOperation = 'lighter';
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const r = ripples[i];
+      r.r += (r.max - r.r) * 0.04;
+      r.life -= 0.0075;
+      if (r.life <= 0) { ripples.splice(i, 1); continue; }
+      for (let k = 0; k < 3; k++) {
+        const rad = r.r * (1 - k * 0.3);
+        if (rad < 2) continue;
+        octx.beginPath();
+        octx.ellipse(r.x, r.y, rad, rad * 0.30, 0, 0, 6.2832);
+        octx.strokeStyle = 'rgba(160,224,255,' + (0.22 * r.life * (1 - k * 0.3)) + ')';
+        octx.lineWidth = 1.1 - k * 0.25; octx.stroke();
+      }
+    }
+    for (let b = bubbles.length - 1; b >= 0; b--) {
+      const bb = bubbles[b];
+      bb.y -= bb.v; bb.x += Math.sin(ts * 0.002 + bb.p) * 0.4;
+      bb.life -= 0.008;
+      if (bb.life <= 0) { bubbles.splice(b, 1); continue; }
+      octx.beginPath(); octx.arc(bb.x, bb.y, bb.r, 0, 6.2832);
+      octx.strokeStyle = 'rgba(180,232,255,' + (0.45 * bb.life) + ')';
+      octx.lineWidth = 0.9; octx.stroke();
+    }
+    octx.restore();
+  }
+
+  /* ---------- 猫：位置 & 走路 ---------- */
+  function placeCats() {
+    const wy = landY || waterY;
+    if (!catB) return;
+    const cw = Math.max(88, Math.min(178, Math.min(W * 0.26, 190)));
+    const off = Math.min(W * 0.26, 300);
+    catB.style.width = cw + 'px'; catW.style.width = cw + 'px';
+    catB.style.left = Math.max(6, W * 0.5 - off) + 'px';
+    catW.style.left = Math.min(W - cw - 6, W * 0.5 + off) + 'px';
+    catB.style.top = (wy - cw * 0.9) + 'px';
+    catW.style.top = (wy - cw * 0.9) + 'px';
+  }
+
+  function startWalking() {
+    if (walking) return;
+    walking = true;
+    if (catB) catB.classList.add('walking');
+    if (catW) catW.classList.add('walking');
+    clearTimeout(walkingT);
+    walkingT = setTimeout(stopWalking, 220);
+  }
+  function stopWalking() {
+    walking = false;
+    if (catB) catB.classList.remove('walking');
+    if (catW) catW.classList.remove('walking');
+  }
+  function nudge(dy) {
+    if (dy <= 0) return;              // 只往下走
+    walk = Math.min(walk + dy * 0.55, Math.max(0, H - waterY) + 60);
+    if (catB) { catB.style.marginTop = walk + 'px'; catW.style.marginTop = walk + 'px'; }
+    startWalking();
   }
 
   /* ---------- 交互 ---------- */
-  function startFrom(x, y) {
-    if (state !== 'idle') return;
-    ripple(x, y, Math.min(W, H) * 0.42, 1.6);
-    tip.classList.remove('pulse');
-    tip.style.opacity = '0';
-    tip.style.transform = 'translateY(-10px)';
-    setTimeout(function () { tip.style.display = 'none'; }, 700);
-    setTimeout(function () { state = 'rise'; st = performance.now(); stars.forEach(function (s) { s.trail = []; }); }, 340);
-  }
-
-  intro.addEventListener('pointerdown', function (e) {
-    if (state === 'idle') { startFrom(e.clientX, e.clientY); }
+  intro.addEventListener('pointerdown', (e) => {
+    if (state === 'idle') startFrom(e.clientX, e.clientY);
     else if (state === 'ready') dismiss();
   }, { passive: true });
+  intro.addEventListener('pointermove', (e) => {
+    parX = (e.clientX / W - 0.5) * 0.9;
+    parY = (e.clientY / H - 0.5) * 0.6;
+    if (state !== 'ready') return;
+    if (lastPtrY === null) { lastPtrY = e.clientY; return; }
+    const dy = e.clientY - lastPtrY;
+    lastPtrY = e.clientY;
+    if (dy > 0) nudge(dy);
+  }, { passive: true });
 
-  window.addEventListener('keydown', function (e) {
-    if (state === 'idle' && (e.key === 'Enter' || e.key === ' ')) startFrom(W / 2, H / 2);
-    else if (state === 'ready' && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown')) dismiss();
-  });
+  function startFrom(x, y) {
+    if (state !== 'idle') return;
+    ripple(x, y, Math.min(W, H) * 0.4, 1.6);
+    tip.classList.remove('pulse');
+    tip.style.opacity = '0';
+    setTimeout(() => (tip.style.display = 'none'), 700);
+    setTimeout(() => { state = 'rise'; st = performance.now(); }, 320);
+  }
 
   function dismiss() {
     if (dismissed) return; dismissed = true;
-    try { sessionStorage.setItem('kx_intro_323', '1'); } catch (e) {}
+    try { sessionStorage.setItem('kx_intro_324', '1'); } catch (e) {}
     intro.classList.add('gone');
     document.body.style.overflow = '';
     document.body.classList.add('intro-ok');
-    var duo = document.getElementById('duo');
-    if (duo) setTimeout(function () { duo.classList.add('on'); }, 900);
-    setTimeout(function () {
-      alive = false; cancelAnimationFrame(raf);
+    const duo = document.getElementById('duo');
+    if (duo) setTimeout(() => duo.classList.add('on'), 900);
+    setTimeout(() => {
       if (intro.parentNode) intro.parentNode.removeChild(intro);
       window.dispatchEvent(new Event('resize'));
-    }, 1200);
+    }, 1300);
   }
-  var dismissed = false;
 
-  // 下滑或滚轮 → 进入
-  window.addEventListener('wheel', function (e) { if (state === 'ready' && e.deltaY > 2) dismiss(); }, { passive: true });
-  window.addEventListener('touchmove', function (e) {
-    if (state === 'ready') { var t = e.touches[0]; if (t) { if (!touchY) touchY = t.clientY; else if (touchY - t.clientY > 12) dismiss(); } }
+  addEventListener('keydown', (e) => {
+    if (state === 'idle' && (e.key === 'Enter' || e.key === ' ')) startFrom(W / 2, H / 2);
+    else if (state === 'ready' && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown')) dismiss();
+  });
+  addEventListener('wheel', (e) => {
+    if (state === 'ready' && e.deltaY > 2) { nudge(26); if (walk > 90) dismiss(); }
   }, { passive: true });
-  var touchY = 0;
+  addEventListener('touchmove', (e) => {
+    if (state !== 'ready') return;
+    const y = e.touches[0] ? e.touches[0].clientY : 0;
+    if (!touchY) { touchY = y; return; }
+    const dy = y - touchY; touchY = y;
+    if (dy > 0) nudge(dy * 0.8);
+  }, { passive: true });
 
-  var btnWrite = document.getElementById('introWrite');
-  var btnSkip = document.getElementById('introSkip');
-  if (btnWrite) btnWrite.addEventListener('click', function (e) {
+  const btnWrite = document.getElementById('introWrite');
+  const btnSkip = document.getElementById('introSkip');
+  btnWrite && btnWrite.addEventListener('click', (e) => {
     e.stopPropagation(); e.preventDefault();
     try { sessionStorage.setItem('kx_intro_write', '1'); } catch (er) {}
     choice.classList.remove('on'); q.classList.remove('on');
     dismiss();
-    var name = document.getElementById('mxName');
-    setTimeout(function () {
+    const name = document.getElementById('mxName');
+    setTimeout(() => {
       location.hash = '#memory';
-      setTimeout(function () { if (name) { name.focus({ preventScroll: true }); } }, 600);
+      setTimeout(() => { if (name) name.focus({ preventScroll: true }); }, 600);
     }, 260);
   });
-  if (btnSkip) btnSkip.addEventListener('click', function (e) {
+  btnSkip && btnSkip.addEventListener('click', (e) => {
     e.stopPropagation(); e.preventDefault();
     choice.classList.remove('on'); q.classList.remove('on');
     enter.classList.remove('on');
     state = 'descend'; st = performance.now(); sinkAt = 0; catAt = 0;
-    stars.forEach(function (s) { s.trail = []; });
+    halfGoldOpacity();
   });
+  function halfGoldOpacity() {
+    gold.userData.halo.material.opacity = 0.9;
+    gold.userData.core.material.opacity = 1;
+    blue.userData.halo.material.opacity = 0.9; blue.userData.core.material.opacity = 1;
+    white.userData.halo.material.opacity = 0.9; white.userData.core.material.opacity = 1;
+  }
 
-  window.addEventListener('resize', function () { if (alive) resize(); });
-  resize();
-  raf = requestAnimationFrame(frame);
+  /* 阶段推进 */
+  let lastPhase = 'idle';
+  setInterval(() => {
+    const ts = performance.now();
+    if (lastPhase !== state) { lastPhase = state; st = st || ts; }
+    if (state === 'rise' && ts - st > 3250) { state = 'into'; st = ts; }
+    else if (state === 'into' && ts - st > 1950) {
+      state = 'ask'; st = ts;
+      q.classList.add('on'); choice.classList.add('on');
+    }
+  }, 60);
+
+  addEventListener('resize', () => { resize(); placeCats(); });
+  resize(); placeCats();
+  requestAnimationFrame(tick);
 })();
 
 </script>
+<script>document.addEventListener("pointerdown",function(e){if(!window.__introClickAt)window.__introClickAt=Date.now();},true);</script>
+<script>window.addEventListener("load",function(){setTimeout(function(){if(!window.__intro3dReady){var i=document.getElementById("intro");if(i&&!i.classList.contains("gone")){i.classList.add("gone");document.body.style.overflow="";setTimeout(function(){if(i.parentNode)i.parentNode.removeChild(i);},1200);}}},6000);});</script>
 </body>
 </html>
