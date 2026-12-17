@@ -470,6 +470,51 @@
   .creature-tags span{font-size:11px;letter-spacing:.1em;color:#a8c8ea;border:1px solid rgba(140,180,255,.2);border-radius:999px;padding:3px 10px;background:rgba(121,230,255,.05);}
   .creature{cursor:pointer;}
 
+  /* ===== 3.10 记忆星河 ===== */
+  .mx-inner{max-width:1080px;margin:0 auto;padding:38px 28px 120px;}
+  .mx-sky{position:relative;margin-top:26px;height:min(46vh,380px);border-radius:24px;overflow:hidden;
+    border:1px solid rgba(140,180,255,.22);
+    background:radial-gradient(ellipse at 50% 118%, rgba(60,120,205,.30), rgba(6,12,24,.97) 62%),
+               radial-gradient(ellipse at 18% 0%, rgba(121,230,255,.10), transparent 56%),
+               radial-gradient(1.2px 1.2px at 12% 22%, rgba(200,225,255,.55), transparent 60%),
+               radial-gradient(1.2px 1.2px at 72% 16%, rgba(200,225,255,.4), transparent 60%),
+               radial-gradient(1.4px 1.4px at 44% 68%, rgba(200,225,255,.35), transparent 60%),
+               radial-gradient(1.2px 1.2px at 86% 58%, rgba(200,225,255,.45), transparent 60%),
+               radial-gradient(1px 1px at 28% 84%, rgba(200,225,255,.3), transparent 60%),
+               radial-gradient(1px 1px at 62% 38%, rgba(200,225,255,.3), transparent 60%);}
+  .mx-star{position:absolute;width:5px;height:5px;border-radius:50%;background:#dff0ff;
+    box-shadow:0 0 10px rgba(180,225,255,.9);animation:mxTw 6s ease-in-out infinite;}
+  .mx-star.mine{background:#ffe4b0;box-shadow:0 0 16px rgba(255,214,150,.95);}
+  .mx-star.fresh{animation:mxPop 1.6s ease-out 1 both, mxTw 6s ease-in-out 1.6s infinite;}
+  @keyframes mxTw{0%,100%{opacity:.35;transform:scale(.8);}50%{opacity:1;transform:scale(1.2);}}
+  @keyframes mxPop{0%{opacity:0;transform:scale(0);}55%{opacity:1;transform:scale(2.6);}100%{opacity:1;transform:scale(1);}}
+  .mx-meta{margin-top:14px;font-size:12.5px;color:#8fb0d8;letter-spacing:.06em;}
+  .mx-meta b{color:#dff0ff;font-weight:500;}
+  .mx-form{display:grid;grid-template-columns:1fr 1.7fr auto;gap:12px;margin-top:20px;}
+  .mx-input{width:100%;box-sizing:border-box;padding:13px 16px;border-radius:12px;font-size:13.5px;color:#e6f1ff;
+    background:rgba(10,20,38,.7);border:1px solid rgba(140,180,255,.22);outline:none;
+    font-family:inherit;-webkit-appearance:none;}
+  .mx-input::placeholder{color:#6d86a8;}
+  .mx-input:focus{border-color:rgba(121,230,255,.6);background:rgba(14,26,46,.86);}
+  .mx-btn{cursor:pointer;padding:13px 24px;border-radius:12px;font-size:13.5px;letter-spacing:.08em;color:#04121f;
+    border:1px solid rgba(160,235,255,.7);background:linear-gradient(120deg,#bfe9ff,#8fd3ff);
+    box-shadow:0 10px 26px rgba(90,180,240,.28);transition:transform .2s,box-shadow .2s;}
+  .mx-btn:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(90,180,240,.4);}
+  .mx-btn:active{transform:scale(.98);}
+  .mx-btn[disabled]{opacity:.6;cursor:default;}
+  .mx-list{margin-top:26px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  .mx-item{border:1px solid rgba(140,180,255,.14);border-radius:16px;padding:13px 17px;background:rgba(10,20,38,.52);}
+  .mx-item b{color:#dff0ff;font-weight:500;font-size:13.5px;letter-spacing:.04em;}
+  .mx-item em{font-style:normal;margin-left:8px;color:#7f97ba;font-size:11px;letter-spacing:.08em;}
+  .mx-item span{display:block;margin-top:5px;font-size:12.5px;color:#9db6d6;line-height:1.75;word-break:break-word;}
+  .mx-empty{grid-column:1/-1;text-align:center;color:#7f97ba;font-size:12.5px;padding:22px 0;}
+  @media (max-width:760px){
+    .mx-form{grid-template-columns:1fr;}
+    .mx-list{grid-template-columns:1fr;}
+    .mx-sky{height:34vh;}
+    .mx-inner{padding:26px 18px 110px;}
+  }
+
   /* ===== 动物档案小窗 ===== */
   body.locked{overflow:hidden;}
   .modal{position:fixed;inset:0;z-index:300;display:none;}
@@ -512,8 +557,8 @@
     background:linear-gradient(180deg,rgba(5,11,23,.97),rgba(4,9,19,.995));
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   }
-  body.products-mode,body.recs-mode,body.story-mode{overflow:hidden;}
-  body.products-mode #productsView,body.recs-mode #recsView,body.story-mode #storyView{display:block;}
+  body.products-mode,body.recs-mode,body.story-mode,body.memory-mode{overflow:hidden;}
+  body.products-mode #productsView,body.recs-mode #recsView,body.story-mode #storyView,body.memory-mode #memoryView{display:block;}
   .products-inner{max-width:1140px;margin:0 auto;padding:38px 28px 110px;}
   .page-back{
     display:inline-flex;align-items:center;gap:8px;margin-bottom:26px;
@@ -930,6 +975,7 @@
       <a href="#about">创作者</a>
       <a href="#recommend">产品推荐</a>
       <a href="#products">产品</a>
+      <a href="#memory">记忆星河</a>
     </nav>
   </div>
 </header>
@@ -5206,6 +5252,25 @@
 </div>
 
 <!-- ===== 动物档案小窗 ===== -->
+
+<!-- ===== 3.10 记忆星河 ===== -->
+<div class="page-view" id="memoryView" aria-label="记忆星河">
+  <div class="mx-inner">
+    <a class="page-back" href="#top">← 返回星球主页</a>
+    <div class="sec-index">MEMORY RIVER</div>
+    <h2 class="sec-title">记忆星河</h2>
+    <p class="sec-desc" style="margin-top:12px;">每个来过的人，都会在这条河里留下一颗星。不记 IP、不装统计脚本，只留一颗光——想署名就署名，不想就匿名。</p>
+    <div class="mx-sky" id="mxSky" aria-hidden="true"></div>
+    <div class="mx-meta" id="mxMeta">星河正在连线…</div>
+    <div class="mx-form">
+      <input class="mx-input" id="mxName" maxlength="12" placeholder="署名（可不填）" aria-label="署名" />
+      <input class="mx-input" id="mxWord" maxlength="40" placeholder="留一句话（可不填，40 字内）" aria-label="留言" />
+      <button class="mx-btn" id="mxGo" type="button">点亮我的星</button>
+    </div>
+    <div class="mx-list" id="mxList"></div>
+  </div>
+</div>
+
 <div class="modal" id="animalModal" role="dialog" aria-modal="true" aria-labelledby="mName">
   <div class="modal-mask" data-close="1"></div>
   <div class="modal-panel">
@@ -5234,7 +5299,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span><b>kalxcv</b> · 星球档案 · 第 3.0 版</span>
+    <span><b>kalxcv</b> · 星球档案 · 第 3.10 版</span>
     <span>全部内容为虚构设定 · 由 <b>璀璨喵</b> 创作</span>
   </div>
 </footer>
@@ -5272,7 +5337,7 @@
       function measure() { tops = sections.map(function (s) { return s.offsetTop; }); }
       function syncNav() {
         var cls = document.body.classList;
-        if (cls.contains('products-mode') || cls.contains('recs-mode') || cls.contains('story-mode')) return;
+        if (cls.contains('products-mode') || cls.contains('recs-mode') || cls.contains('story-mode') || cls.contains('memory-mode')) return;
         var pos = window.scrollY + window.innerHeight * 0.3;
         var idx = -1;
         for (var i = 0; i < tops.length; i++) { if (tops[i] <= pos) idx = i; }
@@ -5461,6 +5526,7 @@
         document.body.classList.contains('products-mode') ||
         document.body.classList.contains('recs-mode') ||
         document.body.classList.contains('story-mode') ||
+        document.body.classList.contains('memory-mode') ||
         document.body.classList.contains('game-mode'));
       if (!paused) last = 0;
     }
@@ -5586,7 +5652,8 @@
     var views = [
       { hash: '#products', id: 'productsView', cls: 'products-mode' },
       { hash: '#recommend', id: 'recsView', cls: 'recs-mode' },
-      { hash: '#story', id: 'storyView', cls: 'story-mode' }
+      { hash: '#story', id: 'storyView', cls: 'story-mode' },
+      { hash: '#memory', id: 'memoryView', cls: 'memory-mode' }
     ].map(function (v) {
       v.el = document.getElementById(v.id);
       v.link = document.querySelector('.nav-links a[href="' + v.hash + '"]');
@@ -6072,6 +6139,174 @@ var S = {
   }
   tick();
   var timer = setInterval(tick, 1000);
+})();
+</script>
+
+<script>
+/* kalxcv 3.10 · 记忆星河：每次访问在公共通道留一颗星（不采集 IP / 设备信息） */
+(function () {
+  var TOPIC = 'kalxcv-xinghe-9f3c1a';
+  var API = 'https://ntfy.sh/' + TOPIC;
+  var LS_ID = 'kx_vid', LS_STARS = 'kx_stars', LS_NICK = 'kx_nick';
+  var sky = document.getElementById('mxSky');
+  var meta = document.getElementById('mxMeta');
+  var list = document.getElementById('mxList');
+  if (!sky) return;
+
+  function uid() { return Math.random().toString(36).slice(2, 10); }
+  var vid;
+  try { vid = localStorage.getItem(LS_ID); if (!vid) { vid = uid(); localStorage.setItem(LS_ID, vid); } }
+  catch (e) { vid = uid(); }
+
+  function loadLocal() {
+    try { return JSON.parse(localStorage.getItem(LS_STARS) || '[]'); } catch (e) { return []; }
+  }
+  function saveLocal(a) { try { localStorage.setItem(LS_STARS, JSON.stringify(a.slice(-300))); } catch (e) {} }
+
+  function hash(str) {
+    var x = 2166136261;
+    for (var i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 16777619); }
+    return (x >>> 0);
+  }
+  function clean(v, max) { return (v || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max); }
+
+  function publish(rec) {
+    return fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify(rec)
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+
+  function record(name, word) {
+    var rec = {
+      v: 1,
+      id: vid + '-' + Date.now().toString(36),
+      n: clean(name, 12) || '匿名旅人',
+      s: clean(word, 40),
+      t: Date.now()
+    };
+    var a = loadLocal(); a.push(rec); saveLocal(a);
+    try { localStorage.setItem(LS_NICK, rec.n); } catch (e) {}
+    publish(rec);
+    return rec;
+  }
+
+  function fmt(t) {
+    var d = new Date(t);
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return (d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  var rendered = {}, riverOffline = false;
+  function addStar(rec, fresh) {
+    var h1 = hash(rec.id), h2 = hash(rec.id + 'y');
+    var x = 3 + (h1 % 9400) / 100;      /* 3% – 97% */
+    var y = 6 + (h2 % 8600) / 100;      /* 6% – 92% */
+    var d = document.createElement('i');
+    d.className = 'mx-star' + (rec.mine ? ' mine' : '') + (fresh ? ' fresh' : '');
+    d.style.left = x + '%';
+    d.style.top = y + '%';
+    d.style.animationDelay = ((h1 % 400) / 100) + 's';
+    var s2 = 5 + (h2 % 5);
+    d.style.width = s2 + 'px'; d.style.height = s2 + 'px';
+    d.title = rec.n + (rec.s ? '：' + rec.s : '');
+    sky.appendChild(d);
+  }
+
+  function renderAll(remote) {
+    var local = loadLocal();
+    var all = {}, arr = [];
+    function push(r) { if (!r || !r.id || all[r.id]) return; all[r.id] = 1; arr.push(r); }
+    local.forEach(function (r) { r.mine = true; push(r); });
+    (remote || []).forEach(function (r) { r.mine = !!all[r.id]; push(r); });
+    arr.sort(function (a, b) { return (b.t || 0) - (a.t || 0); });
+    var show = arr.slice(0, 160);
+
+    sky.innerHTML = '';
+    show.forEach(function (r) { addStar(r, false); });
+
+    var mine = show.filter(function (r) { return r.mine; }).length;
+    meta.innerHTML = '星河中可见 <b>' + show.length + '</b> 颗星 · 其中 <b>' + mine + '</b> 颗是你留下的' +
+      (local.length ? '（本地存了 ' + local.length + ' 颗）' : '') +
+      (riverOffline ? '<br><span style="color:#c8a26a">公共星河暂时连不上，你的星先存在这台设备上，连线后会自动补上去。</span>' : '');
+
+    list.innerHTML = '';
+    if (!show.length) {
+      list.innerHTML = '<div class="mx-empty">还没有星。你是第一个。</div>';
+      return;
+    }
+    show.slice(0, 24).forEach(function (r) {
+      var it = document.createElement('div'); it.className = 'mx-item';
+      var b = document.createElement('b'); b.textContent = r.n || '匿名旅人';
+      var em = document.createElement('em'); em.textContent = fmt(r.t || Date.now()) + (r.mine ? ' · 你' : '');
+      it.appendChild(b); it.appendChild(em);
+      if (r.s) { var sp = document.createElement('span'); sp.textContent = r.s; it.appendChild(sp); }
+      list.appendChild(it);
+    });
+  }
+
+  function fetchRiver() {
+    return fetch(API + '/json?poll=1&since=all', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (txt) {
+        var out = [];
+        (txt || '').split('\n').forEach(function (line) {
+          if (!line) return;
+          try {
+            var m = JSON.parse(line);
+            var o = JSON.parse(m.message);
+            if (o && o.id && o.n) out.push(o);
+          } catch (e) {}
+        });
+        riverOffline = false;
+        return out;
+      })
+      .catch(function () { riverOffline = true; return []; });
+  }
+
+  /* 每次访问自动留一颗星（同一秒内不重复记） */
+  var nick = '';
+  try { nick = localStorage.getItem(LS_NICK) || ''; } catch (e) {}
+  var last = 0;
+  try { last = parseInt(localStorage.getItem('kx_last') || '0', 10) || 0; } catch (e) {}
+  var now = Date.now();
+  if (now - last > 1500) {
+    try { localStorage.setItem('kx_last', String(now)); } catch (e) {}
+    record(nick, '');
+  }
+
+  var btn = document.getElementById('mxGo');
+  if (btn) btn.addEventListener('click', function () {
+    var nEl = document.getElementById('mxName'), wEl = document.getElementById('mxWord');
+    var rec = record(nEl ? nEl.value : '', wEl ? wEl.value : '');
+    rec.mine = true;
+    if (wEl) wEl.value = '';
+    btn.disabled = true; btn.textContent = '已点亮';
+    fetchRiver().then(function (remote) {
+      renderAll(remote);
+      addStar(rec, true);
+      btn.disabled = false; btn.textContent = '再点亮一颗';
+    });
+  });
+
+  /* 进入星河页时刷新一次 */
+  var booted = false;
+  function boot() {
+    if (booted) return; booted = true;
+    fetchRiver().then(renderAll);
+  }
+  if (location.hash === '#memory') boot();
+  window.addEventListener('hashchange', function () { if (location.hash === '#memory') boot(); });
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    while (t && t !== document) {
+      if (t.tagName === 'A' && t.getAttribute('href') === '#memory') { boot(); return; }
+      t = t.parentNode;
+    }
+  });
+  /* 预取：主页加载 2 秒后静默拉一次，进页面时更快 */
+  setTimeout(function () { if (!booted) fetchRiver(); }, 2200);
 })();
 </script>
 </body>
